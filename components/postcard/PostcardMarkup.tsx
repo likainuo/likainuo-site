@@ -9,7 +9,7 @@ export default function PostcardMarkup() {
           <a href="#about" data-i18n="navAbout">About</a>
           <a href="#life" data-i18n="navLife">Years</a>
           <a href="#archive" data-i18n="navGuide">Interests</a>
-          <a href="#build" data-i18n="navBuild">Grades</a>
+          <a href="#build" data-i18n="navBuild">Academics</a>
           <a href="#contact" data-i18n="navContact">Contact</a>
           <div className="langs" role="group" aria-label="Language" data-i18n-aria="langLabel">
             <button type="button" data-lang="en" aria-pressed="true">EN</button>
@@ -39,7 +39,7 @@ export default function PostcardMarkup() {
           <div className="cta">
             <a className="btn solid" href="#about" data-i18n="ctaAbout">About ↗</a>
             <a className="btn ghost" href="#life" data-i18n="ctaYears">Years ↗</a>
-            <a className="mail" href="mailto:hello@likainuo.com">hello@likainuo.com</a>
+            <a className="mail" href="mailto:me@likainuo.com">me@likainuo.com</a>
           </div>
         </div>
 
@@ -123,8 +123,8 @@ export default function PostcardMarkup() {
       </section>
       
       <section id="build" className="build">
-        <p className="eyebrow" data-i18n="buildEyebrow">05 / The record</p>
-        <h2 data-i18n-html="buildTitle">A report card,<br /><em>opened honestly.</em></h2>
+        <p className="eyebrow" data-i18n="buildEyebrow">05 / Academics</p>
+        <h2 data-i18n-html="buildTitle">How school is going,<br /><em>honestly.</em></h2>
         <p className="body" data-i18n="buildBody"></p>
         <ul data-i18n-report="report"></ul>
         <p className="body build-foot" data-i18n="buildFoot"></p>
@@ -134,7 +134,7 @@ export default function PostcardMarkup() {
       
       <footer id="contact">
         <p data-i18n="footLead">Best reached by email.</p>
-        <a href="mailto:hello@likainuo.com">hello@likainuo.com</a>
+        <a href="mailto:me@likainuo.com">me@likainuo.com</a>
         <span>Charlotte, NC · 2026</span>
       </footer>
     </div>

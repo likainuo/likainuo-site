@@ -1,9 +1,8 @@
 const root = document.documentElement;
-let face = document.querySelector('.face');
-let bubble = document.querySelector('#bubble');
-let aside = document.querySelector('#aside-text');
-let stage = document.querySelector('.stage');
-let langButtons = document.querySelectorAll('[data-lang]');
+let face = null;
+let bubble = null;
+let aside = null;
+let stage = null;
 const strings = window.STRINGS || { en: {} };
 const LANGS = ['en', 'zh', 'es'];
 const mood = { current: 'calm' };
@@ -11,7 +10,7 @@ let activeLang = 'en';
 const currentLang = () => activeLang;
 let sayTimer;
 let moodBeforePoke = 'calm';
-let shellTemplate = null;
+let initialized = false;
 
 function pickLanguage() {
   const saved = localStorage.getItem('kainuo-lang');
@@ -24,33 +23,34 @@ function pickLanguage() {
 const ESCAPES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' };
 const esc = (value) => String(value ?? '').replace(/[&<>"]/g, (c) => ESCAPES[c]);
 
-/* 列表内容也走 i18n：结构由语言决定，每次切换重建 */
-function renderLists(text, scope) {
-  const q = document;
-  const facts = q.querySelector('[data-i18n-list]');
+/* 列表内容走 i18n：原地更新，不销毁首屏视频节点 */
+function renderLists(text) {
+  const facts = document.querySelector('[data-i18n-list]');
   if (facts && Array.isArray(text.facts)) {
     facts.innerHTML = text.facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('');
   }
-  const reel = q.querySelector('[data-i18n-reel]');
+  const reel = document.querySelector('[data-i18n-reel]');
   if (reel && Array.isArray(text.reel)) {
     reel.innerHTML = text.reel
       .map(([year, title, note]) => `<li><time>${esc(year)}</time><span>${esc(title)}</span><small>${esc(note)}</small></li>`)
       .join('');
   }
-  const cards = q.querySelector('[data-i18n-cards]');
+  const cards = document.querySelector('[data-i18n-cards]');
   if (cards && Array.isArray(text.cards)) {
     cards.innerHTML = text.cards
       .map(([title, body, meta]) => `<article><b>${esc(title)}</b><span>${esc(body)}</span><small>${esc(meta)}</small></article>`)
       .join('');
   }
-  const compare = q.querySelector('[data-i18n-rows]');
+  const compare = document.querySelector('[data-i18n-rows]');
   if (compare && Array.isArray(text.rows)) {
-    const head = compare.querySelector('.head')?.outerHTML || '';
+    const h1 = esc(text.compareHead1 || 'People say');
+    const h2 = esc(text.compareHead2 || 'What it means in practice');
+    const head = `<div class="row head" role="row"><span role="columnheader">${h1}</span><span role="columnheader">${h2}</span></div>`;
     compare.innerHTML = head + text.rows
       .map(([say, means]) => `<div class="row" role="row"><span role="cell">${esc(say)}</span><span role="cell">${esc(means)}</span></div>`)
       .join('');
   }
-  const report = q.querySelector('[data-i18n-report]');
+  const report = document.querySelector('[data-i18n-report]');
   if (report && Array.isArray(text.report)) {
     report.innerHTML = text.report
       .map(([subject, grade, note]) => `<li><b>${esc(subject)}</b><small>${esc(note)}</small><em class="grade">${esc(grade)}</em></li>`)
@@ -59,33 +59,37 @@ function renderLists(text, scope) {
 }
 
 function translate(lang) {
-  if (!Array.isArray(document.querySelector('[data-i18n-list]') ? (window.STRINGS[lang] || window.STRINGS.en).facts : [])) { /* noop */ }
-  const q = document;
-  const text = strings[lang] || strings.en;
-  activeLang = lang === 'zh' ? 'zh' : lang;
+  const safeLang = LANGS.includes(lang) ? lang : 'en';
+  const text = strings[safeLang] || strings.en;
+  activeLang = safeLang;
   root.dataset.lang = activeLang;
-  root.lang = lang === 'zh' ? 'zh-CN' : lang;
+  root.lang = safeLang === 'zh' ? 'zh-CN' : safeLang;
   document.title = text.title || document.title;
   document.querySelector('meta[name="description"]')?.setAttribute('content', text.desc || '');
   renderLists(text);
-      for (const node of q.querySelectorAll('[data-i18n]')) {
+
+  for (const node of document.querySelectorAll('[data-i18n]')) {
     const value = text[node.dataset.i18n];
     if (value) node.textContent = value;
   }
-  for (const node of q.querySelectorAll('[data-i18n-html]')) {
+  for (const node of document.querySelectorAll('[data-i18n-html]')) {
     const value = text[node.dataset.i18nHtml];
     if (value) node.innerHTML = value;
   }
-  for (const node of q.querySelectorAll('[data-i18n-aria]')) {
+  for (const node of document.querySelectorAll('[data-i18n-aria]')) {
     const value = text[node.dataset.i18nAria];
     if (value) node.setAttribute('aria-label', value);
   }
-  for (const node of q.querySelectorAll('[data-i18n-alt]')) {
+  for (const node of document.querySelectorAll('[data-i18n-alt]')) {
     const value = text[node.dataset.i18nAlt];
     if (value) node.setAttribute('alt', value);
   }
-  for (const button of q.querySelectorAll('[data-lang]')) button.setAttribute('aria-pressed', String(button.dataset.lang === lang));
-  localStorage.setItem('kainuo-lang', lang);
+  for (const button of document.querySelectorAll('[data-lang]')) {
+    button.setAttribute('aria-pressed', String(button.dataset.lang === safeLang));
+  }
+  try {
+    localStorage.setItem('kainuo-lang', safeLang);
+  } catch { /* ignore private mode */ }
   observeItems();
   setMood(mood.current);
 }
@@ -106,7 +110,6 @@ function setMood(next) {
   if (!bubble || !aside) return;
   aside.textContent = text['aside' + key] || '';
   bubble.textContent = text['said' + key] || '';
-  // 气泡位置跟着文字长度走，短句贴人物头顶，长句往左伸
 
   bubble.classList.remove('fresh');
   void bubble.offsetWidth;
@@ -117,7 +120,6 @@ function setMood(next) {
     void figure.offsetWidth;
     figure.classList.add('mood-pop');
   }
-  // 视频卡了/暂停了就补一下；播放中不重复调用
   for (const clip of document.querySelectorAll('video.still-clip')) {
     if (!clip.classList.contains(mood.current + '-clip')) continue;
     if (clip.paused) clip.play().catch(() => {});
@@ -126,26 +128,34 @@ function setMood(next) {
 
 function poke() {
   clearTimeout(sayTimer);
-  sayTimer = setTimeout(() => setMood(moodBeforePoke), 3000);
   moodBeforePoke = mood.current === 'laugh' ? 'calm' : mood.current;
+  sayTimer = setTimeout(() => setMood(moodBeforePoke), 3000);
   setMood('laugh');
 }
 
-/* 重建 DOM 后按钮和人物都是新节点：重新绑定 */
-function rebind() {
+function bindControls() {
   bindStage();
-  langButtons = document.querySelectorAll('[data-lang]');
-  for (const button of langButtons) button.addEventListener('click', () => renderAll(button.dataset.lang));
-  for (const button of document.querySelectorAll('.m')) button.addEventListener('click', () => setMood(button.dataset.mood));
+  for (const button of document.querySelectorAll('[data-lang]')) {
+    if (button.dataset.bound) continue;
+    button.dataset.bound = '1';
+    button.addEventListener('click', () => translate(button.dataset.lang));
+  }
+  for (const button of document.querySelectorAll('.m')) {
+    if (button.dataset.bound) continue;
+    button.dataset.bound = '1';
+    button.addEventListener('click', () => setMood(button.dataset.mood));
+  }
   face = document.querySelector('.face');
-  if (!face) return;
-  face.addEventListener('click', poke);
-  face.addEventListener('keydown', (event) => {
-    if (event.key === 'Enter' || event.key === ' ') {
-      event.preventDefault();
-      poke();
-    }
-  });
+  if (face && !face.dataset.bound) {
+    face.dataset.bound = '1';
+    face.addEventListener('click', poke);
+    face.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        poke();
+      }
+    });
+  }
 }
 
 /* 人物轻轻侧头，跟着指针 */
@@ -167,29 +177,27 @@ function bindStage() {
   });
 }
 
-/* 滚动：整块随滚动微动；首屏滚过去后，人物依次换表情 */
-const revealTargets = () => document.querySelectorAll('#about, #life, #archive, #build, .figure, #about h2, #life h2, .band h2, .reel, .cards, .compare, .build ul, .prose p, .facts, .build > .body, .build-foot, .sign');
+/* 滚动入场 */
+const REVEAL_SELECTOR = '#about, #life, #archive, #build, .figure, #about h2, #life h2, .band h2, .build h2, .reel, .cards, .compare, .build ul, .prose p, .facts, .build > .body, .build-foot, .sign';
 const reveal = new IntersectionObserver((entries) => {
   for (const entry of entries) {
     if (!entry.isIntersecting) continue;
     entry.target.classList.add('in');
     reveal.unobserve(entry.target);
   }
-}, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
-
-const itemReveal = new IntersectionObserver((entries) => {
-  for (const entry of entries) {
-    if (!entry.isIntersecting) continue;
-    entry.target.classList.add('in');
-    itemReveal.unobserve(entry.target);
-  }
-}, { threshold: 0.05 });
+}, { rootMargin: '0px 0px -6% 0px', threshold: 0.04 });
 
 function observeItems() {
-  for (const el of document.querySelectorAll('#about, #life, #archive, #build, .facts, .reel, .cards, .compare, .build ul')) {
-    if (el.dataset.itemsWatched) continue;
-    el.dataset.itemsWatched = '1';
-    itemReveal.observe(el);
+  for (const el of document.querySelectorAll(REVEAL_SELECTOR)) {
+    if (el.classList.contains('in')) continue;
+    const rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight * 0.96 && rect.bottom > 0) {
+      el.classList.add('in');
+      continue;
+    }
+    if (el.dataset.watchedReveal) continue;
+    el.dataset.watchedReveal = '1';
+    reveal.observe(el);
   }
 }
 
@@ -220,19 +228,16 @@ function onScroll() {
     stage = document.querySelector('.stage') || stage;
     if (!stage) return;
     const yNow = window.scrollY || document.documentElement.scrollTop;
-    // 解锁时会把 page 停在正文开头（此刻 y 还在钉住段里），到达后这里把 span 归零
     if (halt.span && (yNow >= halt.span || yNow === 0)) halt.span = 0;
     halt.lastY = yNow;
     const state = haltState();
     if (state.locked !== halt.locked || (state.locked && halt.locked && Math.abs(yNow - (halt.expectY ?? yNow)) > 40)) {
       halt.locked = state.locked;
       if (halt.locked && !halt.span) halt.span = Math.max(720, window.innerHeight * 2.2);
-      // 未钉住时卡片在文档里上下居中；钉住后改为 fixed + 同一个 top，位置不跳
       const stEl = document.querySelector('.stage');
       if (stEl) stEl.style.setProperty('--stage-pad', `${Math.max(0, Math.round((window.innerHeight - stEl.offsetHeight - 78) / 2))}px`);
       const wrapEl = document.querySelector('.stage-wrap');
       root.classList.toggle('halt-lock', halt.locked);
-      // 首屏固定时隐藏页头，避免盖住卡片
       const barEl = document.querySelector('.bar');
       if (barEl) {
         barEl.style.setProperty('transition', 'opacity .25s ease');
@@ -241,15 +246,12 @@ function onScroll() {
       }
       if (wrapEl) {
         if (halt.locked) {
-          // 外层保持原高度（文档不回流），只在下面垫出滚动距离；stage 变成浮层
           wrapEl.style.setProperty('--halt-wrap-h', `${wrapEl.getBoundingClientRect().height}px`);
           wrapEl.style.setProperty('--halt-span', `${state.span}px`);
           wrapEl.style.setProperty('--halt-hang', `${Math.round(window.innerHeight * 0.7)}px`);
           wrapEl.style.setProperty('margin-bottom', `${state.span}px`);
           halt.expectY = yNow;
         } else {
-          // 放出来前先把滚动位置挪到正文开头，避免首屏“跳回顶上”
-          // 放出来：正文在 stage 下面自然接上，留一点悬空让首屏最后一下也看得见
           for (const prop of ['--halt-span', '--halt-hang', '--halt-wrap-h', 'height', 'margin-bottom']) wrapEl.style.removeProperty(prop);
         }
       }
@@ -265,48 +267,18 @@ function onScroll() {
     }
   });
 }
-addEventListener('scroll', onScroll, { passive: true });
-addEventListener('resize', onScroll, { passive: true });
-
-/* 语言切换：以首屏 DOM 为模板重建结构（保留视频元素），再换文案 */
-function renderAll(lang) {
-  if (shellTemplate) {
-    resetHalt();
-    const slot = document.querySelector('main#home') || document.body;
-    slot.innerHTML = shellTemplate;
-    rebind();
-    for (const node of revealTargets()) reveal.observe(node);
-    root.dispatchEvent(new Event('postcard-rendered'));
-  }
-  translate(lang);
-  onScroll();
-}
-
-/* 首屏：主脚本在 <head> 先跑（立刻换语言、不闪），等 DOM 解析完再渲染清单；
-   静态版和 Next 版共用这一份脚本 */
-function resetHalt() {
-  root.classList.remove('halt-lock');
-  const wrapEl = document.querySelector('.stage-wrap');
-  if (wrapEl) for (const prop of ['--halt-span', '--halt-wrap-h', 'height', 'margin-bottom']) wrapEl.style.removeProperty(prop);
-  halt.locked = false;
-  halt.span = 0;
-}
 
 function boot() {
+  if (initialized) return;
+  initialized = true;
   const lang = pickLanguage();
-  const html = root.innerHTML;
-  const realStart = html.indexOf('<!--REAL-->') + '<!--REAL-->'.length;
-  const after = html.slice(realStart);
-  shellTemplate = after.slice(after.indexOf('<main'), after.indexOf('</main>') + '</main>'.length) || null;
-  // 骨架页和正文都是首屏结构，正文才是渲染目标：重建一次，让两棵结构对齐
-  // 只换 <main> 的内容，页头/页脚和 <head> 都不动
-  const slot = document.querySelector('main#home') || document.body;
-  slot.innerHTML = shellTemplate;
   document.getElementById('postcard-pre')?.remove();
   root.classList.remove('halt-lock');
-  rebind();
+  bindControls();
   translate(lang);
-  for (const node of revealTargets()) reveal.observe(node);
+  observeItems();
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', onScroll, { passive: true });
   onScroll();
   requestAnimationFrame(() => document.querySelector('.figure')?.classList.add('in'));
   const stInit = document.querySelector('.stage');
@@ -322,4 +294,3 @@ function start() {
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, { once: true });
 else start();
-
