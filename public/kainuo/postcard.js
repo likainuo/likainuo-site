@@ -23,6 +23,14 @@ function pickLanguage() {
 const ESCAPES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' };
 const esc = (value) => String(value ?? '').replace(/[&<>"]/g, (c) => ESCAPES[c]);
 
+/* 静态版把图片放在 ./img/，Next 版在 /kainuo/img/：从本脚本自己的 src 推导前缀，i18n 里统一写 img/... */
+const IMG_BASE = (() => {
+  const self = [...document.scripts].find((s) => /postcard\.js/.test(s.src));
+  const src = self ? new URL(self.src, location.href).pathname : '';
+  return src.startsWith('/kainuo/') ? '/kainuo' : '';
+})();
+const img = (src) => IMG_BASE + '/' + String(src).replace(/^\/+/, '');
+
 /* 列表内容走 i18n：原地更新，不销毁首屏视频节点 */
 function renderLists(text) {
   const facts = document.querySelector('[data-i18n-list]');
@@ -48,6 +56,18 @@ function renderLists(text) {
     const head = `<div class="row head" role="row"><span role="columnheader">${h1}</span><span role="columnheader">${h2}</span></div>`;
     compare.innerHTML = head + text.rows
       .map(([say, means]) => `<div class="row" role="row"><span role="cell">${esc(say)}</span><span role="cell">${esc(means)}</span></div>`)
+      .join('');
+  }
+  const sheet = document.querySelector('[data-i18n-sheet]');
+  if (sheet && Array.isArray(text.sheet)) {
+    sheet.innerHTML = (text.sheet || [])
+      .map(([year, src, caption]) => `<li><img src="${esc(img(src))}" alt="${esc(caption || year)}" loading="lazy" decoding="async"><b>${esc(year)}</b><span>${esc(caption || '')}</span></li>`)
+      .join('');
+  }
+  const strip = document.querySelector('[data-i18n-strip]');
+  if (strip && Array.isArray(text.strip)) {
+    strip.innerHTML = (text.strip || [])
+      .map(([src, caption]) => `<figure><img src="${esc(img(src))}" alt="${esc(caption)}" loading="lazy" decoding="async"><figcaption>${esc(caption)}</figcaption></figure>`)
       .join('');
   }
   const report = document.querySelector('[data-i18n-report]');
@@ -178,7 +198,7 @@ function bindStage() {
 }
 
 /* 滚动入场 */
-const REVEAL_SELECTOR = '#about, #life, #archive, #build, .figure, #about h2, #life h2, .band h2, .build h2, .reel, .cards, .compare, .build ul, .prose p, .facts, .build > .body, .build-foot, .sign';
+const REVEAL_SELECTOR = '#about, #life, #archive, #build, .figure, #about h2, #life h2, .band h2, .build h2, .reel, .cards, .compare, .build ul, .prose p, .facts, .build > .body, .build-foot, .sign, .strip, .sheet';
 const reveal = new IntersectionObserver((entries) => {
   for (const entry of entries) {
     if (!entry.isIntersecting) continue;

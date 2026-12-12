@@ -102,6 +102,13 @@ export default function PostcardMarkup() {
           <li><time>2010</time><span></span></li>
         </ol>
         <p className="body en lifeFoot" data-i18n="lifeFoot"></p>
+
+        <div className="strip reveal" data-i18n-strip="strip" data-i18n-aria="stripLabel" aria-label="A few of the good ones"></div>
+
+        <figure className="sheet reveal">
+          <figcaption data-i18n="sheetCap">Every year I have a photo of.</figcaption>
+          <ol className="sheet-grid" data-i18n-sheet="sheet"></ol>
+        </figure>
       </section>
       
       <section id="archive" className="chapters">
