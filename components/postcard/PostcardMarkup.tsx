@@ -135,13 +135,26 @@ export default function PostcardMarkup() {
         <p className="body" data-i18n="buildBody"></p>
         <ul data-i18n-report="report"></ul>
         <p className="body build-foot" data-i18n="buildFoot"></p>
+
+        <div className="projects">
+          <h3 data-i18n="projTitle">Things I built</h3>
+          <p className="body" data-i18n="projBody"></p>
+          <div className="proj-grid" data-i18n-projects="projects"></div>
+          <p className="proj-gh"><a className="btn ghost gh-btn" rel="me noopener" href="#" data-i18n="projGhLabel" hidden>See it on GitHub ↗</a></p>
+          <p className="proj-note" data-i18n="projNote"></p>
+        </div>
+
         <p className="sign" data-i18n="sign">— Kainuo</p>
       </section>
       </main>
       
       <footer id="contact">
         <p data-i18n="footLead">Best reached by email.</p>
-        <a href="mailto:me@likainuo.com">me@likainuo.com</a>
+        <ul className="links">
+          <li><a href="mailto:me@likainuo.com">me@likainuo.com</a></li>
+          <li className="gh" hidden><a rel="me noopener" href="#" data-i18n="ghLabel">GitHub</a></li>
+          <li className="tel" hidden><a href="tel:" data-i18n="telLabel">Call</a></li>
+        </ul>
         <span>Charlotte, NC · 2026</span>
       </footer>
     </div>

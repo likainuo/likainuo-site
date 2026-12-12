@@ -23,6 +23,35 @@ function pickLanguage() {
 const ESCAPES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' };
 const esc = (value) => String(value ?? '').replace(/[&<>"]/g, (c) => ESCAPES[c]);
 
+/* ── 联系方式：改这一处就同时变页脚、GitHub 和电话入口 ──
+   把 GITHUB 换成他的账号、PHONE 换成他的号码即可；留空则自动隐藏入口。 */
+const GITHUB = '';          // 例如 'kainuoli'
+const PHONE = '';           // 例如 '+19805551234'
+
+function fillLinks() {
+  const gh = document.querySelector('footer .gh');
+  const ghA = gh && gh.querySelector('a');
+  if (gh && ghA && GITHUB) {
+    ghA.href = 'https://github.com/' + GITHUB.replace(/^@/, '');
+    gh.hidden = false;
+  }
+  const ghBtn = document.querySelector('.gh-btn');
+  if (ghBtn && GITHUB) {
+    ghBtn.href = 'https://github.com/' + GITHUB.replace(/^@/, '');
+    ghBtn.hidden = false;
+  }
+  const tel = document.querySelector('footer .tel');
+  const telA = tel && tel.querySelector('a');
+  if (tel && telA && PHONE) {
+    const digits = String(PHONE).replace(/[^\d+]/g, '');
+    telA.href = 'tel:' + digits;
+    const m = digits.match(/^\+1(\d{3})(\d{3})(\d{4})$/);
+    telA.textContent = m ? `(${m[1]}) ${m[2]}-${m[3]}` : digits;
+    telA.dataset.i18n = '';
+    tel.hidden = false;
+  }
+}
+
 /* 静态版把图片放在 ./img/，Next 版在 /kainuo/img/：从本脚本自己的 src 推导前缀，i18n 里统一写 img/... */
 const IMG_BASE = (() => {
   const self = [...document.scripts].find((s) => /postcard\.js/.test(s.src));
@@ -64,8 +93,7 @@ function renderLists(text) {
       .map(([year, src, caption]) => `<li><img src="${esc(img(src))}" alt="${esc(caption || year)}" loading="lazy" decoding="async"><b>${esc(year)}</b><span>${esc(caption || '')}</span></li>`)
       .join('');
   }
-  const strip = document.querySelector('[data-i18n-strip]');
-  if (strip && Array.isArray(text.strip)) {
+  const strip = document.querySelector('[data-i18n-strip]');  if (strip && Array.isArray(text.strip)) {
     strip.innerHTML = (text.strip || [])
       .map(([src, caption]) => `<figure><img src="${esc(img(src))}" alt="${esc(caption)}" loading="lazy" decoding="async"><figcaption>${esc(caption)}</figcaption></figure>`)
       .join('');
@@ -74,6 +102,16 @@ function renderLists(text) {
   if (report && Array.isArray(text.report)) {
     report.innerHTML = text.report
       .map(([subject, grade, note]) => `<li><b>${esc(subject)}</b><small>${esc(note)}</small><em class="grade">${esc(grade)}</em></li>`)
+      .join('');
+  }
+  const proj = document.querySelector('[data-i18n-projects]');
+  if (proj && Array.isArray(text.projects)) {
+    proj.innerHTML = (text.projects || [])
+      .map(([title, body, stack, href]) => {
+        const tag = href ? 'a' : 'article';
+        const attr = href ? ` href="${esc(href)}" rel="noopener"` : '';
+        return `<${tag}${attr}><b>${esc(title)}</b><span>${esc(body)}</span><small>${esc(stack)}</small></${tag}>`;
+      })
       .join('');
   }
 }
@@ -198,7 +236,7 @@ function bindStage() {
 }
 
 /* 滚动入场 */
-const REVEAL_SELECTOR = '#about, #life, #archive, #build, .figure, #about h2, #life h2, .band h2, .build h2, .reel, .cards, .compare, .build ul, .prose p, .facts, .build > .body, .build-foot, .sign, .strip, .sheet';
+const REVEAL_SELECTOR = '#about, #life, #archive, #build, .figure, #about h2, #life h2, .band h2, .build h2, .reel, .cards, .compare, .build ul, .prose p, .facts, .build > .body, .build-foot, .sign, .strip, .sheet, .projects';
 const reveal = new IntersectionObserver((entries) => {
   for (const entry of entries) {
     if (!entry.isIntersecting) continue;
@@ -288,6 +326,16 @@ function onScroll() {
   });
 }
 
+/* 首屏只预载 calm 段，laugh/shy 等首次滚动或空闲时再预取（省 2MB 首屏流量） */
+function warmClips() {
+  for (const clip of document.querySelectorAll('video.laugh-clip, video.shy-clip')) {
+    if (clip.dataset.warm) continue;
+    clip.dataset.warm = '1';
+    clip.preload = 'auto';
+    clip.load();
+  }
+}
+
 function boot() {
   if (initialized) return;
   initialized = true;
@@ -296,10 +344,13 @@ function boot() {
   root.classList.remove('halt-lock');
   bindControls();
   translate(lang);
+  fillLinks();
   observeItems();
   addEventListener('scroll', onScroll, { passive: true });
   addEventListener('resize', onScroll, { passive: true });
   onScroll();
+  if ('requestIdleCallback' in window) requestIdleCallback(warmClips, { timeout: 2500 });
+  else setTimeout(warmClips, 1200);
   requestAnimationFrame(() => document.querySelector('.figure')?.classList.add('in'));
   const stInit = document.querySelector('.stage');
   if (stInit) stInit.style.setProperty('--stage-pad', `${Math.max(0, Math.round((window.innerHeight - stInit.offsetHeight - 78) / 2))}px`);

@@ -8,6 +8,28 @@
 <title>Kainuo Li · 李楷诺</title>
 <meta name="description" content="Kainuo Li, a tenth grader in Charlotte. A little slow, a little shy, still counts.">
 <meta property="og:image" content="./face.webp">
+<meta property="og:type" content="profile">
+<meta property="profile:first_name" content="Kainuo">
+<meta property="profile:last_name" content="Li">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="./face.webp">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Kainuo Li",
+  "alternateName": ["李楷诺", "Alfred Li"],
+  "url": "https://likainuo.com/",
+  "image": "https://likainuo.com/kainuo/face.webp",
+  "email": "me@likainuo.com",
+  "description": "A tenth grader at Providence High School in Charlotte, North Carolina. Interested in computer science, markets, and getting small things right.",
+  "knowsLanguage": ["zh-CN", "en", "es"],
+  "alumniOf": [
+    { "@type": "EducationalOrganization", "name": "Providence High School" },
+    { "@type": "EducationalOrganization", "name": "British International School of Charlotte" }
+  ]
+}
+</script>
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="stylesheet" href="postcard.css">
@@ -66,8 +88,8 @@ document.documentElement.setAttribute("data-pre", "1");
     <div class="halo"></div>
     <div class="face" role="button" tabindex="0" data-i18n-aria="faceLabel" aria-label="Poke him — he smiles">
       <video class="still-clip calm-clip" muted loop playsinline autoplay preload="auto" poster="face.webp" aria-hidden="true"><source src="idle.mp4" type="video/mp4"></video>
-      <video class="still-clip laugh-clip" muted loop playsinline preload="auto" aria-hidden="true"><source src="laugh.mp4" type="video/mp4"></video>
-      <video class="still-clip shy-clip" muted loop playsinline preload="auto" aria-hidden="true"><source src="shy.mp4" type="video/mp4"></video>
+      <video class="still-clip laugh-clip" muted loop playsinline preload="metadata" aria-hidden="true"><source src="laugh.mp4" type="video/mp4"></video>
+      <video class="still-clip shy-clip" muted loop playsinline preload="metadata" aria-hidden="true"><source src="shy.mp4" type="video/mp4"></video>
       <img src="./face.webp" class="still" width="1080" height="1440" alt="" data-i18n-alt="faceAlt">
       <img src="./face-blink.webp" class="blink" width="1080" height="1440" alt="">
       <img src="./face-shy.webp" class="shy" width="1080" height="1440" alt="">
@@ -153,13 +175,26 @@ document.documentElement.setAttribute("data-pre", "1");
   <p class="body" data-i18n="buildBody"></p>
   <ul data-i18n-report="report"></ul>
   <p class="body build-foot" data-i18n="buildFoot"></p>
+
+  <div class="projects">
+    <h3 data-i18n="projTitle">Things I built</h3>
+    <p class="body" data-i18n="projBody"></p>
+    <div class="proj-grid" data-i18n-projects="projects"></div>
+    <p class="proj-gh"><a class="btn ghost gh-btn" rel="me noopener" href="#" data-i18n="projGhLabel" hidden>See it on GitHub ↗</a></p>
+    <p class="proj-note" data-i18n="projNote"></p>
+  </div>
+
   <p class="sign" data-i18n="sign">— Kainuo</p>
 </section>
 </main>
 
 <footer id="contact">
   <p data-i18n="footLead">Best reached by email.</p>
-  <a href="mailto:me@likainuo.com">me@likainuo.com</a>
+  <ul class="links">
+    <li><a href="mailto:me@likainuo.com">me@likainuo.com</a></li>
+    <li class="gh" hidden><a rel="me noopener" href="#" data-i18n="ghLabel">GitHub</a></li>
+    <li class="tel" hidden><a href="tel:" data-i18n="telLabel">Call</a></li>
+  </ul>
   <span>Charlotte, NC · 2026</span>
 </footer>
 <div id="postcard-pre" hidden>

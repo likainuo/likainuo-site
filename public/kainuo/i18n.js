@@ -101,8 +101,18 @@ const STRINGS = {
       ['AP Macroeconomics & Marketing', 'Active', 'Learning how markets and pricing work — and starting my first data research project.'],
     ],
     buildFoot: 'My teacher\'s note: “Honest, kind, calm, easy to get along with.” I\'ve decided to keep it here too, so people believe it. I\'m still working on being faster at talking.',
+    projTitle: 'Things I built, and could show you.',
+    projBody: 'Not a portfolio yet — the first two are real, the rest is what I am working on this year. Each one is something I can walk you through line by line.',
+    projects: [
+      ['This site', 'Written by hand in HTML, CSS and JavaScript, then rebuilt in Next.js for deployment. Three languages, one timeline, and about forty rounds of edits because I kept wanting the spacing right.', 'HTML · CSS · JS · Next.js', 'https://github.com/bidasdlin'],
+      ['Kaggle RNA 3D', 'Rebuilt the baseline end to end to understand the pipeline, not to chase a rank. The notebook writes down what I tried, including the parts that did not work.', 'Python · pandas · notebooks', ''],
+      ['Pricing and markets', 'A small data project on how game and consumer prices move, using public data. Started from the AP Macroeconomics class I took this year.', 'Python · public data', ''],
+    ],
+    projGhLabel: 'See it on GitHub ↗',
+    projNote: 'More on the way — the research project runs through this school year.',
+
     sign: '— Kainuo',
-    footLead: 'Best reached by email.',
+    footLead: 'Best reached by email.', ghLabel: 'GitHub', telLabel: 'Call',
   },
   zh: {
     title: '李楷诺 · Kainuo Li',
@@ -204,8 +214,18 @@ const STRINGS = {
       ['AP 宏观经济 & 市场营销', '在读', '学市场、定价和激励机制，也在起步做第一个公开数据研究。'],
     ],
     buildFoot: '老师的评语：“诚实、善良、沉稳、好相处。”我决定把它留在这里，免得别人不信。还在练习说话快一点。',
+    projTitle: '做过的东西，能给你看。',
+    projBody: '还不是作品集——前两个是真的，剩下的是今年正在做的。每一个都能坐下来一行一行讲给你听。',
+    projects: [
+      ['这个网站', '纯手写 HTML、CSS 和 JavaScript，部署时用 Next.js 重做了一遍。三种语言、一条时间线，改了大约四十轮，因为间距总想再调对一点。', 'HTML · CSS · JS · Next.js', 'https://github.com/bidasdlin'],
+      ['Kaggle RNA 3D', '把 baseline 从头到尾复现了一遍，是为弄懂流程，不是冲排名。Notebook 里写了试过什么，包括没跑通的部分。', 'Python · pandas · notebook', ''],
+      ['定价与市场', '用公开数据做的一个小项目，看游戏和消费品价格怎么动。起点是今年上的 AP 宏观经济学。', 'Python · 公开数据', ''],
+    ],
+    projGhLabel: '在 GitHub 上看 ↗',
+    projNote: '还在做——科研项目会跑完这一学年。',
+
     sign: '— 楷诺',
-    footLead: '发邮件最容易找到我。',
+    footLead: '发邮件最容易找到我。', ghLabel: 'GitHub', telLabel: '电话',
   },
   es: {
     title: 'Kainuo Li · 李楷诺',
@@ -307,8 +327,18 @@ const STRINGS = {
       ['AP Macroeconomía y Marketing', 'En curso', 'Aprendiendo cómo funcionan los mercados y los precios, y empezando mi primer proyecto de datos.'],
     ],
     buildFoot: 'La nota de mi profesor: “Honesto, amable, tranquilo, fácil de llevar.” Decidí dejarla aquí también, para que la gente lo crea. Sigo practicando para hablar más rápido.',
+    projTitle: 'Cosas que hice y puedo mostrarte.',
+    projBody: 'Todavía no es un portafolio: los dos primeros son reales, el resto es lo que estoy haciendo este año. Cada uno te lo puedo explicar línea por línea.',
+    projects: [
+      ['Este sitio', 'Escrito a mano en HTML, CSS y JavaScript, y luego rehecho en Next.js para publicarlo. Tres idiomas, una línea de tiempo y unas cuarenta rondas de cambios.', 'HTML · CSS · JS · Next.js', 'https://github.com/bidasdlin'],
+      ['Kaggle RNA 3D', 'Rehíce el baseline de principio a fin para entender el proceso, no por el ranking. El notebook anota lo que probé, incluido lo que no funcionó.', 'Python · pandas · notebooks', ''],
+      ['Precios y mercados', 'Un proyecto pequeño con datos públicos sobre cómo se mueven los precios de juegos y productos. Nació de la clase de AP Macroeconomía.', 'Python · datos públicos', ''],
+    ],
+    projGhLabel: 'Verlo en GitHub ↗',
+    projNote: 'Hay más en camino: el proyecto de investigación dura todo el año.',
+
     sign: '— Kainuo',
-    footLead: 'Mejor escríbeme por correo.',
+    footLead: 'Mejor escríbeme por correo.', ghLabel: 'GitHub', telLabel: 'Llamar',
   },
 };
 window.STRINGS = STRINGS;
