@@ -490,6 +490,7 @@ footer a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--acc
 .strip figure:nth-child(3) img{object-position:50% 42%}
 
 .sheet{margin:clamp(36px,5vw,64px) 0 0}
+.sheet-more{margin:18px 0 0}
 .sheet figcaption{color:var(--ink-3);font:600 11px/1.4 var(--sans);letter-spacing:.18em;text-transform:uppercase;margin-bottom:14px}
 .sheet-grid{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:clamp(8px,1.1vw,14px);padding:0;margin:0}
 .sheet-grid li{position:relative;min-width:0}

@@ -41,7 +41,7 @@ const STRINGS = {
       ['2026', 'By the sea', 'Moved from Sacramento to Charlotte, found a beach on the weekend, and a tennis court I didn\'t really use.'],
     ],
     lifeFoot: 'Seventeen years of pictures. This page keeps one feeling from each.',
-    sheetCap: 'One photo from every year I\'ve got one.',
+    sheetCap: 'One photo from every year I\'ve got one.', sheetMore: 'All 598 photos ↗',
     stripLabel: 'A few of the good ones',
     strip: [
       ['img/life/canyon.jpg', 'Somewhere high, looking down.'],
@@ -154,7 +154,7 @@ const STRINGS = {
       ['2026', '海边', '从 Sacramento 搬到 Charlotte，周末找到了海，和一块没怎么用过的网球场。'],
     ],
     lifeFoot: '十七年的照片，这里每一张留一个感觉。',
-    sheetCap: '每年一张，能找到的都在这。',
+    sheetCap: '每年一张，能找到的都在这。', sheetMore: '全部 598 张 ↗',
     stripLabel: '挑出来好看的几张',
     strip: [
       ['img/life/canyon.jpg', '高处，往下看。'],
@@ -267,7 +267,7 @@ const STRINGS = {
       ['2026', 'Junto al mar', 'De Sacramento a Charlotte, una playa el fin de semana y una cancha de tenis que casi no usé.'],
     ],
     lifeFoot: 'Diecisiete años de fotos. Esta página guarda una sensación de cada uno.',
-    sheetCap: 'Una foto de cada año del que tengo una.',
+    sheetCap: 'Una foto de cada año del que tengo una.', sheetMore: 'Las 598 fotos ↗',
     stripLabel: 'Algunas de las buenas',
     strip: [
       ['img/life/canyon.jpg', 'Desde arriba, mirando abajo.'],

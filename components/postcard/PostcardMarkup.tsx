@@ -108,6 +108,7 @@ export default function PostcardMarkup() {
         <figure className="sheet reveal">
           <figcaption data-i18n="sheetCap">Every year I have a photo of.</figcaption>
           <ol className="sheet-grid" data-i18n-sheet="sheet"></ol>
+          <p className="sheet-more"><a className="btn ghost" href="/album" data-i18n="sheetMore">All 598 photos ↗</a></p>
         </figure>
       </section>
       
