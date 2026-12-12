@@ -328,10 +328,15 @@ function onScroll() {
 
 /* 首屏视频 1.7MB，但静帧 face.webp 只有 101KB。
    省流量 / 慢网 / 小屏时只画静帧，不下载视频；条件好了再按需加载。 */
+/* 只拦真正的慢网：slow-2g / 2g，或用户开了省流量。
+   3g 及以下会造成误判（很多 Wi-Fi 也会报 3g），所以不拦。 */
 function wantsVideo() {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
   const conn = navigator.connection;
-  if (conn && (conn.saveData || /(^|-)2g$/.test(conn.effectiveType || ''))) return false;
+  if (!conn) return true;
+  if (conn.saveData) return false;
+  const type = conn.effectiveType || '';
+  if (type === 'slow-2g' || type === '2g') return false;
   return true;
 }
 
