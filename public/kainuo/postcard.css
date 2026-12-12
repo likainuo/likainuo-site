@@ -224,6 +224,14 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
 }
 .face img { opacity: 0; }
 .face .still { opacity: 1; }
+/* 无视频模式（省流量/慢网/小屏）：静帧顶上，表情用不同 webp 切 */
+:root[data-novideo] .face .still-clip { display: none; }
+:root[data-novideo] .face { cursor: pointer; }
+:root[data-novideo] .face .shy,
+:root[data-novideo] .face .laugh { opacity: 0; }
+:root[data-novideo][data-mood=shy] .face .shy { opacity: 1; }
+:root[data-novideo][data-mood=laugh] .face .laugh { opacity: 1; }
+:root[data-novideo] .face img { transition: opacity .3s var(--ease); }
 .face video { z-index: 1; }
 .laugh-clip, .shy-clip,
 :root:is([data-mood=shy], [data-mood=laugh]) .calm-clip { opacity: 0; }

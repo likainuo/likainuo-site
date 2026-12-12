@@ -87,9 +87,9 @@ document.documentElement.setAttribute("data-pre", "1");
     <div class="shadow"></div>
     <div class="halo"></div>
     <div class="face" role="button" tabindex="0" data-i18n-aria="faceLabel" aria-label="Poke him — he smiles">
-      <video class="still-clip calm-clip" muted loop playsinline autoplay preload="auto" poster="face.webp" aria-hidden="true"><source src="idle.mp4" type="video/mp4"></video>
-      <video class="still-clip laugh-clip" muted loop playsinline preload="metadata" aria-hidden="true"><source src="laugh.mp4" type="video/mp4"></video>
-      <video class="still-clip shy-clip" muted loop playsinline preload="metadata" aria-hidden="true"><source src="shy.mp4" type="video/mp4"></video>
+      <video class="still-clip calm-clip" muted loop playsinline preload="none" poster="face.webp" aria-hidden="true"><source data-src="idle.mp4" type="video/mp4"></video>
+      <video class="still-clip laugh-clip" muted loop playsinline preload="none" aria-hidden="true"><source data-src="laugh.mp4" type="video/mp4"></video>
+      <video class="still-clip shy-clip" muted loop playsinline preload="none" aria-hidden="true"><source data-src="shy.mp4" type="video/mp4"></video>
       <img src="./face.webp" class="still" width="1080" height="1440" alt="" data-i18n-alt="faceAlt">
       <img src="./face-blink.webp" class="blink" width="1080" height="1440" alt="">
       <img src="./face-shy.webp" class="shy" width="1080" height="1440" alt="">

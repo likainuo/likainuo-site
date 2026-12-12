@@ -104,7 +104,7 @@ const STRINGS = {
     projTitle: 'Things I built, and could show you.',
     projBody: 'Not a portfolio yet — the first two are real, the rest is what I am working on this year. Each one is something I can walk you through line by line.',
     projects: [
-      ['This site', 'Written by hand in HTML, CSS and JavaScript, then rebuilt in Next.js for deployment. Three languages, one timeline, and about forty rounds of edits because I kept wanting the spacing right.', 'HTML · CSS · JS · Next.js', 'https://github.com/bidasdlin'],
+      ['This site', 'Written by hand in HTML, CSS and JavaScript, then rebuilt in Next.js for deployment. Three languages, one timeline, and about forty rounds of edits because I kept wanting the spacing right.', 'HTML · CSS · JS · Next.js', ''],
       ['Kaggle RNA 3D', 'Rebuilt the baseline end to end to understand the pipeline, not to chase a rank. The notebook writes down what I tried, including the parts that did not work.', 'Python · pandas · notebooks', ''],
       ['Pricing and markets', 'A small data project on how game and consumer prices move, using public data. Started from the AP Macroeconomics class I took this year.', 'Python · public data', ''],
     ],
@@ -217,7 +217,7 @@ const STRINGS = {
     projTitle: '做过的东西，能给你看。',
     projBody: '还不是作品集——前两个是真的，剩下的是今年正在做的。每一个都能坐下来一行一行讲给你听。',
     projects: [
-      ['这个网站', '纯手写 HTML、CSS 和 JavaScript，部署时用 Next.js 重做了一遍。三种语言、一条时间线，改了大约四十轮，因为间距总想再调对一点。', 'HTML · CSS · JS · Next.js', 'https://github.com/bidasdlin'],
+      ['这个网站', '纯手写 HTML、CSS 和 JavaScript，部署时用 Next.js 重做了一遍。三种语言、一条时间线，改了大约四十轮，因为间距总想再调对一点。', 'HTML · CSS · JS · Next.js', ''],
       ['Kaggle RNA 3D', '把 baseline 从头到尾复现了一遍，是为弄懂流程，不是冲排名。Notebook 里写了试过什么，包括没跑通的部分。', 'Python · pandas · notebook', ''],
       ['定价与市场', '用公开数据做的一个小项目，看游戏和消费品价格怎么动。起点是今年上的 AP 宏观经济学。', 'Python · 公开数据', ''],
     ],
@@ -330,7 +330,7 @@ const STRINGS = {
     projTitle: 'Cosas que hice y puedo mostrarte.',
     projBody: 'Todavía no es un portafolio: los dos primeros son reales, el resto es lo que estoy haciendo este año. Cada uno te lo puedo explicar línea por línea.',
     projects: [
-      ['Este sitio', 'Escrito a mano en HTML, CSS y JavaScript, y luego rehecho en Next.js para publicarlo. Tres idiomas, una línea de tiempo y unas cuarenta rondas de cambios.', 'HTML · CSS · JS · Next.js', 'https://github.com/bidasdlin'],
+      ['Este sitio', 'Escrito a mano en HTML, CSS y JavaScript, y luego rehecho en Next.js para publicarlo. Tres idiomas, una línea de tiempo y unas cuarenta rondas de cambios.', 'HTML · CSS · JS · Next.js', ''],
       ['Kaggle RNA 3D', 'Rehíce el baseline de principio a fin para entender el proceso, no por el ranking. El notebook anota lo que probé, incluido lo que no funcionó.', 'Python · pandas · notebooks', ''],
       ['Precios y mercados', 'Un proyecto pequeño con datos públicos sobre cómo se mueven los precios de juegos y productos. Nació de la clase de AP Macroeconomía.', 'Python · datos públicos', ''],
     ],

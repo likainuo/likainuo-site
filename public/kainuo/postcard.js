@@ -326,13 +326,41 @@ function onScroll() {
   });
 }
 
+/* 首屏视频 1.7MB，但静帧 face.webp 只有 101KB。
+   省流量 / 慢网 / 小屏时只画静帧，不下载视频；条件好了再按需加载。 */
+function wantsVideo() {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
+  const conn = navigator.connection;
+  if (conn && (conn.saveData || /(^|-)2g$/.test(conn.effectiveType || ''))) return false;
+  return true;
+}
+
 /* 首屏只预载 calm 段，laugh/shy 等首次滚动或空闲时再预取（省 2MB 首屏流量） */
 function warmClips() {
+  if (!wantsVideo()) return;
   for (const clip of document.querySelectorAll('video.laugh-clip, video.shy-clip')) {
     if (clip.dataset.warm) continue;
     clip.dataset.warm = '1';
     clip.preload = 'auto';
     clip.load();
+  }
+}
+
+function bootVideo() {
+  if (!wantsVideo()) {
+    /* 放弃视频：静帧接管；source 本来就没绑定 src，这里不用再拆 */
+    root.dataset.novideo = '1';
+    return;
+  }
+  /* 绑定 src 并让 calm 段起来 */
+  for (const s of document.querySelectorAll('video.still-clip source[data-src]')) {
+    s.src = s.dataset.src;
+  }
+  const calm = document.querySelector('video.calm-clip');
+  if (calm) {
+    calm.preload = 'auto';
+    calm.load();
+    calm.play?.().catch(() => {});
   }
 }
 
@@ -349,6 +377,7 @@ function boot() {
   addEventListener('scroll', onScroll, { passive: true });
   addEventListener('resize', onScroll, { passive: true });
   onScroll();
+  bootVideo();
   if ('requestIdleCallback' in window) requestIdleCallback(warmClips, { timeout: 2500 });
   else setTimeout(warmClips, 1200);
   requestAnimationFrame(() => document.querySelector('.figure')?.classList.add('in'));

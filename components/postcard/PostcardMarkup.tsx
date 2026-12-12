@@ -47,9 +47,9 @@ export default function PostcardMarkup() {
           <div className="shadow"></div>
           <div className="halo"></div>
           <div className="face" role="button" tabIndex={0} data-i18n-aria="faceLabel" aria-label="Poke him — he smiles">
-            <video className="still-clip calm-clip" muted loop playsInline autoPlay preload="auto" poster="/kainuo/face.webp" aria-hidden={true}><source src="/kainuo/idle.mp4" type="video/mp4" /></video>
-            <video className="still-clip laugh-clip" muted loop playsInline preload="auto" aria-hidden={true}><source src="/kainuo/laugh.mp4" type="video/mp4" /></video>
-            <video className="still-clip shy-clip" muted loop playsInline preload="auto" aria-hidden={true}><source src="/kainuo/shy.mp4" type="video/mp4" /></video>
+            <video className="still-clip calm-clip" muted loop playsInline preload="none" poster="/kainuo/face.webp" aria-hidden={true}><source data-src="/kainuo/idle.mp4" type="video/mp4" /></video>
+            <video className="still-clip laugh-clip" muted loop playsInline preload="none" aria-hidden={true}><source data-src="/kainuo/laugh.mp4" type="video/mp4" /></video>
+            <video className="still-clip shy-clip" muted loop playsInline preload="none" aria-hidden={true}><source data-src="/kainuo/shy.mp4" type="video/mp4" /></video>
             <img src="/kainuo/face.webp" className="still" width="1080" height="1440" alt="" data-i18n-alt="faceAlt" />
             <img src="/kainuo/face-blink.webp" className="blink" width="1080" height="1440" alt="" />
             <img src="/kainuo/face-shy.webp" className="shy" width="1080" height="1440" alt="" />
