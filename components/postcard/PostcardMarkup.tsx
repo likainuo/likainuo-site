@@ -141,7 +141,7 @@ export default function PostcardMarkup() {
           <h3 data-i18n="projTitle">Things I built</h3>
           <p className="body" data-i18n="projBody"></p>
           <div className="proj-grid" data-i18n-projects="projects"></div>
-          <p className="proj-gh"><a className="btn ghost gh-btn" rel="me noopener" href="#" data-i18n="projGhLabel" hidden>See it on GitHub ↗</a></p>
+          <p className="proj-gh" hidden><a className="btn ghost gh-btn" rel="me noopener" href="#" data-i18n="projGhLabel" hidden>See it on GitHub ↗</a></p>
           <p className="proj-note" data-i18n="projNote"></p>
         </div>
 

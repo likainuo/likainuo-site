@@ -35,10 +35,14 @@ function fillLinks() {
     ghA.href = 'https://github.com/' + GITHUB.replace(/^@/, '');
     gh.hidden = false;
   }
+  const ghWrap = document.querySelector('.proj-gh');
   const ghBtn = document.querySelector('.gh-btn');
   if (ghBtn && GITHUB) {
     ghBtn.href = 'https://github.com/' + GITHUB.replace(/^@/, '');
     ghBtn.hidden = false;
+    if (ghWrap) ghWrap.hidden = false;
+  } else if (ghWrap) {
+    ghWrap.hidden = true;
   }
   const tel = document.querySelector('footer .tel');
   const telA = tel && tel.querySelector('a');
@@ -90,12 +94,13 @@ function renderLists(text) {
   const sheet = document.querySelector('[data-i18n-sheet]');
   if (sheet && Array.isArray(text.sheet)) {
     sheet.innerHTML = (text.sheet || [])
-      .map(([year, src, caption]) => `<li><img src="${esc(img(src))}" alt="${esc(caption || year)}" loading="lazy" decoding="async"><b>${esc(year)}</b><span>${esc(caption || '')}</span></li>`)
+      .map(([year, src, caption], idx) => `<li><button type="button" class="photo-btn" data-gallery="sheet" data-idx="${idx}" aria-label="${esc(year + (caption ? ' — ' + caption : ''))}"><img src="${esc(img(src))}" alt="${esc(caption || year)}" loading="lazy" decoding="async"><b>${esc(year)}</b><span>${esc(caption || '')}</span></button></li>`)
       .join('');
   }
-  const strip = document.querySelector('[data-i18n-strip]');  if (strip && Array.isArray(text.strip)) {
+  const strip = document.querySelector('[data-i18n-strip]');
+  if (strip && Array.isArray(text.strip)) {
     strip.innerHTML = (text.strip || [])
-      .map(([src, caption]) => `<figure><img src="${esc(img(src))}" alt="${esc(caption)}" loading="lazy" decoding="async"><figcaption>${esc(caption)}</figcaption></figure>`)
+      .map(([src, caption], idx) => `<figure><button type="button" class="photo-btn" data-gallery="strip" data-idx="${idx}" aria-label="${esc(caption)}"><img src="${esc(img(src))}" alt="${esc(caption)}" loading="lazy" decoding="async"></button><figcaption>${esc(caption)}</figcaption></figure>`)
       .join('');
   }
   const report = document.querySelector('[data-i18n-report]');
@@ -161,8 +166,7 @@ function setMood(next) {
     button.classList.toggle('on', selected);
     button.setAttribute('aria-pressed', String(selected));
   }
-  let key = mood.current[0].toUpperCase() + mood.current.slice(1);
-  if (mood.current === 'shy' && !document.querySelector('video.shy-clip source[src]')) key = 'Calm';
+  const key = mood.current[0].toUpperCase() + mood.current.slice(1);
   bubble = document.querySelector('#bubble') || bubble;
   aside = document.querySelector('#aside-text') || aside;
   if (!bubble || !aside) return;
@@ -369,13 +373,102 @@ function bootVideo() {
   }
 }
 
+/* 首页照片轻灯箱：点 .strip 或 .sheet-grid 里的照片可放大并 ←/→ 翻页 */
+let lbState = null;
+
+function closeLightbox() {
+  if (!lbState) return;
+  lbState.el.remove();
+  document.body.style.overflow = lbState.prevOverflow;
+  removeEventListener('keydown', lbState.onKey);
+  lbState = null;
+}
+
+function renderLightbox() {
+  if (!lbState) return;
+  const item = lbState.items[lbState.idx];
+  if (!item) return;
+  lbState.imgEl.src = item.src;
+  lbState.imgEl.alt = item.caption || '';
+  lbState.capEl.textContent = item.caption
+    ? `${item.caption} · ${lbState.idx + 1} / ${lbState.items.length}`
+    : `${lbState.idx + 1} / ${lbState.items.length}`;
+}
+
+function openLightbox(gallery, idx) {
+  const text = strings[currentLang()] || strings.en;
+  const items = gallery === 'sheet'
+    ? (text.sheet || []).map(([year, src, cap]) => ({ src: img(src), caption: cap ? `${year} · ${cap}` : String(year) }))
+    : (text.strip || []).map(([src, cap]) => ({ src: img(src), caption: cap || '' }));
+  if (!items.length) return;
+  closeLightbox();
+
+  const el = document.createElement('div');
+  el.className = 'pc-lightbox';
+  el.setAttribute('role', 'dialog');
+  el.setAttribute('aria-modal', 'true');
+  el.innerHTML =
+    '<button type="button" class="pc-lb-close" aria-label="Close">✕</button>' +
+    '<button type="button" class="pc-lb-nav pc-lb-prev" aria-label="Previous">←</button>' +
+    '<img alt="">' +
+    '<button type="button" class="pc-lb-nav pc-lb-next" aria-label="Next">→</button>' +
+    '<p class="pc-lb-cap"></p>';
+
+  const imgEl = el.querySelector('img');
+  const capEl = el.querySelector('.pc-lb-cap');
+  const step = (delta) => {
+    if (!lbState) return;
+    lbState.idx = (lbState.idx + delta + lbState.items.length) % lbState.items.length;
+    renderLightbox();
+  };
+  el.addEventListener('click', closeLightbox);
+  imgEl.addEventListener('click', (e) => e.stopPropagation());
+  el.querySelector('.pc-lb-close').addEventListener('click', (e) => { e.stopPropagation(); closeLightbox(); });
+  el.querySelector('.pc-lb-prev').addEventListener('click', (e) => { e.stopPropagation(); step(-1); });
+  el.querySelector('.pc-lb-next').addEventListener('click', (e) => { e.stopPropagation(); step(1); });
+
+  let startX = null;
+  el.addEventListener('touchstart', (e) => { startX = e.touches[0]?.clientX ?? null; }, { passive: true });
+  el.addEventListener('touchend', (e) => {
+    if (startX === null) return;
+    const dx = (e.changedTouches[0]?.clientX ?? 0) - startX;
+    startX = null;
+    if (Math.abs(dx) > 42) step(dx < 0 ? 1 : -1);
+  }, { passive: true });
+
+  const onKey = (e) => {
+    if (e.key === 'Escape') closeLightbox();
+    else if (e.key === 'ArrowRight') step(1);
+    else if (e.key === 'ArrowLeft') step(-1);
+  };
+  addEventListener('keydown', onKey);
+  const prevOverflow = document.body.style.overflow;
+  document.body.style.overflow = 'hidden';
+  document.body.appendChild(el);
+  lbState = { el, imgEl, capEl, items, idx: Math.max(0, Math.min(idx, items.length - 1)), onKey, prevOverflow };
+  renderLightbox();
+}
+
+function bindGallery() {
+  const life = document.querySelector('#life');
+  if (!life || life.dataset.galleryBound) return;
+  life.dataset.galleryBound = '1';
+  life.addEventListener('click', (e) => {
+    const btn = e.target.closest?.('.photo-btn[data-gallery]');
+    if (!btn) return;
+    openLightbox(btn.dataset.gallery, Number(btn.dataset.idx) || 0);
+  });
+}
+
 function boot() {
   if (initialized) return;
+  if (!document.querySelector('main#home')) return;
   initialized = true;
   const lang = pickLanguage();
   document.getElementById('postcard-pre')?.remove();
   root.classList.remove('halt-lock');
   bindControls();
+  bindGallery();
   translate(lang);
   fillLinks();
   observeItems();

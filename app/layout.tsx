@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import { BootScripts } from "@/components/postcard/Boot";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://likainuo.com"),
@@ -46,7 +45,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         />
       </head>
       <body className="min-h-full antialiased">
-        <BootScripts />
         {children}
       </body>
     </html>
