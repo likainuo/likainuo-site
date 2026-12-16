@@ -240,7 +240,7 @@ const COPY: Record<
 
 function detectLang(): Lang {
   try {
-    const saved = localStorage.getItem("kainuo-lang");
+    const saved = localStorage.getItem("kainuo-lang-pref");
     if (saved === "en" || saved === "zh" || saved === "es") return saved;
   } catch { /* ignore */ }
   return "en";
@@ -259,7 +259,7 @@ export default function PricingLab() {
     setLang(next);
     document.documentElement.lang = next === "zh" ? "zh-CN" : next;
     try {
-      localStorage.setItem("kainuo-lang", next);
+      localStorage.setItem("kainuo-lang-pref", next);
     } catch { /* ignore */ }
   };
 

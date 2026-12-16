@@ -73,16 +73,9 @@ const COPY: Record<
 
 function detectLang(): Lang {
   try {
-    const saved = localStorage.getItem("kainuo-lang");
+    const saved = localStorage.getItem("kainuo-lang-pref");
     if (saved === "en" || saved === "zh" || saved === "es") return saved;
   } catch { /* ignore */ }
-  if (typeof navigator !== "undefined") {
-    const pref = navigator.languages?.find((t) => /^(en|zh|es)/i.test(t));
-    if (pref) {
-      const code = pref.slice(0, 2).toLowerCase();
-      if (code === "en" || code === "zh" || code === "es") return code;
-    }
-  }
   return "en";
 }
 
@@ -113,7 +106,7 @@ export default function AlbumGrid({ photos }: { photos: AlbumPhoto[] }) {
     setLang(next);
     document.documentElement.lang = next === "zh" ? "zh-CN" : next;
     try {
-      localStorage.setItem("kainuo-lang", next);
+      localStorage.setItem("kainuo-lang-pref", next);
     } catch { /* ignore */ }
   };
 

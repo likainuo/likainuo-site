@@ -12,11 +12,13 @@ let sayTimer;
 let moodBeforePoke = 'calm';
 let initialized = false;
 
+const LANG_KEY = 'kainuo-lang-pref';
+
 function pickLanguage() {
-  const saved = localStorage.getItem('kainuo-lang');
-  if (LANGS.includes(saved)) return saved;
-  const preferred = navigator.languages?.find((tag) => /^(en|zh|es)/i.test(tag));
-  if (preferred) return preferred.slice(0, 2).toLowerCase();
+  try {
+    const saved = localStorage.getItem(LANG_KEY);
+    if (LANGS.includes(saved)) return saved;
+  } catch { /* ignore */ }
   return 'en';
 }
 
@@ -134,7 +136,7 @@ function renderLists(text) {
   }
 }
 
-function translate(lang) {
+function translate(lang, persist = false) {
   const safeLang = LANGS.includes(lang) ? lang : 'en';
   const text = strings[safeLang] || strings.en;
   activeLang = safeLang;
@@ -163,9 +165,11 @@ function translate(lang) {
   for (const button of document.querySelectorAll('[data-lang]')) {
     button.setAttribute('aria-pressed', String(button.dataset.lang === safeLang));
   }
-  try {
-    localStorage.setItem('kainuo-lang', safeLang);
-  } catch { /* ignore private mode */ }
+  if (persist) {
+    try {
+      localStorage.setItem(LANG_KEY, safeLang);
+    } catch { /* ignore private mode */ }
+  }
   observeItems();
   setMood(mood.current);
 }
@@ -213,7 +217,7 @@ function bindControls() {
   for (const button of document.querySelectorAll('[data-lang]')) {
     if (button.dataset.bound) continue;
     button.dataset.bound = '1';
-    button.addEventListener('click', () => translate(button.dataset.lang));
+    button.addEventListener('click', () => translate(button.dataset.lang, true));
   }
   for (const button of document.querySelectorAll('.m')) {
     if (button.dataset.bound) continue;
