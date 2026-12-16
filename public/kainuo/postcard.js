@@ -109,6 +109,12 @@ function renderLists(text) {
       .map(([src, caption], idx) => `<figure><button type="button" class="photo-btn" data-gallery="strip" data-idx="${idx}" aria-label="${esc(caption)}"><img src="${esc(img(src))}" alt="${esc(caption)}" loading="lazy" decoding="async"></button><figcaption>${esc(caption)}</figcaption></figure>`)
       .join('');
   }
+  const more = document.querySelector('[data-i18n-more]');
+  if (more && Array.isArray(text.more)) {
+    more.innerHTML = (text.more || [])
+      .map(([src, caption], idx) => `<figure><button type="button" class="photo-btn" data-gallery="more" data-idx="${idx}" aria-label="${esc(caption)}"><img src="${esc(img(src))}" alt="${esc(caption)}" loading="lazy" decoding="async"></button><figcaption>${esc(caption)}</figcaption></figure>`)
+      .join('');
+  }
   const report = document.querySelector('[data-i18n-report]');
   if (report && Array.isArray(text.report)) {
     report.innerHTML = text.report
@@ -257,7 +263,7 @@ function bindStage() {
 }
 
 /* 滚动入场 */
-const REVEAL_SELECTOR = '#about, #life, #archive, #build, .figure, #about h2, #life h2, .band h2, .build h2, .reel, .cards, .compare, .build ul, .prose p, .facts, .build > .body, .build-foot, .sign, .strip, .sheet, .projects';
+const REVEAL_SELECTOR = '#about, #life, #archive, #build, .figure, #about h2, #life h2, .band h2, .build h2, .reel, .cards, .compare, .build ul, .prose p, .facts, .build > .body, .build-foot, .sign, .strip, .sheet, .more, .projects';
 const reveal = new IntersectionObserver((entries) => {
   for (const entry of entries) {
     if (!entry.isIntersecting) continue;
@@ -421,7 +427,9 @@ function openLightbox(gallery, idx) {
   const text = strings[currentLang()] || strings.en;
   const items = gallery === 'sheet'
     ? (text.sheet || []).map(([year, src, cap]) => ({ src: img(src), caption: cap ? `${year} · ${cap}` : String(year) }))
-    : (text.strip || []).map(([src, cap]) => ({ src: img(src), caption: cap || '' }));
+    : gallery === 'more'
+      ? (text.more || []).map(([src, cap]) => ({ src: img(src), caption: cap || '' }))
+      : (text.strip || []).map(([src, cap]) => ({ src: img(src), caption: cap || '' }));
   if (!items.length) return;
   closeLightbox();
 

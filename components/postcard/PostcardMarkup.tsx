@@ -109,6 +109,8 @@ export default function PostcardMarkup() {
           <figcaption data-i18n="sheetCap">Every year I have a photo of.</figcaption>
           <ol className="sheet-grid" data-i18n-sheet="sheet"></ol>
         </figure>
+
+        <div className="more reveal" data-i18n-more="more" data-i18n-aria="moreLabel" aria-label="More photos"></div>
       </section>
       
       <section id="archive" className="chapters">
