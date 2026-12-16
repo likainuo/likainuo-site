@@ -23,6 +23,7 @@ const STRINGS = {
       ['School', 'Providence High School, Charlotte, NC'],
       ['ACT', '34 Composite (STEM 35 · Math 34 · Science 35 · Reading 34 · English 33)'],
       ['Courses', 'AP Computer Science Principles · AP Macroeconomics · NC Math 2 · Marketing · Civic Literacy'],
+      ['Next year (11th)', 'AP Computer Science A (Java) · NC Math 3 & 4 Honors · Physics Honors · Marketing II Honors'],
       ['Languages', 'Mandarin (first language) · English · Spanish (starting next year)'],
     ],
     fcLabel: 'Also known as', fcName: 'Kainuo·Alfred', fcBio: '(cards are hard)',
@@ -119,16 +120,39 @@ const STRINGS = {
         'My favorite class this year. Focuses on how software solves real problems: breaking tasks into modular functions, testing edge cases, collaborating on design specifications, and analyzing how data flows through programs.'
       ],
       [
-        'Pricing & consumer markets',
-        'An early-stage independent Python data study sparked by AP Macroeconomics and Marketing — looking at how digital goods and consumer prices vary across regions using open datasets.',
-        'Python · Public Data · In Progress',
-        '',
-        'Currently in the research-design and data-collection phase (2026–2027). Using public datasets (BLS, FRED, and open digital storefront prices) to test purchasing-power deviations and write up a reproducible 12-page data report.'
+        'Pricing & consumer markets ↗',
+        'Interactive notebook sparked by AP Macroeconomics and Marketing — comparing nominal digital prices vs. local work-hour burden across six countries.',
+        'Interactive Lab · Econ × Data',
+        '/lab',
+        ''
       ],
     ],
     projGhLabel: 'See it on GitHub ↗',
     projResumeLabel: 'Download 1-page Resume (PDF) ↓',
-    projNote: 'Click any project card to read more. Code repositories coming to GitHub soon.',
+    projLabLabel: 'Open Pricing Lab ↗',
+    projNote: 'Click any card to explore. Code repositories coming to GitHub soon.',
+    notesTitle: 'Short notes',
+    notesBody: 'Three brief things I wrote down — how I think about teams, prices, and starting over in new places.',
+    notes: [
+      [
+        'Note 01',
+        'On playing defense',
+        'Five years as a defender taught me that the quietest job on the field is watching the whole picture.',
+        'Whenever my team scored, the camera followed the striker. I liked staying back near the halfway line — watching who left their space open, cutting off the passing lane before the ball arrived, and letting my teammates play forward without worrying about what was behind them. Go feels the same way: one board, long silence, looking three moves ahead instead of chasing the loud move right in front of you.'
+      ],
+      [
+        'Note 02',
+        'One file, six prices',
+        'Why a digital game with zero shipping cost still costs 2× to 6× more work hours in lower-wage markets.',
+        'In AP Macroeconomics we talk about elasticity and purchasing power as curves on a whiteboard. It clicked for me when I compared digital game stores in Charlotte and Changzhou: the exact same download is discounted ~38% in USD terms in China, yet still takes more than twice as many median work hours to earn. That tension — between local demand elasticity and cross-border arbitrage — is what I am digging into with Python this year.'
+      ],
+      [
+        'Note 03',
+        'Six schools, three cities',
+        'Walking into a new classroom where nobody knows your name, and letting steady work do the talking.',
+        'Changing schools from Changzhou to Sacramento to Charlotte meant starting from zero more than once. In 9th grade, English literature was my hardest class and my lowest grade. Instead of pretending it was easy, I showed up every day, turned in every assignment on time, and took the slow route up. By 10th grade, English became an A and my first ACT came back 34. Slow still counts.'
+      ],
+    ],
 
     sign: '— Kainuo',
     footLead: 'Best reached by email.', ghLabel: 'GitHub', telLabel: 'Call',
@@ -155,6 +179,7 @@ const STRINGS = {
       ['学校', 'Providence High School，Charlotte, NC'],
       ['ACT', '综合 34（STEM 35 · 数学 34 · 科学 35 · 阅读 34 · 英语 33）'],
       ['课程', 'AP 计算机科学原理 · AP 宏观经济学 · NC Math 2 · 市场营销 · 公民素养'],
+      ['11 年级规划', 'AP 计算机科学 A (Java) · NC Math 3 & 4 Honors · 物理 Honors · Marketing II Honors'],
       ['语言', '中文（母语）· 英文 · 西班牙语（明年开始修）'],
     ],
     fcLabel: '也叫我', fcName: 'Kainuo·Alfred', fcBio: '（卡片做得不太好）',
@@ -251,16 +276,39 @@ const STRINGS = {
         '今年最喜欢的一门课。重点学如何把问题拆成清晰的函数模块、处理边界条件、团队协作写设计说明，以及理解数据在程序里的流转方式。'
       ],
       [
-        '公开数据定价与消费研究',
-        '由今年上的 AP 宏观经济与市场营销启发，刚起步的 Python 数据分析课题——用公开数据看数字商品和消费品跨区域定价规律。',
-        'Python · 公开数据 · 进行中',
-        '',
-        '目前处于研究框架与取数验证阶段（2026–2027 学年推进）。计划结合 BLS、FRED 等公开数据源，检验跨区定价差异并整理成一份可复现的数据报告。'
+        '公开数据定价交互实验 ↗',
+        '由 AP 宏观经济与市场营销启发的交互式小实验——对比同一款数字商品在六个国家的美元标价与当地工时成本。',
+        '交互实验 · 经济 × 数据',
+        '/lab',
+        ''
       ],
     ],
     projGhLabel: '在 GitHub 上看 ↗',
     projResumeLabel: '下载 1 页英文简历 (PDF) ↓',
-    projNote: '点击卡片可看说明；GitHub 代码库稍后同步开放。',
+    projLabLabel: '打开定价数据实验 ↗',
+    projNote: '点击任意卡片查看详情或打开交互页面；GitHub 代码库稍后开放。',
+    notesTitle: '几篇小笔记',
+    notesBody: '写给自己的三段短记录——关于踢后卫、关于跨国定价、关于换了六所学校。',
+    notes: [
+      [
+        '笔记 01',
+        '关于踢后卫',
+        '踢了五年后卫才明白，场上最安静的活，往往需要盯住整个球场。',
+        '每次球队进球，镜头都追着前锋跑。我更喜欢留在后场看全局：盯住谁漏了空位、提前一步断掉传球路线，让前场队友放心往前冲。下围棋也是同一回事——一块棋盘，长时间安静，不去抢眼前最热闹的一手，而是多往后看几步。'
+      ],
+      [
+        '笔记 02',
+        '同一份文件，六个价格',
+        '几乎零运费的数字商品，为什么在低收入市场里换算成工时反而贵出 2 到 6 倍。',
+        '上 AP 宏观经济时，需求弹性和购买力平价只是白板上的曲线。直到我对比了夏洛特和常州的数字游戏商店才突然有体感：同一份安装包在中国区折合美元便宜近四成，但按当地中位时薪算，依然要多花两倍多的工作时间。这种“本地弹性”和“跨区套利”之间的拉扯，就是我今年想用 Python 继续挖的课题。'
+      ],
+      [
+        '笔记 03',
+        '六所学校，三座城市',
+        '一次次走进没人认识你的新教室，不急着表现，让稳定的笨功夫替自己说话。',
+        '从常州到萨克拉门托再到夏洛特，重新适应这件事我经历过好几次。九年级英语文学是我最吃力、分数最低的一门。我没有硬装轻松，就是每天老老实实把作业交齐、一步步补。到了十年级，英语爬回了 A，第一次考 ACT 拿了 34。慢一点，也算数。'
+      ],
+    ],
 
     sign: '— 楷诺',
     footLead: '发邮件最容易找到我。', ghLabel: 'GitHub', telLabel: '电话',
@@ -287,6 +335,7 @@ const STRINGS = {
       ['Escuela', 'Providence High School, Charlotte, NC'],
       ['ACT', '34 Compuesto (STEM 35 · Matemáticas 34 · Ciencias 35 · Lectura 34 · Inglés 33)'],
       ['Asignaturas', 'AP Principios de Informática · AP Macroeconomía · Matemáticas NC 2 · Marketing · Educación Cívica'],
+      ['Próximo año (11.º)', 'AP CS A (Java) · Matemáticas NC 3 y 4 Honors · Física Honors · Marketing II Honors'],
       ['Idiomas', 'Mandarín (lengua materna) · Inglés · Español (el próximo año)'],
     ],
     fcLabel: 'También me llaman', fcName: 'Kainuo·Alfred', fcBio: '(las tarjetas son difíciles)',
@@ -383,16 +432,39 @@ const STRINGS = {
         'Mi clase favorita de este año. Enfocada en dividir problemas en módulos claros, probar casos límite y entender cómo fluyen los datos dentro de un programa.'
       ],
       [
-        'Precios y mercados de consumo',
-        'Estudio independiente inicial en Python inspirado en AP Macroeconomía y Marketing: cómo varían los precios digitales y de consumo entre regiones con datos públicos.',
-        'Python · Datos públicos · En curso',
-        '',
-        'Actualmente en fase de diseño y recolección de datos (2026–2027), usando fuentes abiertas (BLS, FRED y precios públicos) para escribir un informe reproducible.'
+        'Laboratorio de precios ↗',
+        'Cuaderno interactivo nacido de AP Macroeconomía y Marketing: compara precios digitales en USD frente a horas reales de trabajo en seis países.',
+        'Lab interactivo · Economía × Datos',
+        '/lab',
+        ''
       ],
     ],
     projGhLabel: 'Verlo en GitHub ↗',
     projResumeLabel: 'Descargar CV en PDF (1 página) ↓',
-    projNote: 'Haz clic en una tarjeta para ver detalles. Los repositorios en GitHub llegarán pronto.',
+    projLabLabel: 'Abrir laboratorio de precios ↗',
+    projNote: 'Haz clic en cualquier tarjeta para explorar. Los repositorios en GitHub llegarán pronto.',
+    notesTitle: 'Notas breves',
+    notesBody: 'Tres reflexiones cortas sobre jugar de defensa, precios digitales y empezar de nuevo.',
+    notes: [
+      [
+        'Nota 01',
+        'Sobre jugar de defensa',
+        'Cinco años atrás en la cancha me enseñaron que el trabajo más silencioso exige ver todo el campo.',
+        'Cuando el equipo marcaba gol, las cámaras seguían al delantero. A mí me gustaba quedarme atrás: leer los espacios vacíos, cortar el pase antes de que llegara y dejar que mis compañeros jugaran tranquilos. El Go se siente igual: silencio, paciencia y mirar tres jugadas adelante.'
+      ],
+      [
+        'Nota 02',
+        'Un archivo, seis precios',
+        'Por qué un juego sin costo de envío todavía cuesta de 2 a 6 veces más horas de trabajo en mercados de menores ingresos.',
+        'En AP Macroeconomía la elasticidad y la paridad de poder adquisitivo parecen solo curvas. Todo cobró sentido al comparar tiendas digitales entre Charlotte y Changzhou: aunque el mismo juego cueste casi 40 % menos en dólares en China, aún requiere más del doble de horas de trabajo para comprarlo.'
+      ],
+      [
+        'Nota 03',
+        'Seis escuelas, tres ciudades',
+        'Entrar en un aula donde nadie sabe tu nombre y dejar que el trabajo constante hable por ti.',
+        'Mudarme de Changzhou a Sacramento y luego a Charlotte significó empezar de cero varias veces. En 9.º grado literatura inglesa fue mi materia más difícil. No fingí que fuera fácil: entregué cada tarea a tiempo y subí paso a paso hasta llegar a A en 10.º y sacar 34 en el ACT.'
+      ],
+    ],
 
     sign: '— Kainuo',
     footLead: 'Mejor escríbeme por correo.', ghLabel: 'GitHub', telLabel: 'Llamar',

@@ -147,6 +147,12 @@ export default function PostcardMarkup() {
           <p className="proj-note" data-i18n="projNote"></p>
         </div>
 
+        <div className="notes">
+          <h3 data-i18n="notesTitle">Short notes</h3>
+          <p className="body" data-i18n="notesBody"></p>
+          <div className="notes-grid" data-i18n-notes="notes"></div>
+        </div>
+
         <p className="sign" data-i18n="sign">— Kainuo</p>
       </section>
       </main>

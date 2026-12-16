@@ -116,12 +116,20 @@ function renderLists(text) {
   const proj = document.querySelector('[data-i18n-projects]');
   if (proj && Array.isArray(text.projects)) {
     proj.innerHTML = (text.projects || [])
-      .map(([title, body, stack, href, detail], idx) => {
+      .map(([title, body, stack, href], idx) => {
         if (href) {
-          return `<a href="${esc(href)}" rel="noopener"><b>${esc(title)}</b><span>${esc(body)}</span><small>${esc(stack)}</small></a>`;
+          return `<a href="${esc(href)}"><b>${esc(title)}</b><span>${esc(body)}</span><small>${esc(stack)}</small></a>`;
         }
         return `<button type="button" class="proj-card" data-proj="${idx}" aria-label="${esc(title)}"><b>${esc(title)}</b><span>${esc(body)}</span><small>${esc(stack)}</small></button>`;
       })
+      .join('');
+  }
+  const notes = document.querySelector('[data-i18n-notes]');
+  if (notes && Array.isArray(text.notes)) {
+    notes.innerHTML = (text.notes || [])
+      .map(([num, title, teaser], idx) =>
+        `<button type="button" class="note-card" data-note="${idx}" aria-label="${esc(title)}"><small>${esc(num)}</small><b>${esc(title)}</b><span>${esc(teaser)}</span></button>`
+      )
       .join('');
   }
 }
@@ -454,13 +462,8 @@ function openLightbox(gallery, idx) {
   renderLightbox();
 }
 
-function openProjectModal(idx) {
-  const text = strings[currentLang()] || strings.en;
-  const item = (text.projects || [])[idx];
-  if (!item) return;
-  const [title, body, stack, , detail] = item;
+function openTextModal(kicker, title, lead, detail) {
   closeLightbox();
-
   const el = document.createElement('div');
   el.className = 'pc-modal';
   el.setAttribute('role', 'dialog');
@@ -468,9 +471,9 @@ function openProjectModal(idx) {
   el.innerHTML =
     '<div class="pc-modal-card">' +
       '<button type="button" class="pc-modal-close" aria-label="Close">✕</button>' +
-      `<small class="pc-modal-stack">${esc(stack)}</small>` +
+      `<small class="pc-modal-stack">${esc(kicker)}</small>` +
       `<h3>${esc(title)}</h3>` +
-      `<p class="pc-modal-lead">${esc(body)}</p>` +
+      `<p class="pc-modal-lead">${esc(lead)}</p>` +
       (detail ? `<p class="pc-modal-detail">${esc(detail)}</p>` : '') +
     '</div>';
 
@@ -486,6 +489,22 @@ function openProjectModal(idx) {
   lbState = { el, onKey, prevOverflow };
 }
 
+function openProjectModal(idx) {
+  const text = strings[currentLang()] || strings.en;
+  const item = (text.projects || [])[idx];
+  if (!item) return;
+  const [title, body, stack, , detail] = item;
+  openTextModal(stack, title, body, detail);
+}
+
+function openNoteModal(idx) {
+  const text = strings[currentLang()] || strings.en;
+  const item = (text.notes || [])[idx];
+  if (!item) return;
+  const [num, title, teaser, body] = item;
+  openTextModal(num, title, teaser, body);
+}
+
 function bindGallery() {
   const life = document.querySelector('#life');
   if (life && !life.dataset.galleryBound) {
@@ -496,13 +515,19 @@ function bindGallery() {
       openLightbox(btn.dataset.gallery, Number(btn.dataset.idx) || 0);
     });
   }
-  const proj = document.querySelector('.projects');
-  if (proj && !proj.dataset.projBound) {
-    proj.dataset.projBound = '1';
-    proj.addEventListener('click', (e) => {
+  const build = document.querySelector('#build');
+  if (build && !build.dataset.projBound) {
+    build.dataset.projBound = '1';
+    build.addEventListener('click', (e) => {
       const card = e.target.closest?.('.proj-card[data-proj]');
-      if (!card) return;
-      openProjectModal(Number(card.dataset.proj) || 0);
+      if (card) {
+        openProjectModal(Number(card.dataset.proj) || 0);
+        return;
+      }
+      const note = e.target.closest?.('.note-card[data-note]');
+      if (note) {
+        openNoteModal(Number(note.dataset.note) || 0);
+      }
     });
   }
 }
