@@ -63,7 +63,7 @@ const STRINGS = {
       ['2023', 'img/years/2023.jpg', 'Above the crater.'],
       ['2024', 'img/years/2024.jpg', 'Sun and ocean breeze.'],
       ['2025', 'img/years/2025.jpg', 'Biltmore Estate at dusk.'],
-      ['2026', 'img/years/2026.jpg', 'Making a new friend in Grenada.'],
+      ['2026', 'img/years/2026.jpg', 'High ridge, clear sky.'],
     ],
 
     guideEyebrow: '03 / Beyond the classroom',
@@ -221,7 +221,7 @@ const STRINGS = {
       ['2023', 'img/years/2023.jpg', 'Sobre el cráter.'],
       ['2024', 'img/years/2024.jpg', 'Sol y brisa marina.'],
       ['2025', 'img/years/2025.jpg', 'Biltmore al atardecer.'],
-      ['2026', 'img/years/2026.jpg', 'Nuevo amigo en Granada.'],
+      ['2026', 'img/years/2026.jpg', 'Cumbre y cielo despejado.'],
     ],
 
     guideEyebrow: '03 / Fuera del aula',

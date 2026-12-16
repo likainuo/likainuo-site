@@ -115,6 +115,19 @@
 
 .cat-row {
   border-bottom: 1px solid var(--line);
+  animation: catRowIn 0.45s var(--ease) both;
+}
+.cat-row:nth-child(2) { animation-delay: 40ms; }
+.cat-row:nth-child(3) { animation-delay: 80ms; }
+.cat-row:nth-child(4) { animation-delay: 120ms; }
+.cat-row:nth-child(5) { animation-delay: 160ms; }
+.cat-row:nth-child(6) { animation-delay: 200ms; }
+.cat-row:nth-child(7) { animation-delay: 240ms; }
+.cat-row:nth-child(8) { animation-delay: 280ms; }
+
+@keyframes catRowIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
 }
 
 .cat-card {
@@ -271,6 +284,7 @@
   padding: 20px;
   background: rgba(24, 22, 18, 0.56);
   backdrop-filter: blur(4px);
+  animation: catFade 0.2s ease both;
 }
 
 .cat-modal {
@@ -283,6 +297,16 @@
   background: var(--paper);
   border: 1px solid var(--line);
   box-shadow: 0 24px 60px rgba(24, 22, 18, 0.24);
+  animation: catPop 0.28s var(--ease) both;
+}
+
+@keyframes catFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes catPop {
+  from { opacity: 0; transform: translateY(10px) scale(0.985); }
+  to { opacity: 1; transform: none; }
 }
 
 .cat-modal-close {

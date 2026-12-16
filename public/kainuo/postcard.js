@@ -336,6 +336,11 @@ function onScroll() {
       }
     }
     stage.style.setProperty('--scroll', state.progress.toFixed(3));
+    const barNow = document.querySelector('.bar');
+    if (barNow) {
+      const pastHero = !halt.locked && yNow > (window.innerHeight * 0.85);
+      barNow.classList.toggle('is-floating', pastHero);
+    }
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const next = [...moodsOnScroll].reverse().find(([at]) => state.progress >= Number(at))?.[1] || 'calm';
     if (next !== lastMood) {
