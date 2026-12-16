@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 
-type Lang = "en" | "zh" | "es";
+type Lang = "en" | "es";
 type Metric = "usd" | "hours";
 type ItemKey = "aaa" | "indie" | "music";
 
@@ -28,12 +28,10 @@ const ITEMS: Record<
   aaa: {
     label: {
       en: "AAA PC Game",
-      zh: "3A 单机游戏",
       es: "Juego AAA de PC",
     },
     sub: {
       en: "Standard launch tier ($59.99 US reference)",
-      zh: "首发标准版（美区 $59.99 基准）",
       es: "Edición estándar (referencia EE. UU. $59.99)",
     },
     usRef: 59.99,
@@ -41,12 +39,10 @@ const ITEMS: Record<
   indie: {
     label: {
       en: "Indie PC Game",
-      zh: "独立游戏",
       es: "Juego Indie de PC",
     },
     sub: {
       en: "Mid-tier release ($19.99 US reference)",
-      zh: "常规价位（美区 $19.99 基准）",
       es: "Precio medio (referencia EE. UU. $19.99)",
     },
     usRef: 19.99,
@@ -54,12 +50,10 @@ const ITEMS: Record<
   music: {
     label: {
       en: "Music Streaming / mo",
-      zh: "音乐订阅（月费）",
       es: "Música en streaming / mes",
     },
     sub: {
       en: "Individual monthly plan ($11.99 US reference)",
-      zh: "个人标准月费（美区 $11.99 基准）",
       es: "Plan individual mensual (referencia EE. UU. $11.99)",
     },
     usRef: 11.99,
@@ -69,42 +63,42 @@ const ITEMS: Record<
 const COUNTRIES: CountryRow[] = [
   {
     code: "US",
-    name: { en: "United States", zh: "美国", es: "Estados Unidos" },
+    name: { en: "United States", es: "Estados Unidos" },
     usd: { aaa: 59.99, indie: 19.99, music: 11.99 },
     local: { aaa: "$59.99", indie: "$19.99", music: "$11.99" },
     hourlyWageUsd: 24.0,
   },
   {
     code: "UK",
-    name: { en: "United Kingdom", zh: "英国", es: "Reino Unido" },
+    name: { en: "United Kingdom", es: "Reino Unido" },
     usd: { aaa: 63.5, indie: 21.2, music: 15.2 },
     local: { aaa: "£49.99", indie: "£16.75", music: "£11.99" },
     hourlyWageUsd: 21.5,
   },
   {
     code: "JP",
-    name: { en: "Japan", zh: "日本", es: "Japón" },
+    name: { en: "Japan", es: "Japón" },
     usd: { aaa: 52.0, indie: 15.4, music: 7.2 },
     local: { aaa: "¥7,920", indie: "¥2,300", music: "¥1,080" },
     hourlyWageUsd: 14.5,
   },
   {
     code: "CN",
-    name: { en: "China", zh: "中国大陆", es: "China" },
+    name: { en: "China", es: "China" },
     usd: { aaa: 37.2, indie: 10.6, music: 2.5 },
     local: { aaa: "¥268", indie: "¥76", music: "¥18" },
     hourlyWageUsd: 6.2,
   },
   {
     code: "BR",
-    name: { en: "Brazil", zh: "巴西", es: "Brasil" },
+    name: { en: "Brazil", es: "Brasil" },
     usd: { aaa: 42.5, indie: 11.2, music: 4.1 },
     local: { aaa: "R$249", indie: "R$60", music: "R$21.90" },
     hourlyWageUsd: 4.4,
   },
   {
     code: "IN",
-    name: { en: "India", zh: "印度", es: "India" },
+    name: { en: "India", es: "India" },
     usd: { aaa: 35.8, indie: 10.5, music: 1.5 },
     local: { aaa: "₹2,999", indie: "₹880", music: "₹119" },
     hourlyWageUsd: 2.1,
@@ -168,40 +162,6 @@ const COPY: Record<
     methodBody:
       "This interactive sketch uses illustrative public storefront benchmarks and approximate median hourly wage estimates to test the core intuition behind my upcoming 10th/11th-grade independent research paper. Next step: collecting multi-year historical storefront series in Python (2015–2026) and testing convergence against World Bank PPP conversion factors.",
   },
-  zh: {
-    back: "← 返回李楷诺主页",
-    eyebrow: "探索笔记 · AP 宏观经济 × 数据分析",
-    title: "同一份数字文件，为什么在不同国家有六个价格？",
-    lede: "一款数字版游戏或音乐订阅几乎没有物流成本，多卖一份的边际成本接近零。按课本里的「一价定律」，全球价格应该趋同；但现实里，平台一边大幅做区域折扣，一边在低收入市场里依然显得更贵。",
-    productLabel: "选择数字商品",
-    metricLabel: "切换观察口径",
-    metricUsd: "折合美元标价（名义价格）",
-    metricHours: "需工作小时数（按当地时薪折算）",
-    colCountry: "市场",
-    colLocal: "当地标价",
-    colUsd: "折合美元",
-    colHours: "约需工时",
-    colVsUs: "相对美区",
-    unitHours: (h) => `${h.toFixed(1)} 小时`,
-    takeawayTitle: "切换上面两个按钮，能看到三个反直觉现象",
-    takeaways: [
-      [
-        "1. 名义标价降了，真实体感反而更贵",
-        "即便 3A 游戏在中国或印度折合美元打了六折，换算成当地中位时薪，玩家要付出的工作时间依然是美国玩家的 2 到 6 倍。",
-      ],
-      [
-        "2. 订阅制比买断制游戏更敢做区域低价",
-        "切到「音乐订阅」会发现新兴市场价格能低至美区的 15%–20%，因为订阅靠长期留存、需求弹性大，且很难跨区倒卖。",
-      ],
-      [
-        "3. 发行商为什么不敢彻底按购买力定价",
-        "如果买断制游戏在低价区折得太狠，跨区代购和灰产套利就会把高价区用户吸走——平台一直在「需求弹性」和「跨区套利」之间找平衡。",
-      ],
-    ],
-    methodTitle: "说明与下一步计划（2026–2027 独立研究）",
-    methodBody:
-      "这个交互小实验用的是公开商店典型定价样本与近似时薪参考，用来直观展示我正在推进的 10–11 年级独立研究直觉。下一步计划用 Python 抓取 2015–2026 年跨区历史价格序列，对照世界银行购买力平价（PPP）数据做正式回归分析。",
-  },
   es: {
     back: "← Volver a Kainuo Li",
     eyebrow: "Cuaderno exploratorio · AP Macroeconomía × Datos",
@@ -241,7 +201,7 @@ const COPY: Record<
 function detectLang(): Lang {
   try {
     const saved = localStorage.getItem("kainuo-lang-pref");
-    if (saved === "en" || saved === "zh" || saved === "es") return saved;
+    if (saved === "en" || saved === "es") return saved;
   } catch { /* ignore */ }
   return "en";
 }
@@ -257,7 +217,7 @@ export default function PricingLab() {
 
   const switchLang = (next: Lang) => {
     setLang(next);
-    document.documentElement.lang = next === "zh" ? "zh-CN" : next;
+    document.documentElement.lang = next;
     try {
       localStorage.setItem("kainuo-lang-pref", next);
     } catch { /* ignore */ }
@@ -293,14 +253,14 @@ export default function PricingLab() {
           {t.back}
         </a>
         <div className="langs" role="group" aria-label="Language">
-          {(["en", "zh", "es"] as const).map((code) => (
+          {(["en", "es"] as const).map((code) => (
             <button
               key={code}
               type="button"
               aria-pressed={lang === code}
               onClick={() => switchLang(code)}
             >
-              {code === "en" ? "EN" : code === "zh" ? "中文" : "ES"}
+              {code === "en" ? "EN" : "ES"}
             </button>
           ))}
         </div>

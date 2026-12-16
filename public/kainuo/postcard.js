@@ -4,7 +4,7 @@ let bubble = null;
 let aside = null;
 let stage = null;
 const strings = window.STRINGS || { en: {} };
-const LANGS = ['en', 'zh', 'es'];
+const LANGS = ['en', 'es'];
 const mood = { current: 'calm' };
 let activeLang = 'en';
 const currentLang = () => activeLang;
@@ -141,7 +141,7 @@ function translate(lang, persist = false) {
   const text = strings[safeLang] || strings.en;
   activeLang = safeLang;
   root.dataset.lang = activeLang;
-  root.lang = safeLang === 'zh' ? 'zh-CN' : safeLang;
+  root.lang = safeLang;
   document.title = text.title || document.title;
   document.querySelector('meta[name="description"]')?.setAttribute('content', text.desc || '');
   renderLists(text);

@@ -1,13 +1,12 @@
-/* 文案三层：页面结构不变，靠 data-i18n 换字。
-   声音：一个憨厚、慢半拍、很诚实、偶尔冷面幽默的男孩 —— 第一人称，短句，不吹牛。 */
+/* Bilingual copy (English & Spanish): page structure stays the same, data-i18n swaps text. */
 const STRINGS = {
   en: {
-    title: 'Kainuo Li · 李楷诺',
+    title: 'Kainuo Li',
     desc: 'Kainuo Li, a tenth grader at Providence High School in Charlotte. Moved from Changzhou, slow at talking, steady at finishing. A little slow, a little shy, still counts.',
     skip: 'Skip to content', hello: "Hi, I'm Kainuo.", nav: 'Page', navAbout: 'About', navLife: 'Years', navGuide: 'Interests', navBuild: 'Academics', navContact: 'Contact',
     langLabel: 'Language', moodLabel: 'Mood', moodCalm: 'Calm', moodShy: 'Shy', moodSmile: 'Smile',
     lede: "I'm not great at hogging<br>the spotlight.<br><em>Slow still counts.</em>",
-    heroKicker: "Hi, I'm Kainuo. · 李楷诺",
+    heroKicker: "Hi, I'm Kainuo.",
     heroSub: '<em>Making small things feel human.</em><br>10th grade · Providence High · Charlotte, NC',
     ctaAbout: 'About ↗', ctaYears: 'Years ↗', ctaResume: 'Resume ↓', scrollCue: 'Scroll',
     asideCalm: 'He’s looking at you.', asideShy: 'His ears are a little pink.', asideSmile: 'He doesn’t smile much, but he means it.', asideLaugh: 'He doesn’t smile much, but he means it.',
@@ -15,7 +14,7 @@ const STRINGS = {
 
     aboutEyebrow: '01 / About',
     aboutTitle: 'Someone who takes <em>the quiet work</em><br>seriously.',
-    aboutBody: "I'm Kainuo — in Chinese, 李楷诺. People also call me Alfred, from an English nickname my first school gave me. For the first years of my life I was a kid in Changzhou, in Jiangsu, China, along the Yangtze. Now I'm in tenth grade at Providence High School in Charlotte, North Carolina.",
+    aboutBody: "I'm Kainuo Li. People also call me Alfred, from an English nickname my first school gave me. For the first years of my life I was a kid in Changzhou, in Jiangsu, China, along the Yangtze. Now I'm in tenth grade at Providence High School in Charlotte, North Carolina.",
     aboutBody2: "I moved around a bit on the way: Wycombe Abbey in Changzhou, Boai Primary, Bradshaw Christian in Sacramento, Jay M. Robinson Middle and the British International School of Charlotte, and now Providence High. Six schools, three cities, three time-zone changes. Somewhere in that I learned to walk into a room where nobody was waiting for me, and be fine.",
     aboutBody3: "I'm not naturally the biggest presence in a room. I'm the quiet one — I'd rather take my time and get one thing right: a problem, a line of code, a photo nobody asked me to take. Most of this page is built slowly, one edit at a time. English was my slowest class last year; it's an A now. I'm still getting better at the parts that come easy to other people, like small talk.",
     facts: [
@@ -107,10 +106,10 @@ const STRINGS = {
     projects: [
       [
         'This site (likainuo.com)',
-        'Written in HTML, CSS, and vanilla JavaScript, then deployed with Next.js on Vercel. Three languages, a scroll-driven hero, and dozens of rounds tuning spacing and load speed.',
+        'Written in HTML, CSS, and vanilla JavaScript, then deployed with Next.js on Vercel. English & Spanish switching, a scroll-driven hero, and dozens of rounds tuning spacing and load speed.',
         'HTML · CSS · JS · Next.js',
         '',
-        'Started from scratch to build a personal home page that actually sounds like me. I worked through layout grids, responsive mobile typography, tri-lingual i18n, keyboard-accessible photo lightboxes, and privacy rules (robots/noindex) for family albums.'
+        'Started from scratch to build a personal home page that actually sounds like me. I worked through layout grids, responsive mobile typography, bilingual EN/ES i18n, keyboard-accessible photo lightboxes, and privacy rules (robots/noindex) for family albums.'
       ],
       [
         'AP CS Principles coursework',
@@ -157,169 +156,13 @@ const STRINGS = {
     sign: '— Kainuo',
     footLead: 'Best reached by email.', ghLabel: 'GitHub', telLabel: 'Call',
   },
-  zh: {
-    title: '李楷诺 · Kainuo Li',
-    desc: '李楷诺，Charlotte 的 Providence High 十年级学生。从常州搬来，说话慢半拍，做事很认真。慢一点，也算数。',
-    skip: '跳到正文', hello: '你好，我是李楷诺。', nav: '页面导航', navAbout: '关于', navLife: '这些年', navGuide: '兴趣', navBuild: '学业', navContact: '联系',
-    langLabel: '语言', moodLabel: '心情', moodCalm: '安静', moodShy: '害羞', moodSmile: '笑一个',
-    lede: '我不太会抢镜。<br><em>慢一点，也算数。</em>',
-    heroKicker: '你好，我是李楷诺 · Kainuo Li',
-    heroSub: '<em>把小事做得有温度。</em><br>十年级 · Providence High · Charlotte, NC',
-    ctaAbout: '关于我 ↗', ctaYears: '这些年 ↗', ctaResume: '简历 PDF ↓', scrollCue: '向下滚动',
-    asideCalm: '他在看你。', asideShy: '他耳朵有点红。', asideSmile: '他不太会笑，但很认真。', asideLaugh: '他不太会笑，但很认真。',
-    saidCalm: '……你好。', saidShy: '别……别看我。', saidSmile: '……嗯，这样行吗？', saidLaugh: '……嗯，这样行吗？', faceLabel: '戳一下他，他会笑', faceAlt: '李楷诺的卡通形象，戴黑色毛线帽，微微笑着', hint: '戳一下',
-
-    aboutEyebrow: '01 / 关于',
-    aboutTitle: '一个把<em>安静的手活儿</em><br>当真的人。',
-    aboutBody: '我是李楷诺，英文名 Kainuo，朋友们有时叫我 Alfred。小时候在江苏常州长大，长江边上；现在在 Charlotte 的 Providence High 读十年级。',
-    aboutBody2: '这些年学校换了几所：常州威雅公学、博爱小学、Sacramento 的 Bradshaw Christian、Charlotte 的 Jay M. Robinson 初中和英国国际学校（BIS），现在到了 Providence High。六所学校、三座城市。我学会了一件事：走进一个没人等你的房间，也能好好待着。',
-    aboutBody3: '不是那种一进门就引人注意的人。更像“安静的那个”——喜欢慢慢把一件事做对：一道题、一行代码、一张没人要求拍的照。这个网站一点一点改到现在。英文去年还是我最慢的那门课，今年拿到了 A；像闲聊这种别人做得轻松的事，我还在练。',
-    facts: [
-      ['年级', '十年级 · 2029 届'],
-      ['学校', 'Providence High School，Charlotte, NC'],
-      ['ACT', '综合 34（STEM 35 · 数学 34 · 科学 35 · 阅读 34 · 英语 33）'],
-      ['课程', 'AP 计算机科学原理 · AP 宏观经济学 · NC Math 2 · 市场营销 · 公民素养'],
-      ['11 年级规划', 'AP 计算机科学 A (Java) · NC Math 3 & 4 Honors · 物理 Honors · Marketing II Honors'],
-      ['语言', '中文（母语）· 英文 · 西班牙语（明年开始修）'],
-    ],
-    fcLabel: '也叫我', fcName: 'Kainuo·Alfred', fcBio: '（卡片做得不太好）',
-
-    lifeEyebrow: '02 / 这些年',
-    lifeTitle: '照片里，<br>我总<em>在最边上</em>。',
-    lifeBody: '家里几乎每一年都有一张我的照片，从 2010 年第一张开始。我很少站在中间，通常偏到一边，手不知道往哪放。',
-    lifeBody2: '这些年，简短地说。仔细看，每一张都是同一个我，只是长高了。',
-    reelLabel: '每年一个瞬间',
-    reel: [
-      ['2010', '第一张', '一个很严肃的小婴儿。已经对镜头不太确定。'],
-      ['2014', '帽子与春晚', '一手美国队长的盾牌。附近派对的“春晚”：喇叭、祝福，一家人。'],
-      ['2017', '常州的一格足球', '一格足球俱乐部，橙色球衣。我基本踢后卫，主要是因为喜欢站着。'],
-      ['2021', '网球，然后围棋', '常州市网球协会注册青少年球员；也是常州市围棋协会注册的少儿棋手——一块棋盘，很多安静。'],
-      ['2023', '篮球冠军', 'ENCORE 篮球联赛，2022 秋。我们赢了。地上都是彩带，我捡起了自己的那几条。'],
-      ['2026', '海边', '从 Sacramento 搬到 Charlotte，周末找到了海，和一块没怎么用过的网球场。'],
-    ],
-    lifeFoot: '十七年的照片，这里每一张留一个感觉。',
-    sheetCap: '每年一张，能找到的都在这。', sheetMore: '全部 598 张 ↗',
-    stripLabel: '挑出来好看的几张',
-    strip: [
-      ['img/life/canyon.jpg', '高处，往下看。'],
-      ['img/life/trail.jpg', '一辆可乐瓶做的车，和我。'],
-      ['img/life/sunlit.jpg', '海的上头。'],
-      ['img/life/harbor.jpg', '一座建在山坡上的城。'],
-    ],
-    sheet: [
-      ['2010', 'img/years/2010.jpg', '第一张照片。'],
-      ['2013', 'img/years/2013.jpg', '蓝水瓶那几年。'],
-      ['2014', 'img/years/2014.jpg', '空盘子，满的晚上。'],
-      ['2015', 'img/years/2015.jpg', '在等什么。'],
-      ['2016', 'img/years/2016.jpg', '外套太大了。'],
-      ['2017', 'img/years/2017.jpg', '和爸爸吃冰淇淋。'],
-      ['2020', 'img/years/2020.jpg', '那件羽绒服。'],
-      ['2021', 'img/years/2021.jpg', '蓝色饮料，一双筷子。'],
-      ['2022', 'img/years/2022.jpg', '在外面吃饭，一家人。'],
-      ['2023', 'img/years/2023.jpg', '学士服、毕业证、一个朋友。'],
-      ['2024', 'img/years/2024.jpg', '一张圆桌。'],
-      ['2025', 'img/years/2025.jpg', '长椅，和一块背景板。'],
-      ['2026', 'img/years/2026.jpg', '码头、海湾、有风的一天。'],
-    ],
-
-    guideEyebrow: '03 / 课堂之外',
-    guideTitle: '小事情，<em>做了很多年</em>。',
-    guideBody: '不是奖杯墙，是一份还在继续的清单。大多从很小的时候开始，后来也没停下来。',
-    cards: [
-      ['足球', '一格足球、Charlotte 五人制足球：后卫，2017 到 2022。不高调，我喜欢防守，因为主要是靠注意力。', '2017 年起'],
-      ['围棋', '常州市围棋协会注册。一块棋盘，很多耐心，很多输棋。', '小时候'],
-      ['网球', '在常州是注册青少年球员。现在在小区球场打，输的时候姿势还行。', '2021 年起'],
-      ['篮球', 'ENCORE 篮球联赛 2022 秋冠军。唯一一个先落灰才被记住的奖。', '2022'],
-      ['数学', 'AMC 8——百分位比分数涨得多，那也算数。', '2023'],
-      ['游戏', '在 Minecraft 里搭没人要的桥。朋友说我捡东西慢，这是我能想到最高的夸奖。', '一直'],
-    ],
-    tableEyebrow: '04 / 关于我，几件小事',
-    tableTitle: '别人<em>真正</em><br>注意到的。',
-    tableLabel: '老师评语，翻译成日常',
-    compareHead1: '别人这么说',
-    compareHead2: '平时其实长这样',
-    rows: [
-      ['老师说“诚实”', '考得不好也照实说，不遮掩。'],
-      ['老师说“善良”', '先帮忙，再说话。有时候不说话。'],
-      ['老师说“沉稳”', '要搭那座竖桥？好。慌？不慌。'],
-      ['老师说“好相处”', '六所学校、三座城市，早习惯重新适应了。'],
-      ['老师说“可靠”', '答应了会到，我就提前到——然后站得稍微边上一点。'],
-    ],
-
-    buildEyebrow: '05 / 学业记录',
-    buildTitle: '功课和考试，<br><em>照实写下来</em>。',
-    buildBody: 'Providence High 十年级，加上 2026 年 9 月第一次考 ACT 的结果。还在练怎么做得更快一点，同时不马虎。',
-    report: [
-      ['ACT 综合成绩', '34', 'STEM 35（数学 34 · 科学 35 · 阅读 34 · 英语 33），2026 年 9 月首考。'],
-      ['English II & ELD', 'A', '九年级最吃力的一门，今年爬得最久的坡（Q1 91–100 分）。'],
-      ['NC Math 2', 'A', 'Q1 91.2 分，日常 18 次练习全满分。'],
-      ['Civic Literacy', 'A', 'Q1 90 分，认真读材料，作业零缺交。'],
-      ['AP 计算机科学原理', '在读', '周末也会想着的一门课，明年接 AP CS A（Java）。'],
-      ['AP 宏观经济 & 市场营销', '在读', '学市场、定价和激励机制，也在起步做第一个公开数据研究。'],
-    ],
-    buildFoot: '老师的评语：“诚实、善良、沉稳、好相处。”我决定把它留在这里，免得别人不信。还在练习说话快一点。',
-    projTitle: '正在做的几件事。',
-    projBody: '还算不上作品集——都是今年真正在做或已经做出来的东西。点任意一张卡片可以看具体细节。',
-    projects: [
-      [
-        '这个网站（likainuo.com）',
-        '用原生 HTML、CSS、JavaScript 搭底，再接 Next.js 部署到 Vercel。三语切换、首屏动态形象、手机端适配，前后调了几十轮间距与加载速度。',
-        'HTML · CSS · JS · Next.js',
-        '',
-        '从零开始搭一个真正像我自己的个人主页：做了三语文案系统、首屏滚动交互、键盘可翻页的照片灯箱，以及针对家庭相册的搜索引擎隐私防护（robots/noindex）。'
-      ],
-      [
-        'AP 计算机科学原理课程实践',
-        '在 Providence High 修读 AP CSP，系统练程序设计、算法拆解与数据抽象，为 11 年级进 AP CS A（Java）打基础。',
-        'Python · 算法 · AP CSP',
-        '',
-        '今年最喜欢的一门课。重点学如何把问题拆成清晰的函数模块、处理边界条件、团队协作写设计说明，以及理解数据在程序里的流转方式。'
-      ],
-      [
-        '公开数据定价交互实验 ↗',
-        '由 AP 宏观经济与市场营销启发的交互式小实验——对比同一款数字商品在六个国家的美元标价与当地工时成本。',
-        '交互实验 · 经济 × 数据',
-        '/lab',
-        ''
-      ],
-    ],
-    projGhLabel: '在 GitHub 上看 ↗',
-    projResumeLabel: '下载 1 页英文简历 (PDF) ↓',
-    projLabLabel: '打开定价数据实验 ↗',
-    projNote: '点击任意卡片查看详情或打开交互页面；GitHub 代码库稍后开放。',
-    notesTitle: '几篇小笔记',
-    notesBody: '写给自己的三段短记录——关于踢后卫、关于跨国定价、关于换了六所学校。',
-    notes: [
-      [
-        '笔记 01',
-        '关于踢后卫',
-        '踢了五年后卫才明白，场上最安静的活，往往需要盯住整个球场。',
-        '每次球队进球，镜头都追着前锋跑。我更喜欢留在后场看全局：盯住谁漏了空位、提前一步断掉传球路线，让前场队友放心往前冲。下围棋也是同一回事——一块棋盘，长时间安静，不去抢眼前最热闹的一手，而是多往后看几步。'
-      ],
-      [
-        '笔记 02',
-        '同一份文件，六个价格',
-        '几乎零运费的数字商品，为什么在低收入市场里换算成工时反而贵出 2 到 6 倍。',
-        '上 AP 宏观经济时，需求弹性和购买力平价只是白板上的曲线。直到我对比了夏洛特和常州的数字游戏商店才突然有体感：同一份安装包在中国区折合美元便宜近四成，但按当地中位时薪算，依然要多花两倍多的工作时间。这种“本地弹性”和“跨区套利”之间的拉扯，就是我今年想用 Python 继续挖的课题。'
-      ],
-      [
-        '笔记 03',
-        '六所学校，三座城市',
-        '一次次走进没人认识你的新教室，不急着表现，让稳定的笨功夫替自己说话。',
-        '从常州到萨克拉门托再到夏洛特，重新适应这件事我经历过好几次。九年级英语文学是我最吃力、分数最低的一门。我没有硬装轻松，就是每天老老实实把作业交齐、一步步补。到了十年级，英语爬回了 A，第一次考 ACT 拿了 34。慢一点，也算数。'
-      ],
-    ],
-
-    sign: '— 楷诺',
-    footLead: '发邮件最容易找到我。', ghLabel: 'GitHub', telLabel: '电话',
-  },
   es: {
-    title: 'Kainuo Li · 李楷诺',
+    title: 'Kainuo Li',
     desc: 'Kainuo Li, estudiante de décimo grado en Providence High School, Charlotte. Vino de Changzhou; habla despacio y termina las cosas.',
     skip: 'Ir al contenido', hello: 'Hola, soy Kainuo.', nav: 'Página', navAbout: 'Sobre mí', navLife: 'Los años', navGuide: 'Intereses', navBuild: 'Estudios', navContact: 'Contacto',
     langLabel: 'Idioma', moodLabel: 'Ánimo', moodCalm: 'Tranquilo', moodShy: 'Tímido', moodSmile: 'Sonríe',
     lede: 'No soy de robar cámara.<br><em>Ir despacio también cuenta.</em>',
-    heroKicker: 'Hola, soy Kainuo. · 李楷诺',
+    heroKicker: 'Hola, soy Kainuo.',
     heroSub: '<em>Hacer que lo pequeño se sienta humano.</em><br>10.º grado · Providence High · Charlotte, NC',
     ctaAbout: 'Sobre mí ↗', ctaYears: 'Los años ↗', ctaResume: 'CV PDF ↓', scrollCue: 'Desliza',
     asideCalm: 'Te está mirando.', asideShy: 'Tiene las orejas un poco rosadas.', asideSmile: 'No sonríe mucho, pero lo dice en serio.', asideLaugh: 'No sonríe mucho, pero lo dice en serio.',
@@ -327,7 +170,7 @@ const STRINGS = {
 
     aboutEyebrow: '01 / Sobre mí',
     aboutTitle: 'Alguien que se toma <em>en serio</em><br>el trabajo silencioso.',
-    aboutBody: 'Soy Kainuo — en chino, 李楷诺. Mis amigos a veces me llaman Alfred. Pasé mis primeros años en Changzhou, en Jiangsu (China), junto al río Yangtsé. Ahora estoy en décimo grado en Providence High School, en Charlotte (Carolina del Norte).',
+    aboutBody: 'Soy Kainuo Li. Mis amigos a veces me llaman Alfred. Pasé mis primeros años en Changzhou, en Jiangsu (China), junto al río Yangtsé. Ahora estoy en décimo grado en Providence High School, en Charlotte (Carolina del Norte).',
     aboutBody2: 'Me mudé unas cuantas veces: Wycombe Abbey en Changzhou, Boai Primary, Bradshaw Christian en Sacramento, Jay M. Robinson Middle y British International School of Charlotte, y ahora Providence High. Seis escuelas, tres ciudades. Ahí aprendí algo útil: entrar a una habitación donde nadie te espera y estar bien.',
     aboutBody3: 'No soy de los que llenan una habitación; soy el callado. Prefiero tomarme mi tiempo y hacer bien una cosa: un problema, una línea de código, una foto que nadie pidió. Este sitio fue creciendo poco a poco. Inglés era mi clase más lenta el año pasado; ahora es A. Sigo practicando lo que a otros les sale fácil, como la charla.',
     facts: [
@@ -419,10 +262,10 @@ const STRINGS = {
     projects: [
       [
         'Este sitio (likainuo.com)',
-        'Hecho en HTML, CSS y JavaScript puro, y publicado con Next.js en Vercel. Tres idiomas, héroe animado al desplazarse y decenas de ajustes de espacio.',
+        'Hecho en HTML, CSS y JavaScript puro, y publicado con Next.js en Vercel. Dos idiomas (inglés y español), héroe animado al desplazarse y decenas de ajustes de espacio.',
         'HTML · CSS · JS · Next.js',
         '',
-        'Empecé desde cero para tener una página personal que realmente suene a mí: diseño adaptable, traducciones en tres idiomas, galería con teclado y control de privacidad para fotos familiares.'
+        'Empecé desde cero para tener una página personal que realmente suene a mí: diseño adaptable, traducciones en inglés y español, galería con teclado y control de privacidad para fotos familiares.'
       ],
       [
         'AP Principios de Informática',

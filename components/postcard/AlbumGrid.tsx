@@ -13,7 +13,7 @@ export type AlbumPhoto = {
   h?: number;
 };
 
-type Lang = "en" | "zh" | "es";
+type Lang = "en" | "es";
 
 const COPY: Record<
   Lang,
@@ -43,19 +43,6 @@ const COPY: Record<
     photoAlt: (y) => (y ? `Kainuo, ~${y}` : "Kainuo"),
     filterLabel: "Filter by year",
   },
-  zh: {
-    back: "← 李楷诺",
-    title: "能找到的全部照片。",
-    lede: (n) =>
-      `从 2010 年到现在，一共 ${n} 张。我通常站在画面稍微靠边一点的地方。`,
-    all: "全部",
-    yearNote: "年份按成长顺序大致分组，供快速跳转。",
-    prev: "上一张",
-    next: "下一张",
-    close: "关闭",
-    photoAlt: (y) => (y ? `李楷诺，约 ${y} 年` : "李楷诺"),
-    filterLabel: "按年份筛选",
-  },
   es: {
     back: "← Kainuo Li",
     title: "Todas las fotos que tengo.",
@@ -74,7 +61,7 @@ const COPY: Record<
 function detectLang(): Lang {
   try {
     const saved = localStorage.getItem("kainuo-lang-pref");
-    if (saved === "en" || saved === "zh" || saved === "es") return saved;
+    if (saved === "en" || saved === "es") return saved;
   } catch { /* ignore */ }
   return "en";
 }
@@ -104,7 +91,7 @@ export default function AlbumGrid({ photos }: { photos: AlbumPhoto[] }) {
 
   const switchLang = (next: Lang) => {
     setLang(next);
-    document.documentElement.lang = next === "zh" ? "zh-CN" : next;
+    document.documentElement.lang = next;
     try {
       localStorage.setItem("kainuo-lang-pref", next);
     } catch { /* ignore */ }
@@ -162,14 +149,14 @@ export default function AlbumGrid({ photos }: { photos: AlbumPhoto[] }) {
           {t.back}
         </a>
         <div className="langs" role="group" aria-label="Language">
-          {(["en", "zh", "es"] as const).map((code) => (
+          {(["en", "es"] as const).map((code) => (
             <button
               key={code}
               type="button"
               aria-pressed={lang === code}
               onClick={() => switchLang(code)}
             >
-              {code === "en" ? "EN" : code === "zh" ? "中文" : "ES"}
+              {code === "en" ? "EN" : "ES"}
             </button>
           ))}
         </div>

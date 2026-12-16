@@ -13,7 +13,6 @@ export default function PostcardMarkup() {
           <a href="#contact" data-i18n="navContact">Contact</a>
           <div className="langs" role="group" aria-label="Language" data-i18n-aria="langLabel">
             <button type="button" data-lang="en" aria-pressed="true">EN</button>
-            <button type="button" data-lang="zh" aria-pressed="false">中文</button>
             <button type="button" data-lang="es" aria-pressed="false">ES</button>
           </div>
         </nav>
@@ -27,7 +26,7 @@ export default function PostcardMarkup() {
 
         <div className="copy hero-copy">
           <p className="kicker">
-            <span data-i18n="heroKicker">{"Hi, I'm Kainuo. · 李楷诺"}</span>
+            <span data-i18n="heroKicker">{"Hi, I'm Kainuo."}</span>
             <span className="dot" aria-hidden={true}></span>
           </p>
           <p className="lede" data-i18n-html="lede">
@@ -74,7 +73,7 @@ export default function PostcardMarkup() {
             <path d="M7 2v9.5M3.5 8.5 7 12l3.5-3.5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
         </a>
-        <h1 id="who" className="visually-hidden">Kainuo Li · 李楷诺</h1>
+        <h1 id="who" className="visually-hidden">Kainuo Li</h1>
       </section>
       </section>
       

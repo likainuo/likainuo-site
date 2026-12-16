@@ -3,7 +3,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://likainuo.com"),
-  title: "Kainuo Li · 李楷诺",
+  title: "Kainuo Li",
   description: "Kainuo Li, a tenth grader at Providence High School in Charlotte. A little slow, a little shy, still counts.",
   openGraph: {
     type: "profile",
@@ -20,7 +20,7 @@ const PERSON_LD = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: "Kainuo Li",
-  alternateName: ["李楷诺", "Alfred Li"],
+  alternateName: ["Alfred Li"],
   url: "https://likainuo.com/",
   image: "https://likainuo.com/kainuo/face.webp",
   email: "me@likainuo.com",
