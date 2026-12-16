@@ -109,6 +109,7 @@ const COPY: Record<
   Lang,
   {
     back: string;
+    catalog: string;
     eyebrow: string;
     title: string;
     lede: string;
@@ -130,6 +131,7 @@ const COPY: Record<
 > = {
   en: {
     back: "← Back to Kainuo Li",
+    catalog: "Catalog ↗",
     eyebrow: "Exploratory Notebook · AP Macroeconomics × Data",
     title: "Why does the exact same file have six different prices?",
     lede: "A digital game or music stream has nearly zero shipping cost and zero marginal cost per copy. In theory, the Law of One Price should equalize prices across borders. In practice, storefronts charge dramatically different prices — yet still feel more expensive in lower-wage markets.",
@@ -164,6 +166,7 @@ const COPY: Record<
   },
   es: {
     back: "← Volver a Kainuo Li",
+    catalog: "Catálogo ↗",
     eyebrow: "Cuaderno exploratorio · AP Macroeconomía × Datos",
     title: "¿Por qué el mismo archivo digital tiene seis precios distintos?",
     lede: "Un videojuego digital o una suscripción de música casi no tienen costo marginal ni envío. En teoría, la Ley del Precio Único debería igualar los precios; en la práctica, las tiendas aplican descuentos regionales que aún resultan más costosos en mercados de menores ingresos.",
@@ -249,9 +252,14 @@ export default function PricingLab() {
   return (
     <main className="lab-page">
       <div className="lab-top">
-        <a className="lab-back" href="/#build">
-          {t.back}
-        </a>
+        <div style={{ display: "flex", alignItems: "center", gap: 20, flexWrap: "wrap" }}>
+          <a className="lab-back" href="/#build">
+            {t.back}
+          </a>
+          <a className="lab-back" href="/catalog">
+            {t.catalog}
+          </a>
+        </div>
         <div className="langs" role="group" aria-label="Language">
           {(["en", "es"] as const).map((code) => (
             <button

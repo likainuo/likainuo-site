@@ -10,6 +10,7 @@ export default function PostcardMarkup() {
           <a href="#life" data-i18n="navLife">Years</a>
           <a href="#archive" data-i18n="navGuide">Interests</a>
           <a href="#build" data-i18n="navBuild">Academics</a>
+          <a href="/catalog" data-i18n="navCatalog">Catalog</a>
           <a href="#contact" data-i18n="navContact">Contact</a>
           <div className="langs" role="group" aria-label="Language" data-i18n-aria="langLabel">
             <button type="button" data-lang="en" aria-pressed="true">EN</button>
@@ -140,6 +141,7 @@ export default function PostcardMarkup() {
           <p className="body" data-i18n="projBody"></p>
           <div className="proj-grid" data-i18n-projects="projects"></div>
           <div className="proj-actions">
+            <a className="btn solid" href="/catalog" data-i18n="projCatalogLabel">Browse full catalog ↗</a>
             <a className="btn ghost resume-link" href="/kainuo/Kainuo_Li_Resume.pdf" target="_blank" rel="noopener" data-i18n="projResumeLabel">Download 1-page Resume (PDF) ↓</a>
             <p className="proj-gh" hidden><a className="btn ghost gh-btn" rel="me noopener" href="#" data-i18n="projGhLabel" hidden>See it on GitHub ↗</a></p>
           </div>
