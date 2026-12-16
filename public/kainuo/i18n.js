@@ -9,14 +9,14 @@ const STRINGS = {
     lede: "I'm not great at hogging<br>the spotlight.<br><em>Slow still counts.</em>",
     heroKicker: "Hi, I'm Kainuo. · 李楷诺",
     heroSub: '<em>Making small things feel human.</em><br>10th grade · Providence High · Charlotte, NC',
-    ctaAbout: 'About ↗', ctaYears: 'Years ↗', scrollCue: 'Scroll',
+    ctaAbout: 'About ↗', ctaYears: 'Years ↗', ctaResume: 'Resume ↓', scrollCue: 'Scroll',
     asideCalm: 'He’s looking at you.', asideShy: 'His ears are a little pink.', asideSmile: 'He doesn’t smile much, but he means it.', asideLaugh: 'He doesn’t smile much, but he means it.',
     saidCalm: '…… Hi.', saidShy: 'Don’t… don’t look at me.', saidSmile: '… Is this okay?', saidLaugh: '… Is this okay?', faceLabel: 'Poke him — he smiles', faceAlt: 'Kainuo as a cartoon character in a black beanie, smiling a little', hint: 'Poke',
 
     aboutEyebrow: '01 / About',
     aboutTitle: 'Someone who takes <em>the quiet work</em><br>seriously.',
     aboutBody: "I'm Kainuo — in Chinese, 李楷诺. People also call me Alfred, from an English nickname my first school gave me. For the first years of my life I was a kid in Changzhou, in Jiangsu, China, along the Yangtze. Now I'm in tenth grade at Providence High School in Charlotte, North Carolina.",
-    aboutBody2: "I moved around a bit on the way: Wycombe Abbey in Changzhou from 2016, Boai Primary, Bradshaw Christian in Sacramento for eighth grade, the British International School of Charlotte for ninth, and now Providence High. Six schools, four cities, three time-zone changes. Somewhere in that I learned to walk into a room where nobody was waiting for me, and be fine.",
+    aboutBody2: "I moved around a bit on the way: Wycombe Abbey in Changzhou, Boai Primary, Bradshaw Christian in Sacramento, Jay M. Robinson Middle and the British International School of Charlotte, and now Providence High. Six schools, three cities, three time-zone changes. Somewhere in that I learned to walk into a room where nobody was waiting for me, and be fine.",
     aboutBody3: "I'm not naturally the biggest presence in a room. I'm the quiet one — I'd rather take my time and get one thing right: a problem, a line of code, a photo nobody asked me to take. Most of this page is built slowly, one edit at a time. English was my slowest class last year; it's an A now. I'm still getting better at the parts that come easy to other people, like small talk.",
     facts: [
       ['Grade', '10th — Class of 2029'],
@@ -85,7 +85,7 @@ const STRINGS = {
       ['People say "honest"', 'I tell you the score even when it\'s rough. No pretending.'],
       ['People say "kind"', 'I help first, talk after. Sometimes there\'s no talking after.'],
       ['People say "calm"', 'Vertical bridge that one? Yes. Panic? No.'],
-      ['People say "easygoing"', 'Six schools, four cities. You learn to settle in quickly.'],
+      ['People say "easygoing"', 'Six schools, three cities. You learn to settle in quickly.'],
       ['People say "reliable"', 'If I said I\'d be there, I\'ll be early — and standing a little to the side.'],
     ],
 
@@ -101,15 +101,34 @@ const STRINGS = {
       ['AP Macroeconomics & Marketing', 'Active', 'Learning how markets and pricing work — and starting my first data research project.'],
     ],
     buildFoot: 'My teacher\'s note: “Honest, kind, calm, easy to get along with.” I\'ve decided to keep it here too, so people believe it. I\'m still working on being faster at talking.',
-    projTitle: 'Things I built, and could show you.',
-    projBody: 'Not a portfolio yet — the first two are real, the rest is what I am working on this year. Each one is something I can walk you through line by line.',
+    projTitle: 'Things I am working on.',
+    projBody: 'Not a polished portfolio yet — just real things I have built or started this year. Click any card for the honest version.',
     projects: [
-      ['This site', 'Written by hand in HTML, CSS and JavaScript, then rebuilt in Next.js for deployment. Three languages, one timeline, and about forty rounds of edits because I kept wanting the spacing right.', 'HTML · CSS · JS · Next.js', ''],
-      ['Kaggle RNA 3D', 'Rebuilt the baseline end to end to understand the pipeline, not to chase a rank. The notebook writes down what I tried, including the parts that did not work.', 'Python · pandas · notebooks', ''],
-      ['Pricing and markets', 'A small data project on how game and consumer prices move, using public data. Started from the AP Macroeconomics class I took this year.', 'Python · public data', ''],
+      [
+        'This site (likainuo.com)',
+        'Written in HTML, CSS, and vanilla JavaScript, then deployed with Next.js on Vercel. Three languages, a scroll-driven hero, and dozens of rounds tuning spacing and load speed.',
+        'HTML · CSS · JS · Next.js',
+        '',
+        'Started from scratch to build a personal home page that actually sounds like me. I worked through layout grids, responsive mobile typography, tri-lingual i18n, keyboard-accessible photo lightboxes, and privacy rules (robots/noindex) for family albums.'
+      ],
+      [
+        'AP CS Principles coursework',
+        'Program design, algorithmic thinking, and data abstraction at Providence High — building the foundation for AP Computer Science A (Java) in 11th grade.',
+        'Python · Algorithms · AP CSP',
+        '',
+        'My favorite class this year. Focuses on how software solves real problems: breaking tasks into modular functions, testing edge cases, collaborating on design specifications, and analyzing how data flows through programs.'
+      ],
+      [
+        'Pricing & consumer markets',
+        'An early-stage independent Python data study sparked by AP Macroeconomics and Marketing — looking at how digital goods and consumer prices vary across regions using open datasets.',
+        'Python · Public Data · In Progress',
+        '',
+        'Currently in the research-design and data-collection phase (2026–2027). Using public datasets (BLS, FRED, and open digital storefront prices) to test purchasing-power deviations and write up a reproducible 12-page data report.'
+      ],
     ],
     projGhLabel: 'See it on GitHub ↗',
-    projNote: 'More on the way — the research project runs through this school year.',
+    projResumeLabel: 'Download 1-page Resume (PDF) ↓',
+    projNote: 'Click any project card to read more. Code repositories coming to GitHub soon.',
 
     sign: '— Kainuo',
     footLead: 'Best reached by email.', ghLabel: 'GitHub', telLabel: 'Call',
@@ -122,14 +141,14 @@ const STRINGS = {
     lede: '我不太会抢镜。<br><em>慢一点，也算数。</em>',
     heroKicker: '你好，我是李楷诺 · Kainuo Li',
     heroSub: '<em>把小事做得有温度。</em><br>十年级 · Providence High · Charlotte, NC',
-    ctaAbout: '关于我 ↗', ctaYears: '这些年 ↗', scrollCue: '向下滚动',
+    ctaAbout: '关于我 ↗', ctaYears: '这些年 ↗', ctaResume: '简历 PDF ↓', scrollCue: '向下滚动',
     asideCalm: '他在看你。', asideShy: '他耳朵有点红。', asideSmile: '他不太会笑，但很认真。', asideLaugh: '他不太会笑，但很认真。',
     saidCalm: '……你好。', saidShy: '别……别看我。', saidSmile: '……嗯，这样行吗？', saidLaugh: '……嗯，这样行吗？', faceLabel: '戳一下他，他会笑', faceAlt: '李楷诺的卡通形象，戴黑色毛线帽，微微笑着', hint: '戳一下',
 
     aboutEyebrow: '01 / 关于',
     aboutTitle: '一个把<em>安静的手活儿</em><br>当真的人。',
     aboutBody: '我是李楷诺，英文名 Kainuo，朋友们有时叫我 Alfred。小时候在江苏常州长大，长江边上；现在在 Charlotte 的 Providence High 读十年级。',
-    aboutBody2: '这些年学校换了几所：2016 年起在常州威雅公学，后来博爱小学，八年级在 Sacramento 的 Bradshaw Christian，九年级在 Charlotte 的英国国际学校（BIS），现在到了 Providence High。六所学校、四座城市。我学会了一件事：走进一个没人等你的房间，也能好好待着。',
+    aboutBody2: '这些年学校换了几所：常州威雅公学、博爱小学、Sacramento 的 Bradshaw Christian、Charlotte 的 Jay M. Robinson 初中和英国国际学校（BIS），现在到了 Providence High。六所学校、三座城市。我学会了一件事：走进一个没人等你的房间，也能好好待着。',
     aboutBody3: '不是那种一进门就引人注意的人。更像“安静的那个”——喜欢慢慢把一件事做对：一道题、一行代码、一张没人要求拍的照。这个网站一点一点改到现在。英文去年还是我最慢的那门课，今年拿到了 A；像闲聊这种别人做得轻松的事，我还在练。',
     facts: [
       ['年级', '十年级 · 2029 届'],
@@ -198,7 +217,7 @@ const STRINGS = {
       ['老师说“诚实”', '考得不好也照实说，不遮掩。'],
       ['老师说“善良”', '先帮忙，再说话。有时候不说话。'],
       ['老师说“沉稳”', '要搭那座竖桥？好。慌？不慌。'],
-      ['老师说“好相处”', '六所学校、四座城市，早习惯重新适应了。'],
+      ['老师说“好相处”', '六所学校、三座城市，早习惯重新适应了。'],
       ['老师说“可靠”', '答应了会到，我就提前到——然后站得稍微边上一点。'],
     ],
 
@@ -214,15 +233,34 @@ const STRINGS = {
       ['AP 宏观经济 & 市场营销', '在读', '学市场、定价和激励机制，也在起步做第一个公开数据研究。'],
     ],
     buildFoot: '老师的评语：“诚实、善良、沉稳、好相处。”我决定把它留在这里，免得别人不信。还在练习说话快一点。',
-    projTitle: '做过的东西，能给你看。',
-    projBody: '还不是作品集——前两个是真的，剩下的是今年正在做的。每一个都能坐下来一行一行讲给你听。',
+    projTitle: '正在做的几件事。',
+    projBody: '还算不上作品集——都是今年真正在做或已经做出来的东西。点任意一张卡片可以看具体细节。',
     projects: [
-      ['这个网站', '纯手写 HTML、CSS 和 JavaScript，部署时用 Next.js 重做了一遍。三种语言、一条时间线，改了大约四十轮，因为间距总想再调对一点。', 'HTML · CSS · JS · Next.js', ''],
-      ['Kaggle RNA 3D', '把 baseline 从头到尾复现了一遍，是为弄懂流程，不是冲排名。Notebook 里写了试过什么，包括没跑通的部分。', 'Python · pandas · notebook', ''],
-      ['定价与市场', '用公开数据做的一个小项目，看游戏和消费品价格怎么动。起点是今年上的 AP 宏观经济学。', 'Python · 公开数据', ''],
+      [
+        '这个网站（likainuo.com）',
+        '用原生 HTML、CSS、JavaScript 搭底，再接 Next.js 部署到 Vercel。三语切换、首屏动态形象、手机端适配，前后调了几十轮间距与加载速度。',
+        'HTML · CSS · JS · Next.js',
+        '',
+        '从零开始搭一个真正像我自己的个人主页：做了三语文案系统、首屏滚动交互、键盘可翻页的照片灯箱，以及针对家庭相册的搜索引擎隐私防护（robots/noindex）。'
+      ],
+      [
+        'AP 计算机科学原理课程实践',
+        '在 Providence High 修读 AP CSP，系统练程序设计、算法拆解与数据抽象，为 11 年级进 AP CS A（Java）打基础。',
+        'Python · 算法 · AP CSP',
+        '',
+        '今年最喜欢的一门课。重点学如何把问题拆成清晰的函数模块、处理边界条件、团队协作写设计说明，以及理解数据在程序里的流转方式。'
+      ],
+      [
+        '公开数据定价与消费研究',
+        '由今年上的 AP 宏观经济与市场营销启发，刚起步的 Python 数据分析课题——用公开数据看数字商品和消费品跨区域定价规律。',
+        'Python · 公开数据 · 进行中',
+        '',
+        '目前处于研究框架与取数验证阶段（2026–2027 学年推进）。计划结合 BLS、FRED 等公开数据源，检验跨区定价差异并整理成一份可复现的数据报告。'
+      ],
     ],
     projGhLabel: '在 GitHub 上看 ↗',
-    projNote: '还在做——科研项目会跑完这一学年。',
+    projResumeLabel: '下载 1 页英文简历 (PDF) ↓',
+    projNote: '点击卡片可看说明；GitHub 代码库稍后同步开放。',
 
     sign: '— 楷诺',
     footLead: '发邮件最容易找到我。', ghLabel: 'GitHub', telLabel: '电话',
@@ -235,14 +273,14 @@ const STRINGS = {
     lede: 'No soy de robar cámara.<br><em>Ir despacio también cuenta.</em>',
     heroKicker: 'Hola, soy Kainuo. · 李楷诺',
     heroSub: '<em>Hacer que lo pequeño se sienta humano.</em><br>10.º grado · Providence High · Charlotte, NC',
-    ctaAbout: 'Sobre mí ↗', ctaYears: 'Los años ↗', scrollCue: 'Desliza',
+    ctaAbout: 'Sobre mí ↗', ctaYears: 'Los años ↗', ctaResume: 'CV PDF ↓', scrollCue: 'Desliza',
     asideCalm: 'Te está mirando.', asideShy: 'Tiene las orejas un poco rosadas.', asideSmile: 'No sonríe mucho, pero lo dice en serio.', asideLaugh: 'No sonríe mucho, pero lo dice en serio.',
     saidCalm: '…… Hola.', saidShy: 'No… no me mires.', saidSmile: '… ¿Así está bien?', saidLaugh: '… ¿Así está bien?', faceLabel: 'Tócalo, sonríe', faceAlt: 'Kainuo como personaje de dibujos, con gorro negro, sonriendo un poco', hint: 'Tócalo',
 
     aboutEyebrow: '01 / Sobre mí',
     aboutTitle: 'Alguien que se toma <em>en serio</em><br>el trabajo silencioso.',
     aboutBody: 'Soy Kainuo — en chino, 李楷诺. Mis amigos a veces me llaman Alfred. Pasé mis primeros años en Changzhou, en Jiangsu (China), junto al río Yangtsé. Ahora estoy en décimo grado en Providence High School, en Charlotte (Carolina del Norte).',
-    aboutBody2: 'Me mudé unas cuantas veces: Wycombe Abbey en Changzhou desde 2016, Boai Primary, Bradshaw Christian en Sacramento para octavo grado, British International School of Charlotte para noveno, y ahora Providence High. Seis escuelas, cuatro ciudades. Ahí aprendí algo útil: entrar a una habitación donde nadie te espera y estar bien.',
+    aboutBody2: 'Me mudé unas cuantas veces: Wycombe Abbey en Changzhou, Boai Primary, Bradshaw Christian en Sacramento, Jay M. Robinson Middle y British International School of Charlotte, y ahora Providence High. Seis escuelas, tres ciudades. Ahí aprendí algo útil: entrar a una habitación donde nadie te espera y estar bien.',
     aboutBody3: 'No soy de los que llenan una habitación; soy el callado. Prefiero tomarme mi tiempo y hacer bien una cosa: un problema, una línea de código, una foto que nadie pidió. Este sitio fue creciendo poco a poco. Inglés era mi clase más lenta el año pasado; ahora es A. Sigo practicando lo que a otros les sale fácil, como la charla.',
     facts: [
       ['Curso', '10.º grado — promoción de 2029'],
@@ -311,7 +349,7 @@ const STRINGS = {
       ['Dicen "honesto"', 'Te digo el resultado aunque sea difícil. Sin adornos.'],
       ['Dicen "amable"', 'Primero ayudo, después hablo. A veces no hablo.'],
       ['Dicen "tranquilo"', '¿Ese puente vertical? Sí. ¿Pánico? No.'],
-      ['Dicen "fácil de llevar"', 'Seis escuelas, cuatro ciudades. Aprendes a adaptarte rápido.'],
+      ['Dicen "fácil de llevar"', 'Seis escuelas, tres ciudades. Aprendes a adaptarte rápido.'],
       ['Dicen "confiable"', 'Si dije que iba, llego temprano — y me quedo un poco al lado.'],
     ],
 
@@ -327,15 +365,34 @@ const STRINGS = {
       ['AP Macroeconomía y Marketing', 'En curso', 'Aprendiendo cómo funcionan los mercados y los precios, y empezando mi primer proyecto de datos.'],
     ],
     buildFoot: 'La nota de mi profesor: “Honesto, amable, tranquilo, fácil de llevar.” Decidí dejarla aquí también, para que la gente lo crea. Sigo practicando para hablar más rápido.',
-    projTitle: 'Cosas que hice y puedo mostrarte.',
-    projBody: 'Todavía no es un portafolio: los dos primeros son reales, el resto es lo que estoy haciendo este año. Cada uno te lo puedo explicar línea por línea.',
+    projTitle: 'En qué estoy trabajando.',
+    projBody: 'Todavía no es un portafolio pulido: solo cosas reales que construí o empecé este año. Haz clic en cualquier tarjeta para ver más.',
     projects: [
-      ['Este sitio', 'Escrito a mano en HTML, CSS y JavaScript, y luego rehecho en Next.js para publicarlo. Tres idiomas, una línea de tiempo y unas cuarenta rondas de cambios.', 'HTML · CSS · JS · Next.js', ''],
-      ['Kaggle RNA 3D', 'Rehíce el baseline de principio a fin para entender el proceso, no por el ranking. El notebook anota lo que probé, incluido lo que no funcionó.', 'Python · pandas · notebooks', ''],
-      ['Precios y mercados', 'Un proyecto pequeño con datos públicos sobre cómo se mueven los precios de juegos y productos. Nació de la clase de AP Macroeconomía.', 'Python · datos públicos', ''],
+      [
+        'Este sitio (likainuo.com)',
+        'Hecho en HTML, CSS y JavaScript puro, y publicado con Next.js en Vercel. Tres idiomas, héroe animado al desplazarse y decenas de ajustes de espacio.',
+        'HTML · CSS · JS · Next.js',
+        '',
+        'Empecé desde cero para tener una página personal que realmente suene a mí: diseño adaptable, traducciones en tres idiomas, galería con teclado y control de privacidad para fotos familiares.'
+      ],
+      [
+        'AP Principios de Informática',
+        'Diseño de programas, pensamiento algorítmico y abstracción de datos en Providence High — preparando el salto a AP CS A (Java) el próximo año.',
+        'Python · Algoritmos · AP CSP',
+        '',
+        'Mi clase favorita de este año. Enfocada en dividir problemas en módulos claros, probar casos límite y entender cómo fluyen los datos dentro de un programa.'
+      ],
+      [
+        'Precios y mercados de consumo',
+        'Estudio independiente inicial en Python inspirado en AP Macroeconomía y Marketing: cómo varían los precios digitales y de consumo entre regiones con datos públicos.',
+        'Python · Datos públicos · En curso',
+        '',
+        'Actualmente en fase de diseño y recolección de datos (2026–2027), usando fuentes abiertas (BLS, FRED y precios públicos) para escribir un informe reproducible.'
+      ],
     ],
     projGhLabel: 'Verlo en GitHub ↗',
-    projNote: 'Hay más en camino: el proyecto de investigación dura todo el año.',
+    projResumeLabel: 'Descargar CV en PDF (1 página) ↓',
+    projNote: 'Haz clic en una tarjeta para ver detalles. Los repositorios en GitHub llegarán pronto.',
 
     sign: '— Kainuo',
     footLead: 'Mejor escríbeme por correo.', ghLabel: 'GitHub', telLabel: 'Llamar',

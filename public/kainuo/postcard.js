@@ -35,6 +35,10 @@ function fillLinks() {
     ghA.href = 'https://github.com/' + GITHUB.replace(/^@/, '');
     gh.hidden = false;
   }
+  const resumeHref = (IMG_BASE ? IMG_BASE : '.') + '/Kainuo_Li_Resume.pdf';
+  for (const a of document.querySelectorAll('a.resume-link')) {
+    a.href = resumeHref;
+  }
   const ghWrap = document.querySelector('.proj-gh');
   const ghBtn = document.querySelector('.gh-btn');
   if (ghBtn && GITHUB) {
@@ -112,10 +116,11 @@ function renderLists(text) {
   const proj = document.querySelector('[data-i18n-projects]');
   if (proj && Array.isArray(text.projects)) {
     proj.innerHTML = (text.projects || [])
-      .map(([title, body, stack, href]) => {
-        const tag = href ? 'a' : 'article';
-        const attr = href ? ` href="${esc(href)}" rel="noopener"` : '';
-        return `<${tag}${attr}><b>${esc(title)}</b><span>${esc(body)}</span><small>${esc(stack)}</small></${tag}>`;
+      .map(([title, body, stack, href, detail], idx) => {
+        if (href) {
+          return `<a href="${esc(href)}" rel="noopener"><b>${esc(title)}</b><span>${esc(body)}</span><small>${esc(stack)}</small></a>`;
+        }
+        return `<button type="button" class="proj-card" data-proj="${idx}" aria-label="${esc(title)}"><b>${esc(title)}</b><span>${esc(body)}</span><small>${esc(stack)}</small></button>`;
       })
       .join('');
   }
@@ -449,15 +454,57 @@ function openLightbox(gallery, idx) {
   renderLightbox();
 }
 
+function openProjectModal(idx) {
+  const text = strings[currentLang()] || strings.en;
+  const item = (text.projects || [])[idx];
+  if (!item) return;
+  const [title, body, stack, , detail] = item;
+  closeLightbox();
+
+  const el = document.createElement('div');
+  el.className = 'pc-modal';
+  el.setAttribute('role', 'dialog');
+  el.setAttribute('aria-modal', 'true');
+  el.innerHTML =
+    '<div class="pc-modal-card">' +
+      '<button type="button" class="pc-modal-close" aria-label="Close">✕</button>' +
+      `<small class="pc-modal-stack">${esc(stack)}</small>` +
+      `<h3>${esc(title)}</h3>` +
+      `<p class="pc-modal-lead">${esc(body)}</p>` +
+      (detail ? `<p class="pc-modal-detail">${esc(detail)}</p>` : '') +
+    '</div>';
+
+  const card = el.querySelector('.pc-modal-card');
+  el.addEventListener('click', closeLightbox);
+  card.addEventListener('click', (e) => e.stopPropagation());
+  el.querySelector('.pc-modal-close').addEventListener('click', (e) => { e.stopPropagation(); closeLightbox(); });
+  const onKey = (e) => { if (e.key === 'Escape') closeLightbox(); };
+  addEventListener('keydown', onKey);
+  const prevOverflow = document.body.style.overflow;
+  document.body.style.overflow = 'hidden';
+  document.body.appendChild(el);
+  lbState = { el, onKey, prevOverflow };
+}
+
 function bindGallery() {
   const life = document.querySelector('#life');
-  if (!life || life.dataset.galleryBound) return;
-  life.dataset.galleryBound = '1';
-  life.addEventListener('click', (e) => {
-    const btn = e.target.closest?.('.photo-btn[data-gallery]');
-    if (!btn) return;
-    openLightbox(btn.dataset.gallery, Number(btn.dataset.idx) || 0);
-  });
+  if (life && !life.dataset.galleryBound) {
+    life.dataset.galleryBound = '1';
+    life.addEventListener('click', (e) => {
+      const btn = e.target.closest?.('.photo-btn[data-gallery]');
+      if (!btn) return;
+      openLightbox(btn.dataset.gallery, Number(btn.dataset.idx) || 0);
+    });
+  }
+  const proj = document.querySelector('.projects');
+  if (proj && !proj.dataset.projBound) {
+    proj.dataset.projBound = '1';
+    proj.addEventListener('click', (e) => {
+      const card = e.target.closest?.('.proj-card[data-proj]');
+      if (!card) return;
+      openProjectModal(Number(card.dataset.proj) || 0);
+    });
+  }
 }
 
 function boot() {

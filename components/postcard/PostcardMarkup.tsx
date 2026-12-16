@@ -38,7 +38,7 @@ export default function PostcardMarkup() {
           </p>
           <div className="cta">
             <a className="btn solid" href="#about" data-i18n="ctaAbout">About ↗</a>
-            <a className="btn ghost" href="#life" data-i18n="ctaYears">Years ↗</a>
+            <a className="btn ghost resume-link" href="/kainuo/Kainuo_Li_Resume.pdf" target="_blank" rel="noopener" data-i18n="ctaResume">Resume ↓</a>
             <a className="mail" href="mailto:me@likainuo.com">me@likainuo.com</a>
           </div>
         </div>
@@ -108,7 +108,6 @@ export default function PostcardMarkup() {
         <figure className="sheet reveal">
           <figcaption data-i18n="sheetCap">Every year I have a photo of.</figcaption>
           <ol className="sheet-grid" data-i18n-sheet="sheet"></ol>
-          <p className="sheet-more"><a className="btn ghost" href="/album" data-i18n="sheetMore">All 598 photos ↗</a></p>
         </figure>
       </section>
       
@@ -141,7 +140,10 @@ export default function PostcardMarkup() {
           <h3 data-i18n="projTitle">Things I built</h3>
           <p className="body" data-i18n="projBody"></p>
           <div className="proj-grid" data-i18n-projects="projects"></div>
-          <p className="proj-gh" hidden><a className="btn ghost gh-btn" rel="me noopener" href="#" data-i18n="projGhLabel" hidden>See it on GitHub ↗</a></p>
+          <div className="proj-actions">
+            <a className="btn ghost resume-link" href="/kainuo/Kainuo_Li_Resume.pdf" target="_blank" rel="noopener" data-i18n="projResumeLabel">Download 1-page Resume (PDF) ↓</a>
+            <p className="proj-gh" hidden><a className="btn ghost gh-btn" rel="me noopener" href="#" data-i18n="projGhLabel" hidden>See it on GitHub ↗</a></p>
+          </div>
           <p className="proj-note" data-i18n="projNote"></p>
         </div>
 
