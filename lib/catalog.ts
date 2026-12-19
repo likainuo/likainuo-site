@@ -85,11 +85,11 @@ export const CATALOG_ITEMS: CatalogItem[] = [
     body: {
       en: [
         "My favorite class in 10th grade. Rather than memorizing syntax, the class focuses on breaking open-ended problems into clean modular functions, verifying boundary cases, and documenting how data flows through a program.",
-        "For 11th grade (2027–2028), I am continuing directly into AP Computer Science A (Java) alongside NC Math 3 & 4 Honors and Physics Honors.",
+        "For 11th grade (2027–2028), I am continuing directly into AP Computer Science A (Java) alongside NC Math 3 & 4 Honors and Chemistry I Honors.",
       ],
       es: [
         "Mi clase favorita de 10.º grado. En lugar de memorizar sintaxis, se centra en dividir problemas abiertos en funciones modulares claras, comprobar casos límite y documentar cómo fluyen los datos.",
-        "Para 11.º grado (2027–2028), continuaré directamente con AP Computer Science A (Java) junto con Matemáticas NC 3 y 4 Honors y Física Honors.",
+        "Para 11.º grado (2027–2028), continuaré directamente con AP Computer Science A (Java) junto con Matemáticas NC 3 y 4 Honors y Química I Honors.",
       ],
     },
   },
