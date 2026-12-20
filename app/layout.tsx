@@ -22,6 +22,7 @@ const PERSON_LD = {
   name: "Kainuo Li",
   alternateName: ["Alfred Li"],
   url: "https://likainuo.com/",
+  sameAs: ["https://github.com/likainuo"],
   image: "https://likainuo.com/kainuo/face.webp",
   email: "me@likainuo.com",
   description:

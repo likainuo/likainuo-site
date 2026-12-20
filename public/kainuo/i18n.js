@@ -149,7 +149,7 @@ const STRINGS = {
     projResumeLabel: 'Download 1-page Resume (PDF) ↓',
     projCatalogLabel: 'Browse full catalog ↗',
     projLabLabel: 'Open Pricing Lab ↗',
-    projNote: 'Click any card to explore. Code repositories coming to GitHub soon.',
+    projNote: 'Click any card to explore, or browse my repositories on GitHub.',
     notesTitle: 'Short notes',
     notesBody: 'Three brief things I wrote down — how I think about teams, prices, and starting over in new places.',
     notes: [
@@ -325,7 +325,7 @@ const STRINGS = {
     projResumeLabel: 'Descargar CV en PDF (1 página) ↓',
     projCatalogLabel: 'Ver catálogo completo ↗',
     projLabLabel: 'Abrir laboratorio de precios ↗',
-    projNote: 'Haz clic en cualquier tarjeta para explorar. Los repositorios en GitHub llegarán pronto.',
+    projNote: 'Haz clic en cualquier tarjeta para explorar o revisa mis repositorios en GitHub.',
     notesTitle: 'Notas breves',
     notesBody: 'Tres reflexiones cortas sobre jugar de defensa, precios digitales y empezar de nuevo.',
     notes: [

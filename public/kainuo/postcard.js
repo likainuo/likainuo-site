@@ -27,7 +27,7 @@ const esc = (value) => String(value ?? '').replace(/[&<>"]/g, (c) => ESCAPES[c])
 
 /* ── 联系方式：改这一处就同时变页脚、GitHub 和电话入口 ──
    把 GITHUB 换成他的账号、PHONE 换成他的号码即可；留空则自动隐藏入口。 */
-const GITHUB = '';          // 例如 'kainuoli'
+const GITHUB = 'likainuo';  // https://github.com/likainuo
 const PHONE = '';           // 例如 '+19805551234'
 
 function fillLinks() {
