@@ -46,9 +46,7 @@ const STRINGS = {
     strip: [
       ['img/life/alpine.jpg', 'High sierra, cold water.'],
       ['img/life/coast.jpg', 'Volcanic rock, open Pacific.'],
-      ['img/life/snow.jpg', 'Snow, and not standing still.'],
       ['img/life/spot.jpg', 'In the light.'],
-      ['img/life/coat.jpg', 'Grey coat, early morning.'],
       ['img/life/bw.jpg', 'Quiet, in black and white.'],
     ],
     sheet: [
@@ -70,7 +68,6 @@ const STRINGS = {
 
     moreLabel: 'More photos',
     more: [
-      ['img/more/calc.jpg', 'The calculator phase.'],
       ['img/more/lion.jpg', 'Inside the lion\'s mouth.'],
       ['img/more/bed.jpg', 'Before the day starts.'],
       ['img/more/babyhat.jpg', 'Blue hat, playground.'],
@@ -222,9 +219,7 @@ const STRINGS = {
     strip: [
       ['img/life/alpine.jpg', 'Lago alpino en la sierra.'],
       ['img/life/coast.jpg', 'Roca volcánica y mar abierto.'],
-      ['img/life/snow.jpg', 'Nieve, y sin quedarse quieto.'],
       ['img/life/spot.jpg', 'Bajo la luz.'],
-      ['img/life/coat.jpg', 'Abrigo gris, primera hora.'],
       ['img/life/bw.jpg', 'En silencio, en blanco y negro.'],
     ],
     sheet: [
@@ -246,7 +241,6 @@ const STRINGS = {
 
     moreLabel: 'Más fotos',
     more: [
-      ['img/more/calc.jpg', 'La época de la calculadora.'],
       ['img/more/lion.jpg', 'Dentro de la boca del león.'],
       ['img/more/bed.jpg', 'Antes de empezar el día.'],
       ['img/more/babyhat.jpg', 'Sombrero azul, parque.'],
