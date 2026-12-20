@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en" data-mood="calm">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#fff3d8">
+<title>Kainuo Li</title>
+<meta name="description" content="Kainuo Li, a tenth grader in Charlotte. A little slow, a little shy, still counts.">
+<meta property="og:image" content="./face.webp">
+<meta property="og:type" content="profile">
+<meta property="profile:first_name" content="Kainuo">
+<meta property="profile:last_name" content="Li">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="./face.webp">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Kainuo Li",
+  "alternateName": ["Alfred Li"],
+  "url": "https://likainuo.com/",
+  "image": "https://likainuo.com/kainuo/face.webp",
+  "email": "me@likainuo.com",
+  "description": "A tenth grader at Providence High School in Charlotte, North Carolina. Interested in computer science, markets, and getting small things right.",
+  "knowsLanguage": ["zh-CN", "en", "es"],
+  "alumniOf": [
+    { "@type": "EducationalOrganization", "name": "Providence High School" },
+    { "@type": "EducationalOrganization", "name": "British International School of Charlotte" }
+  ]
+}
+</script>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="postcard.css">
+<style>#postcard-pre{display:none!important}</style>
+<script src="i18n.js"></script>
+<script src="postcard.js"></script>
+<script>window.__postcardShell = true;</script>
+<style>html[data-pre] body{opacity:0}
+@keyframes readyEnd{to{opacity:1}}
+</style>
+<script>
+/* 首屏前骨架在右侧前先标上 data-pre：postcard.js 填好文案后撤掉，再淡入 */
+document.documentElement.setAttribute("data-pre", "1");
+</script>
+</head>
+<body>
+<a class="skip" href="#about" data-i18n="skip">Skip to content</a>
+
+<!--REAL-->
+<header class="bar">
+  <a class="signature" href="#home">Kainuo Li<span class="dot"></span></a>
+  <p class="hello-small" data-i18n="hello">Hi, I'm Kainuo.</p>
+  <nav class="menu" aria-label="Page" data-i18n-aria="nav">
+    <a href="#about" data-i18n="navAbout">About</a>
+    <a href="#life" data-i18n="navLife">Years</a>
+    <a href="#archive" data-i18n="navGuide">Interests</a>
+    <a href="#build" data-i18n="navBuild">Academics</a>
+    <a href="/catalog" data-i18n="navCatalog">Catalog</a>
+    <a href="#contact" data-i18n="navContact">Contact</a>
+    <div class="langs" role="group" aria-label="Language" data-i18n-aria="langLabel">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="es" aria-pressed="false">ES</button>
+    </div>
+  </nav>
+</header>
+
+<main id="home">
+<section class="stage-wrap">
+<section class="stage" aria-labelledby="who">
+  <div class="backdrop" aria-hidden="true"></div>
+  <div class="glow" aria-hidden="true"></div>
+
+  <div class="copy hero-copy">
+    <p class="kicker"><span data-i18n="heroKicker">Hi, I'm Kainuo.</span><span class="dot" aria-hidden="true"></span></p>
+    <p class="lede" data-i18n-html="lede">I'm not great at hogging<br>the spotlight.<br><em>Slow still counts.</em></p>
+    <p class="sub" data-i18n-html="heroSub"><em>Making small things feel human.</em><br>10th grade · Providence High · Charlotte, NC</p>
+    <div class="cta">
+      <a class="btn solid" href="#about" data-i18n="ctaAbout">About ↗</a>
+      <a class="btn ghost resume-link" href="./Kainuo_Li_Resume.pdf" target="_blank" rel="noopener" data-i18n="ctaResume">Resume ↓</a>
+      <a class="mail" href="mailto:me@likainuo.com">me@likainuo.com</a>
+    </div>
+  </div>
+
+  <div class="figure" aria-hidden="false">
+    <div class="shadow"></div>
+    <div class="halo"></div>
+    <div class="face" role="button" tabindex="0" data-i18n-aria="faceLabel" aria-label="Poke him — he smiles">
+      <video class="still-clip calm-clip" muted loop playsinline preload="none" poster="face.webp" aria-hidden="true"><source data-src="idle.mp4" type="video/mp4"></video>
+      <video class="still-clip laugh-clip" muted loop playsinline preload="none" aria-hidden="true"><source data-src="laugh.mp4" type="video/mp4"></video>
+      <video class="still-clip shy-clip" muted loop playsinline preload="none" aria-hidden="true"><source data-src="shy.mp4" type="video/mp4"></video>
+      <img src="./face.webp" class="still" width="1080" height="1440" alt="" data-i18n-alt="faceAlt">
+      <img src="./face-blink.webp" class="blink" width="1080" height="1440" alt="">
+      <img src="./face-shy.webp" class="shy" width="1080" height="1440" alt="">
+      <img src="./face-grin.webp" class="laugh" width="1080" height="1440" alt="">
+      <img src="./face-smile.webp" class="smile" width="1080" height="1440" alt="">
+      <div class="shy-overlay" aria-hidden="true"></div>
+      <span class="hint" data-i18n="hint">Poke</span>
+    </div>
+    <p class="bubble" id="bubble" aria-live="polite"></p>
+    <div class="dock">
+      <div class="pick" role="group" aria-label="Mood" data-i18n-aria="moodLabel">
+        <button class="m on" type="button" data-mood="calm" aria-pressed="true" data-i18n="moodCalm">Calm</button>
+        <button class="m" type="button" data-mood="shy" aria-pressed="false" data-i18n="moodShy">Shy</button>
+        <button class="m" type="button" data-mood="laugh" aria-pressed="false" data-i18n="moodSmile">Smile</button>
+      </div>
+      <p class="aside" id="aside-text"></p>
+    </div>
+  </div>
+  <a class="scroll-cue" href="#about" data-i18n-aria="scrollCue" aria-label="Scroll">
+    <span data-i18n="scrollCue">Scroll</span>
+    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+      <path d="M7 2v9.5M3.5 8.5 7 12l3.5-3.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </a>
+  <h1 id="who" class="visually-hidden">Kainuo Li</h1>
+</section>
+</section>
+
+<section id="about" class="about">
+  <p class="eyebrow" data-i18n="aboutEyebrow">01 / About</p>
+  <h2 data-i18n-html="aboutTitle">Someone who takes <em>the quiet work</em><br>seriously.</h2>
+  <div class="prose">
+    <p class="body" data-i18n="aboutBody"></p>
+    <p class="body" data-i18n="aboutBody2"></p>
+    <p class="body" data-i18n="aboutBody3"></p>
+  </div>
+  <dl class="facts" data-i18n-list="facts">
+    <div><dt>Grade</dt><dd>10th</dd></div>
+  </dl>
+</section>
+
+<section id="life" class="life">
+  <p class="eyebrow" data-i18n="lifeEyebrow">02 / The years</p>
+  <h2 data-i18n-html="lifeTitle">In every photo,<br>I'm <em>at the edge.</em></h2>
+  <div class="prose">
+    <p class="body" data-i18n="lifeBody"></p>
+    <p class="body" data-i18n="lifeBody2"></p>
+  </div>
+  <ol class="reel" data-i18n-reel="reel" data-i18n-aria="reelLabel" aria-label="One moment a year">
+    <li><time>2010</time><span></span></li>
+  </ol>
+  <p class="body en lifeFoot" data-i18n="lifeFoot"></p>
+
+  <div class="strip reveal" data-i18n-strip="strip" data-i18n-aria="stripLabel" aria-label="A few of the good ones"></div>
+
+  <figure class="sheet reveal">
+    <figcaption data-i18n="sheetCap">Every year I have a photo of.</figcaption>
+    <ol class="sheet-grid" data-i18n-sheet="sheet"></ol>
+  </figure>
+
+  <div class="more reveal" data-i18n-more="more" data-i18n-aria="moreLabel" aria-label="More photos"></div>
+</section>
+
+<section id="archive" class="chapters">
+  <div class="band wide">
+    <p class="eyebrow" data-i18n="guideEyebrow">03 / Beyond the classroom</p>
+    <p class="band-num" aria-hidden="true">No. 01<br>Practice</p>
+    <h2 data-i18n-html="guideTitle">Small things, <em>done for years.</em></h2>
+    <p class="body" data-i18n="guideBody"></p>
+    <div class="cards" data-i18n-cards="cards"></div>
+  </div>
+  <div class="band wide">
+    <p class="eyebrow" data-i18n="tableEyebrow">04 / A few things about me</p>
+    <p class="band-num" aria-hidden="true">No. 02<br>Character</p>
+    <h2 data-i18n-html="tableTitle">What people <em>actually</em><br>notice.</h2>
+    <div class="compare" data-i18n-rows="rows" role="table" data-i18n-aria="tableLabel" aria-label="Qualities">
+      <div class="row head"><span role="columnheader">People say</span><span role="columnheader">What it means in practice</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="build" class="build">
+  <p class="eyebrow" data-i18n="buildEyebrow">05 / Academics</p>
+  <h2 data-i18n-html="buildTitle">How school is going,<br><em>honestly.</em></h2>
+  <p class="body" data-i18n="buildBody"></p>
+  <ul data-i18n-report="report"></ul>
+  <p class="body build-foot" data-i18n="buildFoot"></p>
+
+  <div class="projects">
+    <h3 data-i18n="projTitle">Things I built</h3>
+    <p class="body" data-i18n="projBody"></p>
+    <div class="proj-grid" data-i18n-projects="projects"></div>
+    <div class="proj-actions">
+      <a class="btn solid" href="/catalog" data-i18n="projCatalogLabel">Browse full catalog ↗</a>
+      <a class="btn ghost resume-link" href="./Kainuo_Li_Resume.pdf" target="_blank" rel="noopener" data-i18n="projResumeLabel">Download 1-page Resume (PDF) ↓</a>
+      <p class="proj-gh" hidden><a class="btn ghost gh-btn" rel="me noopener" href="#" data-i18n="projGhLabel" hidden>See it on GitHub ↗</a></p>
+    </div>
+    <p class="proj-note" data-i18n="projNote"></p>
+  </div>
+
+  <div class="notes">
+    <h3 data-i18n="notesTitle">Short notes</h3>
+    <p class="body" data-i18n="notesBody"></p>
+    <div class="notes-grid" data-i18n-notes="notes"></div>
+  </div>
+
+  <p class="sign" data-i18n="sign">— Kainuo</p>
+</section>
+</main>
+
+<footer id="contact">
+  <p data-i18n="footLead">Best reached by email.</p>
+  <ul class="links">
+    <li><a href="mailto:me@likainuo.com">me@likainuo.com</a></li>
+    <li class="gh" hidden><a rel="me noopener" href="#" data-i18n="ghLabel">GitHub</a></li>
+    <li class="tel" hidden><a href="tel:" data-i18n="telLabel">Call</a></li>
+  </ul>
+  <span>Charlotte, NC · 2026</span>
+</footer>
+<div id="postcard-pre" hidden>
+<header class="bar">
+  <a class="signature" href="#home">Kainuo Li<span class="dot"></span></a>
+  <p class="hello-small" data-i18n="hello">Hi, I'm Kainuo.</p>
+  <nav class="menu" aria-label="Page">
+    <a href="#about">About</a><a href="#life">Years</a><a href="#archive">Interests</a><a href="#build">Grades</a><a href="#contact">Contact</a>
+    <div class="langs" role="group"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="es" aria-pressed="false">ES</button></div>
+  </nav>
+</header>
+</div>
+</body></html>

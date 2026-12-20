@@ -1,0 +1,242 @@
+/* /album —— 598 张的全量网格。独立于首页，用同样的纸张色调。 */
+
+.album-page {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: clamp(28px, 4vw, 56px) clamp(20px, 4vw, 56px) 0;
+}
+
+.album-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: clamp(24px, 3.5vw, 40px);
+}
+
+.album-head {
+  max-width: 46em;
+  margin-bottom: clamp(22px, 3vw, 34px);
+}
+
+.album-back {
+  display: inline-block;
+  color: var(--ink-2);
+  font-size: 14px;
+  text-decoration: none;
+  border-bottom: 1px dashed currentColor;
+}
+
+.album-back:hover { color: var(--ink); }
+
+.album-head h1 {
+  margin: 0 0 12px;
+  font: 400 clamp(34px, 5vw, 60px) / 1.06 var(--serif);
+  letter-spacing: -0.02em;
+}
+
+.album-lede {
+  margin: 0;
+  max-width: 36em;
+  color: var(--ink-2);
+  font-size: clamp(15px, 1.4vw, 18px);
+  line-height: 1.6;
+}
+
+/* 年份筛选 */
+.album-filter-wrap {
+  margin: 0 0 clamp(18px, 2.5vw, 28px);
+}
+
+.album-years {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.album-years button {
+  min-height: 30px;
+  padding: 2px 0;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--ink-2);
+  font: 600 13px/1.2 var(--sans);
+  letter-spacing: 0.03em;
+}
+
+.album-years button .cnt {
+  font-weight: 400;
+  font-size: 11px;
+  color: var(--ink-3);
+  margin-left: 2px;
+}
+
+.album-years button[aria-pressed="true"] {
+  color: var(--ink);
+  border-bottom-color: var(--accent);
+}
+
+.album-years button:hover { color: var(--accent-2); }
+
+.album-note {
+  margin: 10px 0 0;
+  font-size: 12px;
+  color: var(--ink-3);
+}
+
+/* 网格 */
+.album-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(116px, 1fr));
+  gap: clamp(6px, 0.8vw, 10px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.album-grid li { min-width: 0; }
+
+.album-grid button {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: var(--line);
+  overflow: hidden;
+  cursor: zoom-in;
+}
+
+.album-grid img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  transition: transform 0.35s var(--ease), opacity 0.3s;
+}
+
+.album-grid button:hover img { transform: scale(1.04); }
+
+/* 灯箱 */
+.album-viewer {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(24px, 4vw, 56px) clamp(56px, 8vw, 96px) clamp(52px, 6vw, 72px);
+  background: rgb(20 18 14 / 0.92);
+  backdrop-filter: blur(6px);
+  cursor: zoom-out;
+}
+
+.album-frame {
+  position: relative;
+  display: grid;
+  place-items: center;
+  max-width: 100%;
+  max-height: 100%;
+  cursor: default;
+}
+
+.album-frame img {
+  grid-area: 1 / 1;
+  max-width: 100%;
+  max-height: calc(100svh - 130px);
+  width: auto;
+  height: auto;
+  border-radius: 6px;
+  object-fit: contain;
+}
+
+.album-thumb-bg {
+  min-width: min(320px, 72vw);
+  filter: blur(2px);
+  opacity: 0.72;
+}
+
+.album-full {
+  position: relative;
+  z-index: 1;
+}
+
+.album-caption {
+  position: absolute;
+  bottom: clamp(16px, 2.4vw, 26px);
+  left: 50%;
+  transform: translateX(-50%);
+  margin: 0;
+  color: rgb(255 255 255 / 0.85);
+  font: 500 13px/1 var(--sans);
+  letter-spacing: 0.14em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.album-close,
+.album-nav {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid rgb(255 255 255 / 0.32);
+  border-radius: 50%;
+  background: rgb(20 18 14 / 0.45);
+  color: #fff;
+  font-size: 16px;
+  line-height: 1;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+.album-close {
+  top: clamp(12px, 2vw, 24px);
+  right: clamp(12px, 2vw, 24px);
+}
+
+.album-prev {
+  left: clamp(10px, 2vw, 24px);
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.album-next {
+  right: clamp(10px, 2vw, 24px);
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.album-close:hover,
+.album-nav:hover {
+  background: rgb(255 255 255 / 0.18);
+  border-color: rgb(255 255 255 / 0.6);
+}
+
+.album-foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: clamp(40px, 6vw, 72px);
+  padding: 26px 0 44px;
+  border-top: 1px solid var(--line);
+  color: var(--ink-2);
+  font-size: 14px;
+}
+
+.album-foot a {
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: 1px solid var(--accent);
+}
+
+@media (max-width: 600px) {
+  .album-grid { grid-template-columns: repeat(auto-fill, minmax(88px, 1fr)); }
+  .album-foot { flex-direction: column; gap: 8px; }
+  .album-viewer { padding: 56px 14px 28px; }
+  .album-nav { width: 36px; height: 36px; font-size: 14px; }
+}
