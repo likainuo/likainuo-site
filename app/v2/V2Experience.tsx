@@ -128,8 +128,6 @@ export default function V2Experience() {
 
   // Direct DOM refs for zero-React-rerender 120Hz scroll updates
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const ctx2dRef = useRef<CanvasRenderingContext2D | null>(null);
-  const canvasSizeRef = useRef<{ w: number; h: number }>({ w: 0, h: 0 });
   const vid0Ref = useRef<HTMLVideoElement>(null);
   const vid1Ref = useRef<HTMLVideoElement>(null);
   const navRef = useRef<HTMLElement>(null);
@@ -454,60 +452,39 @@ export default function V2Experience() {
   useEffect(() => {
     let mounted = true;
 
-    const syncCanvasSize = () => {
-      const canvas = canvasRef.current;
-      if (!canvas) return;
-      const dpr = Math.min(1.5, window.devicePixelRatio || 1);
-      const cw = Math.max(1, Math.round(window.innerWidth * dpr));
-      const ch = Math.max(1, Math.round(window.innerHeight * dpr));
-      if (canvas.width !== cw || canvas.height !== ch) {
-        canvas.width = cw;
-        canvas.height = ch;
-        canvasSizeRef.current = { w: cw, h: ch };
-        ctx2dRef.current = canvas.getContext("2d", { alpha: false });
-      }
-    };
-
+    // Keep the canvas in the same aspect ratio as the clips. CSS applies the
+    // same crop to all three layers, including when the viewport rotates.
+    const ctx = canvasRef.current?.getContext("2d", { alpha: false });
     const drawScrubFrame = (fIdx: number): 0 | 1 | 2 => {
-      const ctx = ctx2dRef.current;
       if (!ctx) return 0;
-      const { w: cw, h: ch } = canvasSizeRef.current;
-      if (!cw || !ch) return 0;
-
       const sIdx = Math.floor(fIdx / FRAMES_PER_SHEET);
       if (sheetStatusRef.current[sIdx] === "idle") {
         void ensureSheetRef.current(sIdx);
       }
-
-      const scale = Math.max(cw / NATIVE_W, ch / NATIVE_H);
-      const dw = NATIVE_W * scale;
-      const dh = NATIVE_H * scale;
-      const dx = (cw - dw) * 0.68;
-      const dy = (ch - dh) * 0.5;
 
       ctx.imageSmoothingEnabled = true;
       ctx.imageSmoothingQuality = "medium";
 
       const bmp = frameBitmapsRef.current[fIdx];
       if (bmp) {
-        ctx.drawImage(bmp, dx, dy, dw, dh);
+        ctx.drawImage(bmp, 0, 0, NATIVE_W, NATIVE_H);
         return 2;
       }
       const sheet = fallbackSheetsRef.current[sIdx];
       if (sheet && sheet.naturalWidth) {
         const k = fIdx % FRAMES_PER_SHEET;
-        ctx.drawImage(sheet, (k % SHEET_COLS) * TILE_W, Math.floor(k / SHEET_COLS) * TILE_H, TILE_W, TILE_H, dx, dy, dw, dh);
+        ctx.drawImage(sheet, (k % SHEET_COLS) * TILE_W, Math.floor(k / SHEET_COLS) * TILE_H, TILE_W, TILE_H, 0, 0, NATIVE_W, NATIVE_H);
         return 2;
       }
 
       const miniBmp = miniBitmapsRef.current[fIdx];
       if (miniBmp) {
-        ctx.drawImage(miniBmp, dx, dy, dw, dh);
+        ctx.drawImage(miniBmp, 0, 0, NATIVE_W, NATIVE_H);
         return 1;
       }
       const miniImg = miniSheetImgRef.current;
       if (miniImg && miniImg.naturalWidth) {
-        ctx.drawImage(miniImg, (fIdx % MINI_COLS) * MINI_W, Math.floor(fIdx / MINI_COLS) * MINI_H, MINI_W, MINI_H, dx, dy, dw, dh);
+        ctx.drawImage(miniImg, (fIdx % MINI_COLS) * MINI_W, Math.floor(fIdx / MINI_COLS) * MINI_H, MINI_W, MINI_H, 0, 0, NATIVE_W, NATIVE_H);
         return 1;
       }
       return 0;
@@ -650,7 +627,6 @@ export default function V2Experience() {
       }
     };
 
-    syncCanvasSize();
     const initMax = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
     const initP = Math.min(1, Math.max(0, window.scrollY / initMax));
     targetProgRef.current = initP;
@@ -697,22 +673,14 @@ export default function V2Experience() {
       }
     };
 
-    const onResize = () => {
-      syncCanvasSize();
-      lastDrawnFrameRef.current = -1;
-      scheduleTick();
-    };
-
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("wheel", cancelNavJumpOnManualInput, { passive: true });
     window.addEventListener("touchmove", cancelNavJumpOnManualInput, { passive: true });
-    window.addEventListener("resize", onResize);
     return () => {
       mounted = false;
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("wheel", cancelNavJumpOnManualInput);
       window.removeEventListener("touchmove", cancelNavJumpOnManualInput);
-      window.removeEventListener("resize", onResize);
       if (rafIdRef.current !== null) window.cancelAnimationFrame(rafIdRef.current);
       if (scrollIdleTimerRef.current !== null) window.clearTimeout(scrollIdleTimerRef.current);
     };
@@ -866,7 +834,7 @@ export default function V2Experience() {
         />
 
         {/* Layer 3: Two-Tier Coarse-to-Fine Off-Main-Thread ImageBitmap <canvas> Wheel-Scrubbing Stage */}
-        <canvas ref={canvasRef} className="v2-scrub-canvas" />
+        <canvas ref={canvasRef} width={NATIVE_W} height={NATIVE_H} className="v2-scrub-canvas" />
 
         <div className="v2-stage-scrim" />
       </div>

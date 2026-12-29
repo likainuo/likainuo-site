@@ -1,6 +1,8 @@
 /* Alfred V2 — Full-Viewport Continuous Scroll-Driven 10-Animation Cinema (Tutorial Architecture) */
 .v2-root {
   --v2-bg: #eef5ff;
+  --v2-gutter: clamp(18px, 3.5vw, 68px);
+  --v2-focus: 45% 50%;
   --v2-ink: #0f172a;
   --v2-ink-2: #1e293b;
   --v2-ink-3: #475569;
@@ -49,9 +51,8 @@
   --v2-scrim: linear-gradient(
     90deg,
     rgba(25, 22, 19, 0.90) 0%,
-    rgba(25, 22, 19, 0.74) 46%,
-    rgba(25, 22, 19, 0.18) 68%,
-    transparent 84%
+    rgba(25, 22, 19, 0.66) 23%,
+    transparent 38%
   );
   --v2-media-filter: brightness(0.73) contrast(1.06) sepia(0.15) saturate(0.92);
 }
@@ -69,33 +70,35 @@
 /* ── Fixed Full-Screen Cinema Stage ── */
 .v2-fixed-stage {
   position: fixed;
-  inset: 0;
-  width: 100vw;
+  inset: 0 0 auto auto;
+  width: min(100vw, 180svh);
   height: 100svh;
   overflow: hidden;
   background: var(--v2-bg);
   z-index: 1;
 }
-.v2-bg-video {
+/* Wider windows get a soft extension to the left instead of losing the ball
+   and fingers at the bottom of an increasingly zoomed-in frame. */
+@media (min-aspect-ratio: 9/5) {
+  .v2-fixed-stage {
+    mask-image: linear-gradient(90deg, transparent, #000 20%);
+  }
+}
+.v2-bg-video,
+.v2-scrub-canvas {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 68% 50%;
+  object-position: var(--v2-focus);
   pointer-events: none;
   filter: var(--v2-media-filter);
   transition: opacity 0.28s ease, filter 0.55s var(--v2-ease);
   will-change: opacity;
 }
 .v2-scrub-canvas {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
   opacity: 0;
-  filter: var(--v2-media-filter);
   transition: opacity 0.14s linear, filter 0.55s var(--v2-ease);
   will-change: opacity;
 }
@@ -309,11 +312,11 @@
 /* ── Bottom Minimal Cinema Bar (exact f_026 / f_028 / f_031 bottom bar!) ── */
 .v2-bottom-bar {
   position: fixed;
-  inset: auto clamp(20px, 4vw, 52px) 18px clamp(20px, 4vw, 52px);
+  inset: auto var(--v2-gutter) 18px;
   z-index: 38;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  gap: 20px;
   pointer-events: none;
   font: 500 11.5px/1 var(--v2-mono);
   color: var(--v2-ink-2);
@@ -340,8 +343,10 @@
   flex-direction: column;
   align-items: center;
   gap: 4px;
-  background: transparent;
-  border: 0;
+  padding: 6px 12px;
+  border-radius: 18px;
+  background: var(--v2-pill-bg);
+  border: 1px solid var(--v2-pill-border);
   color: var(--v2-ink-2);
   font: 600 11.5px/1 var(--v2-sans);
   letter-spacing: 0.08em;
@@ -350,6 +355,7 @@
 }
 .v2-bottom-next:hover { color: var(--v2-ink); transform: translateY(-2px); }
 .v2-bottom-pct {
+  margin-left: auto;
   padding: 6px 10px;
   border-radius: 999px;
   background: var(--v2-pill-bg);
@@ -357,16 +363,16 @@
   border: 1px solid var(--v2-pill-border);
 }
 
-/* ── Full-Viewport Floating Chapter Panels (Left Two-Thirds, ZERO Heavy Box Cards!) ── */
+/* Rightmost panel edge in each shot. The wave reaches 38% of the source
+   width, the peace sign 41%, the ball 49% and the keyboard 58%. */
 .v2-chapter {
   position: fixed;
   inset: 0;
   z-index: 15;
   display: flex;
   align-items: center;
-  max-width: 1260px;
-  margin: 0 auto;
-  padding: 76px clamp(24px, 5vw, 68px) 64px;
+  --v2-edge: 46vw;
+  padding: 76px var(--v2-gutter) 64px;
   pointer-events: none;
   will-change: opacity, transform;
 }
@@ -374,7 +380,20 @@
   pointer-events: auto;
 }
 .v2-chapter-body {
-  width: min(690px, 60vw);
+  width: min(690px, calc(var(--v2-edge) - var(--v2-gutter)));
+  min-width: 0;
+  max-height: 100%;
+  overflow: auto;
+  scrollbar-width: thin;
+}
+.v2-chapter[data-chapter="home"],
+.v2-chapter[data-chapter="about"] { --v2-edge: 53vw; }
+.v2-chapter[data-chapter="academics"] { --v2-edge: 37vw; }
+.v2-chapter[data-chapter="contact"] { --v2-edge: 34vw; }
+.v2-chapter[data-chapter="home"] .v2-chapter-body,
+.v2-chapter[data-chapter="work"] .v2-chapter-body {
+  padding: 16px 8px;
+  margin-left: -8px;
 }
 .v2-chapter[data-chapter="about"] .v2-chapter-body,
 .v2-chapter[data-chapter="field"] .v2-chapter-body,
@@ -385,7 +404,7 @@
   -webkit-backdrop-filter: blur(12px) saturate(1.3);
   border: 1px solid rgba(255, 255, 255, 0.82);
   border-radius: 24px;
-  padding: 26px 30px;
+  padding: clamp(16px, 1.8vw, 26px) clamp(16px, 2vw, 30px);
   box-shadow: 0 16px 38px rgba(15, 23, 42, 0.10);
 }
 .v2-root[data-world="night"] .v2-chapter[data-chapter="about"] .v2-chapter-body,
@@ -472,6 +491,11 @@
   color: #0f172a;
   text-shadow: 0 1px 16px rgba(255, 255, 255, 0.82);
 }
+.v2-root[data-world="night"] :is(.v2-hero-name, .v2-hero-lede, .v2-hero-script) {
+  color: var(--v2-ink);
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.48);
+}
+.v2-root[data-world="night"] .v2-hero-script { color: var(--v2-accent); }
 .v2-actions {
   display: flex;
   flex-wrap: wrap;
@@ -658,8 +682,8 @@
 /* ── CHAPTER 3: SELECTED WORKS (Exact f_031 Orbital Floating 3D Folders Around Center Script!) ── */
 .v2-orbit-stage {
   position: relative;
-  width: min(670px, 60vw);
-  height: min(490px, 68svh);
+  width: 100%;
+  height: clamp(390px, 64svh, 490px);
 }
 .v2-orbit-center {
   position: absolute;
@@ -899,14 +923,15 @@
 /* ── CHAPTER 6: GET IN TOUCH (Exact f_028 Open Pastel Envelope + Script!) ── */
 .v2-contact-layout {
   display: flex;
-  align-items: center;
-  gap: clamp(26px, 4vw, 48px);
-  flex-wrap: wrap;
+  gap: 22px;
+  flex-direction: column;
+  align-items: flex-start;
+  padding-top: 22px;
 }
 .v2-envelope {
   position: relative;
-  width: 176px;
-  height: 122px;
+  width: 136px;
+  height: 92px;
   border-radius: 10px;
   background: linear-gradient(155deg, #56b4ff, #0071e3);
   box-shadow: 0 20px 42px rgba(0, 102, 220, 0.28);
@@ -930,12 +955,12 @@
   left: 14px;
   right: 14px;
   top: -6px;
-  height: 86px;
+  height: 66px;
   border-radius: 6px;
   background: #ffffff;
   color: #1d1d1f;
-  padding: 14px 14px;
-  font: 600 15px/1.2 var(--v2-display);
+  padding: 12px 8px;
+  font: 600 13px/1.2 var(--v2-display);
   letter-spacing: -0.015em;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
   transition: transform 0.42s cubic-bezier(0.34, 1.45, 0.64, 1);
@@ -963,6 +988,7 @@
 }
 .v2-email-row {
   display: inline-flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 10px;
   margin: 4px 0 20px;
@@ -1037,33 +1063,119 @@
 }
 .v2-lightbox p { margin: 0; color: #f5f2ec; font: 400 14px/1.4 var(--v2-sans); }
 
+/* Keep controls and copy in the available left column on smaller laptops. */
+@media (max-width: 1480px) {
+  .v2-acc-btn { grid-template-columns: 74px minmax(0, 1fr) 22px; gap: 4px 8px; padding-block: 10px; }
+  .v2-acc-year { grid-row: 1 / 3; }
+  .v2-acc-meta { grid-column: 2; }
+  .v2-acc-plus { grid-column: 3; grid-row: 1 / 3; }
+  .v2-acc-body p { margin-left: 0; }
+  .v2-orbit-script { font-size: clamp(28px, 3.2vw, 44px); }
+  .v2-folder-3d { width: 88px; height: 62px; }
+  .v2-orbit-folder { max-width: 28%; }
+}
+@media (max-width: 1260px) {
+  .v2-ruler-readout, .v2-bottom-beat { display: none; }
+  .v2-about-top { grid-template-columns: 112px minmax(0, 1fr); gap: 18px; margin-bottom: 18px; }
+  .v2-about-cols { grid-template-columns: 1fr 1fr; gap: 14px; }
+  .v2-about-cols > div:last-child { grid-column: 1 / -1; }
+  .v2-script-h2 { font-size: clamp(28px, 3.5vw, 40px); }
+  .v2-script-head { gap: 8px; }
+  .v2-btn { padding: 10px 14px; font-size: 13px; }
+  .v2-actions { gap: 8px; }
+}
 @media (max-width: 960px) {
   .v2-nav { display: none; }
-  .v2-ruler-readout { display: none; }
-  .v2-chapter { align-items: flex-end; padding-bottom: 68px; }
-  .v2-chapter-body { width: 100%; }
-  .v2-stage-scrim {
-    background: linear-gradient(
-      180deg,
-      rgba(252, 248, 240, 0.08) 0%,
-      rgba(252, 248, 240, 0.72) 48%,
-      rgba(252, 248, 240, 0.94) 100%
-    );
-  }
-  .v2-root[data-world="night"] .v2-stage-scrim {
-    background: linear-gradient(
-      180deg,
-      rgba(25, 22, 19, 0.18) 0%,
-      rgba(25, 22, 19, 0.80) 44%,
-      rgba(25, 22, 19, 0.95) 100%
-    );
-  }
-  .v2-about-top { grid-template-columns: 112px 1fr; gap: 18px; margin-bottom: 18px; }
-  .v2-about-cols { grid-template-columns: 1fr 1fr; gap: 14px; }
-  .v2-about-cols > div:last-child { display: none; }
-  .v2-orbit-stage { width: 100%; height: 380px; }
-  .v2-folder-3d { width: 88px; height: 62px; }
-  .v2-acc-btn { grid-template-columns: 74px 1fr 22px; }
+  .v2-header { padding: 12px 14px; }
+  .v2-field-grid { gap: 12px; }
+  .v2-orbit-script { font-size: 24px; }
+  .v2-orbit-sub { letter-spacing: 0.08em; }
+}
+@media (max-width: 820px), (max-height: 600px) {
+  .v2-contact-layout { padding-top: 0; }
+  .v2-envelope { display: none; }
+  .v2-about-top { display: block; }
+  .v2-polaroid { width: 88px; float: left; margin: 4px 18px 12px 0; }
+  .v2-about-cols { clear: both; }
+  .v2-score-tiles { gap: 4px; }
+  .v2-score-tile { padding-inline: 2px; }
+  .v2-acc-btn { grid-template-columns: 1fr 22px; padding: 10px 0; gap: 4px; }
   .v2-acc-meta { display: none; }
-  .v2-acc-body p { margin-left: 0; }
+  .v2-acc-year { grid-column: 1; grid-row: 1; }
+  .v2-acc-title { grid-column: 1; font-size: 14px; }
+  .v2-acc-plus { grid-column: 2; grid-row: 1 / 3; }
+}
+
+/* Portrait screens show a complete top shot. Reserve the chapter's full
+   22px upward travel below it, even when a long panel scrolls internally. */
+@media (max-aspect-ratio: 5/4) {
+  .v2-root {
+    --v2-film-top: 56px;
+    --v2-film-height: min(40svh, 84vw);
+    --v2-focus: 62% 50%;
+  }
+  .v2-header { padding: 12px 14px; }
+  .v2-fixed-stage {
+    top: var(--v2-film-top);
+    left: 0;
+    margin-inline: auto;
+    width: min(100vw, calc(var(--v2-film-height) * 1.75));
+    height: var(--v2-film-height);
+  }
+  .v2-stage-scrim, .v2-ruler { display: none; }
+  .v2-chapter {
+    top: calc(var(--v2-film-top) + var(--v2-film-height) + 22px);
+    justify-content: center;
+    padding: 0 var(--v2-gutter) 58px;
+  }
+  .v2-chapter-body { width: min(690px, 100%); }
+  .v2-bottom-bar { bottom: 12px; gap: 8px; }
+  .v2-bottom-next { padding: 0; background: transparent; border: 0; }
+  .v2-hero-title { gap: 8px; margin-bottom: 12px; }
+  .v2-hero-lede { margin-bottom: 16px; line-height: 1.45; }
+  .v2-kicker { margin-bottom: 10px; font-size: 10px; }
+}
+@media (max-width: 500px) {
+  .v2-world-pill button { padding-inline: 7px; }
+  .v2-brand { letter-spacing: 0.12em; }
+  .v2-about-cols { grid-template-columns: minmax(0, 1fr); }
+  .v2-mini-photos { grid-template-columns: repeat(3, 1fr); }
+  .v2-about-tags { gap: 6px; }
+}
+@media (max-width: 500px), (max-height: 600px) {
+  .v2-orbit-stage {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 12px;
+    height: auto;
+  }
+  .v2-orbit-stage::before { display: none; }
+  .v2-folder-3d { width: 76px; height: 50px; margin-bottom: 6px; }
+  .v2-folder-sheet { height: 42px; padding: 4px; }
+  .v2-orbit-center, .v2-orbit-folder {
+    position: static;
+    transform: none;
+    max-width: 100%;
+  }
+  .v2-orbit-center { grid-column: 1 / -1; }
+  .v2-orbit-script br { display: none; }
+  .v2-orbit-sub { margin: 4px 0 6px; }
+  .v2-acc-btn { padding: 7px 0; }
+  .v2-acc-body p { margin-bottom: 8px; line-height: 1.45; }
+  .v2-playful-note { margin-bottom: 10px; }
+  .v2-email-link { font-size: clamp(16px, 4.8vw, 20px); overflow-wrap: anywhere; }
+}
+
+@media (max-aspect-ratio: 2/3) and (max-height: 740px) {
+  .v2-root { --v2-film-height: min(34svh, 84vw); }
+  .v2-chapter[data-chapter="home"] .v2-chapter-body { padding-block: 5px; }
+  .v2-hero-lede { font-size: 14px; margin-bottom: 12px; }
+  .v2-actions .v2-btn { padding: 9px 11px; font-size: 12px; }
+}
+@media (max-width: 360px) {
+  .v2-header { padding-inline: 8px; }
+  .v2-controls, .v2-brand { gap: 4px; }
+  .v2-world-pill button, .v2-lang-pill button { padding-inline: 5px; }
+  .v2-hero-name { font-size: 40px; }
+  .v2-hero-script { font-size: 26px; }
 }
