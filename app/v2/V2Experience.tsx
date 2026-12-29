@@ -665,12 +665,15 @@ export default function V2Experience() {
               </div>
               <div className="v2-actions">
                 <a href="mailto:me@likainuo.com" className="v2-btn primary">{copy.contact.sendMail}</a>
-                <button type="button" className="v2-btn ghost" onClick={() => scrollToFraction(0)}>
-                  {copy.contact.backTop}
-                </button>
+                <a href="https://github.com/likainuo" target="_blank" rel="noopener noreferrer" className="v2-btn ghost">
+                  GitHub ↗
+                </a>
                 <a href="/kainuo/Kainuo_Li_Resume.pdf" target="_blank" rel="noopener noreferrer" className="v2-btn ghost">
                   {copy.contact.resumeBtn}
                 </a>
+                <button type="button" className="v2-btn ghost" onClick={() => scrollToFraction(0)}>
+                  {copy.contact.backTop}
+                </button>
               </div>
             </div>
           </div>
