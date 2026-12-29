@@ -5,7 +5,7 @@ import { V2_COPY, type FolderItem, type Lang } from "./v2-data";
 
 type World = "day" | "night";
 
-const MEDIA_VER = "v=7";
+const MEDIA_VER = "v=8";
 const SCRUB_FRAMES = 160;
 const ATLAS_COLS = 4;
 const ATLAS_ROWS = 8;
