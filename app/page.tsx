@@ -1,11 +1,6 @@
-import PostcardMarkup from "@/components/postcard/PostcardMarkup";
-import { BootScripts } from "@/components/postcard/Boot";
+import "./v2/v2.css";
+import V2Experience from "./v2/V2Experience";
 
 export default function Home() {
-  return (
-    <>
-      <BootScripts />
-      <PostcardMarkup />
-    </>
-  );
+  return <V2Experience />;
 }

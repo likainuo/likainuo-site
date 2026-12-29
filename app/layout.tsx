@@ -3,8 +3,8 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://likainuo.com"),
-  title: "Kainuo Li",
-  description: "Kainuo Li, a tenth grader at Providence High School in Charlotte. A little slow, a little shy, still counts.",
+  title: "Kainuo (Alfred) Li",
+  description: "Kainuo (Alfred) Li — Grade 10 at Providence Senior High School in Charlotte, NC. Quantitative business × computer science.",
   openGraph: {
     type: "profile",
     siteName: "Kainuo Li",
