@@ -5,7 +5,7 @@ import { V2_COPY, type FolderItem, type Lang } from "./v2-data";
 
 type World = "day" | "night";
 
-const MEDIA_VER = "v=4";
+const MEDIA_VER = "v=7";
 const SCRUB_FRAMES = 160;
 const ATLAS_COLS = 4;
 const ATLAS_ROWS = 8;
@@ -412,6 +412,7 @@ export default function V2Experience() {
 
       {/* ── CHAPTER 1: HOME (0%..13% · Calm Hello -> Curious Thinking) ── */}
       <section
+        data-chapter="home"
         className={`v2-chapter${mHome.active ? " is-interactive" : ""}`}
         style={{ opacity: mHome.opacity, transform: `translateY(${mHome.y}px)` }}
       >
@@ -429,12 +430,16 @@ export default function V2Experience() {
             <a href="/kainuo/Kainuo_Li_Resume.pdf" target="_blank" rel="noopener noreferrer" className="v2-btn ghost">
               {copy.hero.ctaResume} <span aria-hidden="true">↓</span>
             </a>
+            <a href="https://github.com/likainuo" target="_blank" rel="noopener noreferrer" className="v2-btn ghost">
+              GitHub <span aria-hidden="true">↗</span>
+            </a>
           </div>
         </div>
       </section>
 
       {/* ── CHAPTER 2: ABOUT ME (14%..29% · Study Desk Coding · Exact f_026 Polaroid Layout!) ── */}
       <section
+        data-chapter="about"
         className={`v2-chapter${mAbout.active ? " is-interactive" : ""}`}
         style={{ opacity: mAbout.opacity, transform: `translateY(${mAbout.y}px)` }}
       >
@@ -508,6 +513,7 @@ export default function V2Experience() {
 
       {/* ── CHAPTER 3: SELECTED WORKS (30%..48% · Eureka Smile -> Go Strategy · Orbital 3D Folders!) ── */}
       <section
+        data-chapter="work"
         className={`v2-chapter${mWork.active ? " is-interactive" : ""}`}
         style={{ opacity: mWork.opacity, transform: `translateY(${mWork.y}px)` }}
       >
@@ -548,6 +554,7 @@ export default function V2Experience() {
 
       {/* ── CHAPTER 4: ON THE FIELD (49%..63% · Morning Soccer Pitch) ── */}
       <section
+        data-chapter="field"
         className={`v2-chapter${mField.active ? " is-interactive" : ""}`}
         style={{ opacity: mField.opacity, transform: `translateY(${mField.y}px)` }}
       >
@@ -587,6 +594,7 @@ export default function V2Experience() {
 
       {/* ── CHAPTER 5: ACADEMICS & PLAYFUL BEATS (64%..88% · Puffed Cheeks -> Wink ✌️ -> Happy Chuckle 😄) ── */}
       <section
+        data-chapter="academics"
         className={`v2-chapter${mAcad.active ? " is-interactive" : ""}`}
         style={{ opacity: mAcad.opacity, transform: `translateY(${mAcad.y}px)` }}
       >
@@ -629,6 +637,7 @@ export default function V2Experience() {
 
       {/* ── CHAPTER 6: GET IN TOUCH (89%..100% · Warm Goodbye Wave 👋 · Exact f_028 Envelope!) ── */}
       <section
+        data-chapter="contact"
         className={`v2-chapter${mContact.active ? " is-interactive" : ""}`}
         style={{ opacity: mContact.opacity, transform: `translateY(${mContact.y}px)` }}
       >
