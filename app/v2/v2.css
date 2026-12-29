@@ -161,10 +161,18 @@
   cursor: pointer;
   transition: color 0.2s, background-color 0.2s;
 }
-.v2-nav button:hover,
-.v2-nav button.is-active {
+.v2-nav button:hover {
   color: var(--v2-ink);
-  background: rgba(181, 104, 42, 0.12);
+  background: rgba(15, 23, 42, 0.06);
+}
+.v2-nav button.is-active {
+  color: var(--v2-accent);
+  background: rgba(0, 102, 230, 0.12);
+  font-weight: 600;
+}
+.v2-root[data-world="night"] .v2-nav button.is-active {
+  color: var(--v2-accent);
+  background: rgba(229, 181, 109, 0.16);
 }
 
 .v2-controls {

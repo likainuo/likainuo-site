@@ -14,7 +14,7 @@ const SHEET_COUNT = 8; // 8 * 15 = 120 frames
 const TILE_W = 864;
 const TILE_H = 486;
 
-// Level-0 Coarse Instant Atlas (ALL 120 frames in one ~180KB WebP for 0-gap instant jumps!)
+// Level-0 Coarse Instant Atlas (ALL 120 frames in one ~342KB WebP for 0-gap instant jumps!)
 const MINI_COLS = 10;
 const MINI_W = 240;
 const MINI_H = 135;
@@ -76,17 +76,37 @@ function activeNavFromProgress(p: number): number {
   for (let i = 0; i < CHAPTERS.length; i++) {
     if (chapterMotion(p, CHAPTERS[i]).active) return i;
   }
-  return 0;
+  let closest = 0;
+  let bestDist = Infinity;
+  for (let i = 0; i < CHAPTERS.length; i++) {
+    const d = Math.abs(p - CHAPTERS[i].anchor);
+    if (d < bestDist) {
+      bestDist = d;
+      closest = i;
+    }
+  }
+  return closest;
+}
+
+interface NavJumpState {
+  active: boolean;
+  fromChapter: number;
+  toChapter: number;
+  toP: number;
+  destBeat: number;
+  until: number;
 }
 
 export default function V2Experience() {
   const [world, setWorld] = useState<World>("day");
   const [lang, setLang] = useState<Lang>("en");
   const [activeBeat, setActiveBeat] = useState(0);
+  // Pre-decoded poster beat: ONLY swaps <img src> AFTER new image finishes decoding (0 white/blue flash!)
+  const [displayedPosterBeat, setDisplayedPosterBeat] = useState(0);
   const [cueStage, setCueStage] = useState(0);
   const [activeNav, setActiveNav] = useState(0);
 
-  // Staged First-Paint-First boot gates (prevents video & fixed-chapter images from competing with FCP/LCP!)
+  // Staged First-Paint-First boot gates
   const [videoBooted, setVideoBooted] = useState(false);
   const [secondaryArmed, setSecondaryArmed] = useState(false);
   const [nearAbout, setNearAbout] = useState(false);
@@ -118,7 +138,7 @@ export default function V2Experience() {
   const chapterRefs = useRef<(HTMLElement | null)[]>([null, null, null, null, null, null]);
   const chapterHiddenRef = useRef<boolean[]>([false, true, true, true, true, true]);
 
-  // Two-tier Coarse-to-Fine off-main-thread ImageBitmaps (Apple scroll-sequence architecture)
+  // Two-tier Coarse-to-Fine off-main-thread ImageBitmaps
   const miniBitmapsRef = useRef<(ImageBitmap | null)[]>(new Array(SCRUB_FRAMES).fill(null));
   const miniSheetImgRef = useRef<HTMLImageElement | null>(null);
   const miniStatusRef = useRef<"idle" | "loading" | "ready">("idle");
@@ -128,12 +148,23 @@ export default function V2Experience() {
   const sheetStatusRef = useRef<("idle" | "loading" | "ready")[]>(new Array(SHEET_COUNT).fill("idle"));
   const ensureMiniRef = useRef<() => Promise<void>>(async () => {});
   const ensureSheetRef = useRef<(sIdx: number) => Promise<void>>(async () => {});
-  const posterWarmRef = useRef<Set<number>>(new Set([0]));
+  const decodedPostersRef = useRef<Set<number>>(new Set([0]));
+  const decodePosterRef = useRef<(beat: number) => Promise<void>>(async () => {});
+
+  // Programmatic menu/button jump guard: suppresses intermediate chapters & intermediate video swaps!
+  const navJumpRef = useRef<NavJumpState>({
+    active: false,
+    fromChapter: 0,
+    toChapter: 0,
+    toP: 0,
+    destBeat: 0,
+    until: 0,
+  });
 
   const targetProgRef = useRef(0);
   const smoothProgRef = useRef(0);
   const lastDrawnFrameRef = useRef(-1);
-  const lastDrawnTierRef = useRef<0 | 1 | 2>(0); // 0=none, 1=coarse, 2=HD
+  const lastDrawnTierRef = useRef<0 | 1 | 2>(0);
   const rafIdRef = useRef<number | null>(null);
   const isScrubbingRef = useRef(false);
   const scrollIdleTimerRef = useRef<number | null>(null);
@@ -143,7 +174,48 @@ export default function V2Experience() {
 
   const copy = V2_COPY[lang];
 
-  // Stage 1 -> Stage 2: Boot hero video AFTER first paint frame so beat-0.webp + inlined CSS paint immediately!
+  // Pre-decode helper for beat posters so <img src> NEVER swaps to an uncached/undecoded URL!
+  useEffect(() => {
+    const decodeBeatPoster = async (b: number) => {
+      if (b < 0 || b >= 10) return;
+      if (decodedPostersRef.current.has(b)) return;
+      const im = new Image();
+      im.decoding = "async";
+      im.src = `/kainuo/v2/beat-${b}.webp?${MEDIA_VER}`;
+      try {
+        if (typeof im.decode === "function") {
+          await im.decode();
+        } else {
+          await new Promise<void>((res) => {
+            im.onload = () => res();
+            im.onerror = () => res();
+          });
+        }
+      } catch {}
+      decodedPostersRef.current.add(b);
+    };
+    decodePosterRef.current = decodeBeatPoster;
+  }, []);
+
+  // Only swap displayedPosterBeat once the target poster bitmap is 100% decoded in browser memory!
+  useEffect(() => {
+    if (decodedPostersRef.current.has(activeBeat)) {
+      setDisplayedPosterBeat(activeBeat);
+      return;
+    }
+    let cancelled = false;
+    (async () => {
+      await decodePosterRef.current(activeBeat);
+      if (!cancelled) {
+        setDisplayedPosterBeat(activeBeat);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [activeBeat]);
+
+  // Stage 1 -> Stage 2: Boot hero video AFTER first paint
   useEffect(() => {
     const reduced = typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
     if (reduced) return;
@@ -154,7 +226,6 @@ export default function V2Experience() {
         setVideoBooted(true);
       }, 40);
     });
-    // Fallback arming for secondary assets if hero video takes >1.4s on slow mobile networks
     const fallbackArm = window.setTimeout(() => {
       if (!secondaryArmedRef.current) {
         secondaryArmedRef.current = true;
@@ -169,7 +240,7 @@ export default function V2Experience() {
     };
   }, []);
 
-  // Coarse-to-Fine background-thread ImageBitmap loader (only starts AFTER hero paints & arms!)
+  // Coarse-to-Fine background-thread ImageBitmap loader
   useEffect(() => {
     let cancelled = false;
     const bitmapsToClean: ImageBitmap[] = [];
@@ -285,7 +356,7 @@ export default function V2Experience() {
     };
   }, []);
 
-  // Stage 3: Once hero is painted & armed, fetch 180KB Coarse 120-frame atlas first, then trickle nearby HD sheets on idle!
+  // Stage 3: Pre-decode all 10 lightweight beat posters (~350KB total) + Coarse 120-frame atlas + trickle HD sheets
   useEffect(() => {
     if (!secondaryArmed) return;
     let cancelled = false;
@@ -303,7 +374,11 @@ export default function V2Experience() {
     (async () => {
       await ensureMiniRef.current();
       if (cancelled) return;
-      // Load current sheet + next sheet immediately, then trickle remaining HD sheets gently on idle
+      // Warm all 10 beat posters (~35KB each) so clicking ANY menu chapter has an instant pre-decoded poster!
+      for (const b of [1, 2, 4, 5, 7, 9, 3, 6, 8]) {
+        if (cancelled) return;
+        void decodePosterRef.current(b);
+      }
       const curSheet = Math.min(SHEET_COUNT - 1, Math.max(0, Math.floor((targetProgRef.current * (SCRUB_FRAMES - 1)) / FRAMES_PER_SHEET)));
       await ensureSheetRef.current(curSheet);
       if (cancelled) return;
@@ -326,20 +401,17 @@ export default function V2Experience() {
     };
   }, [secondaryArmed]);
 
-  // Warm neighbor beat posters ONLY after secondary assets are armed
+  // Warm neighbor beat posters on manual beat progression
   useEffect(() => {
     if (!secondaryArmed) return;
     for (const b of [activeBeat, activeBeat + 1, activeBeat - 1]) {
-      if (b >= 0 && b < 10 && !posterWarmRef.current.has(b)) {
-        posterWarmRef.current.add(b);
-        const im = new Image();
-        im.decoding = "async";
-        im.src = `/kainuo/v2/beat-${b}.webp?${MEDIA_VER}`;
+      if (b >= 0 && b < 10) {
+        void decodePosterRef.current(b);
       }
     }
   }, [activeBeat, secondaryArmed]);
 
-  // Swap video double-buffer only when activeBeat changes
+  // Swap video double-buffer only when activeBeat settles (never thrash across intermediate beats during menu click!)
   useEffect(() => {
     if (!videoBooted) return;
     setSlotBeats((prev) => {
@@ -416,7 +488,6 @@ export default function V2Experience() {
       ctx.imageSmoothingEnabled = true;
       ctx.imageSmoothingQuality = "medium";
 
-      // Tier 2 (Fine HD 864x486): draw immediately if decoded
       const bmp = frameBitmapsRef.current[fIdx];
       if (bmp) {
         ctx.drawImage(bmp, dx, dy, dw, dh);
@@ -429,7 +500,6 @@ export default function V2Experience() {
         return 2;
       }
 
-      // Tier 1 (Coarse Instant 120-frame Mini Atlas): zero-gap fallback while HD sheet finishes downloading!
       const miniBmp = miniBitmapsRef.current[fIdx];
       if (miniBmp) {
         ctx.drawImage(miniBmp, dx, dy, dw, dh);
@@ -443,21 +513,50 @@ export default function V2Experience() {
       return 0;
     };
 
+    const hideCanvasWhenPosterReady = () => {
+      const b = activeBeatRef.current;
+      if (decodedPostersRef.current.has(b)) {
+        if (canvasRef.current) canvasRef.current.style.opacity = "0";
+      } else {
+        void decodePosterRef.current(b).then(() => {
+          if (!isScrubbingRef.current && canvasRef.current) {
+            canvasRef.current.style.opacity = "0";
+          }
+        });
+      }
+    };
+
     const applyDOMAtProgress = (p: number) => {
-      // Proximity-gate off-screen fixed chapter thumbnails so they NEVER download on first screen!
-      if (!nearAboutRef.current && p > 0.04) {
+      const jump = navJumpRef.current;
+      if (jump.active && (Math.abs(p - jump.toP) < 0.012 || performance.now() > jump.until)) {
+        jump.active = false;
+      }
+
+      if (!nearAboutRef.current && (p > 0.04 || (jump.active && jump.toChapter === 1))) {
         nearAboutRef.current = true;
         setNearAbout(true);
       }
-      if (!nearFieldRef.current && p > 0.28) {
+      if (!nearFieldRef.current && (p > 0.28 || (jump.active && jump.toChapter === 3))) {
         nearFieldRef.current = true;
         setNearField(true);
       }
 
-      // 1. Update 6 chapters directly in DOM & hide inactive chapters so GPU skips their backdrop-filter!
+      // 1. Update 6 chapters directly in DOM — NEVER flash intermediate chapters during a menu jump!
       for (let i = 0; i < CHAPTERS.length; i++) {
         const el = chapterRefs.current[i];
         if (!el) continue;
+
+        // Suppress intermediate chapters when flying from fromChapter -> toChapter via menu click!
+        if (jump.active && i !== jump.fromChapter && i !== jump.toChapter) {
+          if (!chapterHiddenRef.current[i]) {
+            chapterHiddenRef.current[i] = true;
+            el.style.opacity = "0";
+            el.style.visibility = "hidden";
+            el.classList.remove("is-interactive");
+          }
+          continue;
+        }
+
         const m = chapterMotion(p, CHAPTERS[i]);
         if (m.opacity <= 0.003) {
           if (!chapterHiddenRef.current[i]) {
@@ -481,10 +580,7 @@ export default function V2Experience() {
         }
       }
 
-      // 2. Top nav hide/show, right ruler needle GPU transform, bottom % readout
-      if (navRef.current) {
-        navRef.current.classList.toggle("is-hidden", p > 0.08);
-      }
+      // 2. Right ruler needle GPU transform & bottom % readout (keep top menu bar cleanly visible at all depths!)
       if (needleRef.current) {
         needleRef.current.style.transform = `translate3d(0, ${(p * 207).toFixed(1)}px, 0)`;
       }
@@ -492,7 +588,11 @@ export default function V2Experience() {
         pctRef.current.textContent = `${Math.round(p * 100)}%`;
       }
 
-      // 3. Discrete React states ONLY when crossing a threshold
+      // 3. During programmatic menu jump, keep beat/nav/cue locked to destination (ZERO intermediate strobing!)
+      if (jump.active) {
+        return;
+      }
+
       const nextBeat = beatIndexFromProgress(p);
       if (nextBeat !== activeBeatRef.current) {
         activeBeatRef.current = nextBeat;
@@ -525,7 +625,8 @@ export default function V2Experience() {
       const p = smoothProgRef.current;
       applyDOMAtProgress(p);
 
-      if (isScrubbingRef.current) {
+      // Only draw continuous scrub canvas during manual wheel/trackpad scrolling (not during menu-click crossfades!)
+      if (isScrubbingRef.current && !navJumpRef.current.active) {
         const fIdx = Math.min(SCRUB_FRAMES - 1, Math.max(0, Math.round(p * (SCRUB_FRAMES - 1))));
         const hasHdNow = !!(frameBitmapsRef.current[fIdx] || fallbackSheetsRef.current[Math.floor(fIdx / FRAMES_PER_SHEET)]);
         if (fIdx !== lastDrawnFrameRef.current || (lastDrawnTierRef.current === 1 && hasHdNow)) {
@@ -574,16 +675,26 @@ export default function V2Experience() {
         void ensureSheetRef.current(jumpSheet);
       }
 
-      isScrubbingRef.current = true;
-      if (scrollIdleTimerRef.current !== null) {
-        window.clearTimeout(scrollIdleTimerRef.current);
+      // If this scroll event comes from a menu click jump, keep scrub canvas hidden so background makes 1 clean cut!
+      if (!navJumpRef.current.active) {
+        isScrubbingRef.current = true;
+        if (scrollIdleTimerRef.current !== null) {
+          window.clearTimeout(scrollIdleTimerRef.current);
+        }
+        scrollIdleTimerRef.current = window.setTimeout(() => {
+          isScrubbingRef.current = false;
+          hideCanvasWhenPosterReady();
+        }, 130);
       }
-      scrollIdleTimerRef.current = window.setTimeout(() => {
-        isScrubbingRef.current = false;
-        if (canvasRef.current) canvasRef.current.style.opacity = "0";
-      }, 115);
 
       scheduleTick();
+    };
+
+    // Cancel menuJump guard immediately if user grabs mouse wheel or touch during a jump
+    const cancelNavJumpOnManualInput = () => {
+      if (navJumpRef.current.active) {
+        navJumpRef.current.active = false;
+      }
     };
 
     const onResize = () => {
@@ -593,19 +704,67 @@ export default function V2Experience() {
     };
 
     window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("wheel", cancelNavJumpOnManualInput, { passive: true });
+    window.addEventListener("touchmove", cancelNavJumpOnManualInput, { passive: true });
     window.addEventListener("resize", onResize);
     return () => {
       mounted = false;
       window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("wheel", cancelNavJumpOnManualInput);
+      window.removeEventListener("touchmove", cancelNavJumpOnManualInput);
       window.removeEventListener("resize", onResize);
       if (rafIdRef.current !== null) window.cancelAnimationFrame(rafIdRef.current);
       if (scrollIdleTimerRef.current !== null) window.clearTimeout(scrollIdleTimerRef.current);
     };
   }, []);
 
-  const scrollToFraction = (frac: number) => {
+  const scrollToFraction = (frac: number, explicitChapterIdx?: number) => {
+    if (!secondaryArmedRef.current) {
+      secondaryArmedRef.current = true;
+      setSecondaryArmed(true);
+    }
+    const clamped = Math.min(1, Math.max(0, frac));
+    const destChapter = explicitChapterIdx ?? activeNavFromProgress(clamped);
+    const destBeat = beatIndexFromProgress(clamped);
+    const destCue = cueStageFromProgress(clamped);
+
+    // Hide scrub canvas & immediately lock nav/beat/cue to destination so intermediate scenes NEVER flash!
+    isScrubbingRef.current = false;
+    if (scrollIdleTimerRef.current !== null) {
+      window.clearTimeout(scrollIdleTimerRef.current);
+      scrollIdleTimerRef.current = null;
+    }
+    if (canvasRef.current) {
+      canvasRef.current.style.opacity = "0";
+    }
+
+    navJumpRef.current = {
+      active: true,
+      fromChapter: activeNavRef.current,
+      toChapter: destChapter,
+      toP: clamped,
+      destBeat,
+      until: performance.now() + 1150,
+    };
+
+    if (destChapter === 1 && !nearAboutRef.current) {
+      nearAboutRef.current = true;
+      setNearAbout(true);
+    }
+    if (destChapter === 3 && !nearFieldRef.current) {
+      nearFieldRef.current = true;
+      setNearField(true);
+    }
+
+    activeNavRef.current = destChapter;
+    setActiveNav(destChapter);
+    cueStageRef.current = destCue;
+    setCueStage(destCue);
+    activeBeatRef.current = destBeat;
+    setActiveBeat(destBeat);
+
     const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-    window.scrollTo({ top: frac * maxScroll, behavior: "smooth" });
+    window.scrollTo({ top: clamped * maxScroll, behavior: "smooth" });
   };
 
   const handleRulerClick = (e: React.MouseEvent<HTMLDivElement>) => {
@@ -630,16 +789,16 @@ export default function V2Experience() {
 
   const nextAction =
     cueStage === 0
-      ? { label: copy.nextCue.about, target: CHAPTERS[1].anchor, up: false }
+      ? { label: copy.nextCue.about, target: CHAPTERS[1].anchor, ch: 1, up: false }
       : cueStage === 1
-      ? { label: copy.nextCue.work, target: CHAPTERS[2].anchor, up: false }
+      ? { label: copy.nextCue.work, target: CHAPTERS[2].anchor, ch: 2, up: false }
       : cueStage === 2
-      ? { label: copy.nextCue.field, target: CHAPTERS[3].anchor, up: false }
+      ? { label: copy.nextCue.field, target: CHAPTERS[3].anchor, ch: 3, up: false }
       : cueStage === 3
-      ? { label: copy.nextCue.academics, target: CHAPTERS[4].anchor, up: false }
+      ? { label: copy.nextCue.academics, target: CHAPTERS[4].anchor, ch: 4, up: false }
       : cueStage === 4
-      ? { label: copy.nextCue.contact, target: CHAPTERS[5].anchor, up: false }
-      : { label: copy.nextCue.top, target: 0, up: true };
+      ? { label: copy.nextCue.contact, target: CHAPTERS[5].anchor, ch: 5, up: false }
+      : { label: copy.nextCue.top, target: 0, ch: 0, up: true };
 
   const armSecondary = () => {
     if (!secondaryArmedRef.current) {
@@ -657,16 +816,16 @@ export default function V2Experience() {
 
       {/* ── FIXED FULL-VIEWPORT NATIVE 1344×768 RETINA HD + COARSE-TO-FINE SCRUB STAGE ── */}
       <div className="v2-fixed-stage">
-        {/* Layer 1: Preloaded Instant 1344×768 Retina HD Poster (sole image fetched at t=0!) */}
+        {/* Layer 1: Pre-decoded 1344×768 Retina HD Poster (only swaps src AFTER im.decode() completes -> 0 flash!) */}
         <img
-          src={`/kainuo/v2/beat-${activeBeat}.webp?${MEDIA_VER}`}
+          src={`/kainuo/v2/beat-${displayedPosterBeat}.webp?${MEDIA_VER}`}
           alt=""
           fetchPriority="high"
           decoding="async"
           className="v2-bg-video"
         />
 
-        {/* Layer 2A: Double-Buffered Native 1344×768 Living HD Loop Slot A (mounted post-paint!) */}
+        {/* Layer 2A: Double-Buffered Native 1344×768 Living HD Loop Slot A */}
         <video
           ref={vid0Ref}
           className="v2-bg-video"
@@ -691,7 +850,7 @@ export default function V2Experience() {
           style={{ opacity: frontSlot === 0 && slotReady[0] ? 1 : 0 }}
         />
 
-        {/* Layer 2B: Double-Buffered Slot B (only warms AFTER Slot A is ready, zero t=0 contention!) */}
+        {/* Layer 2B: Double-Buffered Slot B */}
         <video
           ref={vid1Ref}
           className="v2-bg-video"
@@ -714,7 +873,7 @@ export default function V2Experience() {
 
       {/* ── TOP HEADER ── */}
       <header className="v2-header">
-        <button type="button" className="v2-brand" onClick={() => scrollToFraction(0)}>
+        <button type="button" className="v2-brand" onClick={() => scrollToFraction(0, 0)}>
           <svg width="20" height="14" viewBox="0 0 24 18" fill="none" aria-hidden="true">
             <path d="M2 5c3-3 6-3 9 0s6 3 11 0M2 10c3-3 6-3 9 0s6 3 11 0M2 15c3-3 6-3 9 0s6 3 11 0" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
           </svg>
@@ -722,12 +881,12 @@ export default function V2Experience() {
         </button>
 
         <nav ref={navRef} className="v2-nav" aria-label="Primary">
-          <button type="button" className={activeNav === 0 ? "is-active" : ""} onClick={() => scrollToFraction(CHAPTERS[0].anchor)}>{copy.nav.home}</button>
-          <button type="button" className={activeNav === 1 ? "is-active" : ""} onClick={() => scrollToFraction(CHAPTERS[1].anchor)}>{copy.nav.about}</button>
-          <button type="button" className={activeNav === 2 ? "is-active" : ""} onClick={() => scrollToFraction(CHAPTERS[2].anchor)}>{copy.nav.work}</button>
-          <button type="button" className={activeNav === 3 ? "is-active" : ""} onClick={() => scrollToFraction(CHAPTERS[3].anchor)}>{copy.nav.field}</button>
-          <button type="button" className={activeNav === 4 ? "is-active" : ""} onClick={() => scrollToFraction(CHAPTERS[4].anchor)}>{copy.nav.academics}</button>
-          <button type="button" className={activeNav === 5 ? "is-active" : ""} onClick={() => scrollToFraction(CHAPTERS[5].anchor)}>{copy.nav.contact}</button>
+          <button type="button" className={activeNav === 0 ? "is-active" : ""} onClick={() => scrollToFraction(CHAPTERS[0].anchor, 0)}>{copy.nav.home}</button>
+          <button type="button" className={activeNav === 1 ? "is-active" : ""} onClick={() => scrollToFraction(CHAPTERS[1].anchor, 1)}>{copy.nav.about}</button>
+          <button type="button" className={activeNav === 2 ? "is-active" : ""} onClick={() => scrollToFraction(CHAPTERS[2].anchor, 2)}>{copy.nav.work}</button>
+          <button type="button" className={activeNav === 3 ? "is-active" : ""} onClick={() => scrollToFraction(CHAPTERS[3].anchor, 3)}>{copy.nav.field}</button>
+          <button type="button" className={activeNav === 4 ? "is-active" : ""} onClick={() => scrollToFraction(CHAPTERS[4].anchor, 4)}>{copy.nav.academics}</button>
+          <button type="button" className={activeNav === 5 ? "is-active" : ""} onClick={() => scrollToFraction(CHAPTERS[5].anchor, 5)}>{copy.nav.contact}</button>
         </nav>
 
         <div className="v2-controls">
@@ -773,7 +932,7 @@ export default function V2Experience() {
           </h1>
           <p className="v2-hero-lede">{copy.hero.lede}</p>
           <div className="v2-actions">
-            <button type="button" className="v2-btn primary" onClick={() => scrollToFraction(CHAPTERS[2].anchor)}>
+            <button type="button" className="v2-btn primary" onClick={() => scrollToFraction(CHAPTERS[2].anchor, 2)}>
               {copy.hero.ctaPrimary} <span aria-hidden="true">→</span>
             </button>
             <a href="/kainuo/Kainuo_Li_Resume.pdf" target="_blank" rel="noopener noreferrer" className="v2-btn ghost">
@@ -1038,7 +1197,7 @@ export default function V2Experience() {
                 <a href="/kainuo/Kainuo_Li_Resume.pdf" target="_blank" rel="noopener noreferrer" className="v2-btn ghost">
                   {copy.contact.resumeBtn}
                 </a>
-                <button type="button" className="v2-btn ghost" onClick={() => scrollToFraction(0)}>
+                <button type="button" className="v2-btn ghost" onClick={() => scrollToFraction(0, 0)}>
                   {copy.contact.backTop}
                 </button>
               </div>
@@ -1054,7 +1213,7 @@ export default function V2Experience() {
           <span>{beatLabel}</span>
         </div>
 
-        <button type="button" className="v2-bottom-next" onClick={() => scrollToFraction(nextAction.target)}>
+        <button type="button" className="v2-bottom-next" onClick={() => scrollToFraction(nextAction.target, nextAction.ch)}>
           {nextAction.up && <span aria-hidden="true">⌃</span>}
           <span>{nextAction.label}</span>
           {!nextAction.up && <span aria-hidden="true">⌄</span>}
