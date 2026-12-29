@@ -83,7 +83,7 @@ export interface V2Copy {
     subLabel: string;
     lead: string;
     disciplines: { title: string; years: string; note: string }[];
-    photos: { src: string; year: string; caption: string }[];
+    photos: { thumb: string; src: string; year: string; caption: string }[];
   };
   academics: {
     scriptTitle: string;
@@ -293,12 +293,12 @@ export const V2_COPY: Record<Lang, V2Copy> = {
         { title: "Go (Weiqi)", years: "Registered Youth", note: "Changzhou Go Association — long-horizon spatial strategy and tournament composure." },
       ],
       photos: [
-        { src: "/kainuo/img/life/alpine.jpg", year: "Sierra", caption: "High sierra, cold water." },
-        { src: "/kainuo/img/life/coast.jpg", year: "Pacific", caption: "Volcanic rock, open Pacific." },
-        { src: "/kainuo/img/years/2017.jpg", year: "2017", caption: "The soccer years in Changzhou." },
-        { src: "/kainuo/img/years/2022.jpg", year: "2022", caption: "Apple Park, Cupertino." },
-        { src: "/kainuo/img/years/2025.jpg", year: "2025", caption: "Biltmore Estate at dusk." },
-        { src: "/kainuo/img/years/2026.jpg", year: "2026", caption: "High ridge, clear sky." },
+        { thumb: "/kainuo/img/thumbs/alpine.webp", src: "/kainuo/img/life/alpine.jpg", year: "Sierra", caption: "High sierra, cold water." },
+        { thumb: "/kainuo/img/thumbs/coast.webp", src: "/kainuo/img/life/coast.jpg", year: "Pacific", caption: "Volcanic rock, open Pacific." },
+        { thumb: "/kainuo/img/thumbs/2017.webp", src: "/kainuo/img/years/2017.jpg", year: "2017", caption: "The soccer years in Changzhou." },
+        { thumb: "/kainuo/img/thumbs/2022.webp", src: "/kainuo/img/years/2022.jpg", year: "2022", caption: "Apple Park, Cupertino." },
+        { thumb: "/kainuo/img/thumbs/2025-sq.webp", src: "/kainuo/img/years/2025.jpg", year: "2025", caption: "Biltmore Estate at dusk." },
+        { thumb: "/kainuo/img/thumbs/sierra-meadow.webp", src: "/kainuo/img/life/sierra-meadow.jpg", year: "Tahoe", caption: "Morning pines, clear mountain air." },
       ],
     },
     academics: {
@@ -536,12 +536,12 @@ export const V2_COPY: Record<Lang, V2Copy> = {
         { title: "Go (Weiqi)", years: "Juvenil Registrado", note: "Asociación de Go de Changzhou — visión espacial a largo plazo." },
       ],
       photos: [
-        { src: "/kainuo/img/life/alpine.jpg", year: "Sierra", caption: "Lago alpino en la sierra." },
-        { src: "/kainuo/img/life/coast.jpg", year: "Pacífico", caption: "Roca volcánica y mar abierto." },
-        { src: "/kainuo/img/years/2017.jpg", year: "2017", caption: "Los años de fútbol en Changzhou." },
-        { src: "/kainuo/img/years/2022.jpg", year: "2022", caption: "Apple Park, Cupertino." },
-        { src: "/kainuo/img/years/2025.jpg", year: "2025", caption: "Biltmore al atardecer." },
-        { src: "/kainuo/img/years/2026.jpg", year: "2026", caption: "Cumbre y cielo despejado." },
+        { thumb: "/kainuo/img/thumbs/alpine.webp", src: "/kainuo/img/life/alpine.jpg", year: "Sierra", caption: "Lago alpino en la sierra." },
+        { thumb: "/kainuo/img/thumbs/coast.webp", src: "/kainuo/img/life/coast.jpg", year: "Pacífico", caption: "Roca volcánica y mar abierto." },
+        { thumb: "/kainuo/img/thumbs/2017.webp", src: "/kainuo/img/years/2017.jpg", year: "2017", caption: "Los años de fútbol en Changzhou." },
+        { thumb: "/kainuo/img/thumbs/2022.webp", src: "/kainuo/img/years/2022.jpg", year: "2022", caption: "Apple Park, Cupertino." },
+        { thumb: "/kainuo/img/thumbs/2025-sq.webp", src: "/kainuo/img/years/2025.jpg", year: "2025", caption: "Biltmore al atardecer." },
+        { thumb: "/kainuo/img/thumbs/sierra-meadow.webp", src: "/kainuo/img/life/sierra-meadow.jpg", year: "Tahoe", caption: "Pinos de mañana y aire de montaña." },
       ],
     },
     academics: {

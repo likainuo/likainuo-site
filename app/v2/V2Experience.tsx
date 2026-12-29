@@ -5,7 +5,7 @@ import { V2_COPY, type FolderItem, type Lang } from "./v2-data";
 
 type World = "day" | "night";
 
-const MEDIA_VER = "v=9";
+const MEDIA_VER = "v=10";
 const SCRUB_FRAMES = 120;
 const SHEET_COLS = 3;
 const SHEET_ROWS = 5;
@@ -13,6 +13,12 @@ const FRAMES_PER_SHEET = SHEET_COLS * SHEET_ROWS; // 15
 const SHEET_COUNT = 8; // 8 * 15 = 120 frames
 const TILE_W = 864;
 const TILE_H = 486;
+
+// Level-0 Coarse Instant Atlas (ALL 120 frames in one ~180KB WebP for 0-gap instant jumps!)
+const MINI_COLS = 10;
+const MINI_W = 240;
+const MINI_H = 135;
+
 const NATIVE_W = 1344;
 const NATIVE_H = 768;
 
@@ -80,6 +86,15 @@ export default function V2Experience() {
   const [cueStage, setCueStage] = useState(0);
   const [activeNav, setActiveNav] = useState(0);
 
+  // Staged First-Paint-First boot gates (prevents video & fixed-chapter images from competing with FCP/LCP!)
+  const [videoBooted, setVideoBooted] = useState(false);
+  const [secondaryArmed, setSecondaryArmed] = useState(false);
+  const [nearAbout, setNearAbout] = useState(false);
+  const [nearField, setNearField] = useState(false);
+  const nearAboutRef = useRef(false);
+  const nearFieldRef = useRef(false);
+  const secondaryArmedRef = useRef(false);
+
   // Double-buffered 1344x768 HD living loop video slots (max 2 decoders)
   const [slotBeats, setSlotBeats] = useState<[number, number]>([0, 1]);
   const [frontSlot, setFrontSlot] = useState<0 | 1>(0);
@@ -103,16 +118,22 @@ export default function V2Experience() {
   const chapterRefs = useRef<(HTMLElement | null)[]>([null, null, null, null, null, null]);
   const chapterHiddenRef = useRef<boolean[]>([false, true, true, true, true, true]);
 
-  // Pre-decoded off-main-thread ImageBitmaps (zero main-thread WebP decode freeze!)
+  // Two-tier Coarse-to-Fine off-main-thread ImageBitmaps (Apple scroll-sequence architecture)
+  const miniBitmapsRef = useRef<(ImageBitmap | null)[]>(new Array(SCRUB_FRAMES).fill(null));
+  const miniSheetImgRef = useRef<HTMLImageElement | null>(null);
+  const miniStatusRef = useRef<"idle" | "loading" | "ready">("idle");
+
   const frameBitmapsRef = useRef<(ImageBitmap | null)[]>(new Array(SCRUB_FRAMES).fill(null));
   const fallbackSheetsRef = useRef<(HTMLImageElement | null)[]>(new Array(SHEET_COUNT).fill(null));
   const sheetStatusRef = useRef<("idle" | "loading" | "ready")[]>(new Array(SHEET_COUNT).fill("idle"));
+  const ensureMiniRef = useRef<() => Promise<void>>(async () => {});
   const ensureSheetRef = useRef<(sIdx: number) => Promise<void>>(async () => {});
   const posterWarmRef = useRef<Set<number>>(new Set([0]));
 
   const targetProgRef = useRef(0);
   const smoothProgRef = useRef(0);
   const lastDrawnFrameRef = useRef(-1);
+  const lastDrawnTierRef = useRef<0 | 1 | 2>(0); // 0=none, 1=coarse, 2=HD
   const rafIdRef = useRef<number | null>(null);
   const isScrubbingRef = useRef(false);
   const scrollIdleTimerRef = useRef<number | null>(null);
@@ -122,10 +143,84 @@ export default function V2Experience() {
 
   const copy = V2_COPY[lang];
 
-  // Progressive background-thread ImageBitmap loader (loads sheet 0 first ~340KB, then 1..7 on idle!)
+  // Stage 1 -> Stage 2: Boot hero video AFTER first paint frame so beat-0.webp + inlined CSS paint immediately!
+  useEffect(() => {
+    const reduced = typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    if (reduced) return;
+
+    let timer: number | null = null;
+    const raf1 = window.requestAnimationFrame(() => {
+      timer = window.setTimeout(() => {
+        setVideoBooted(true);
+      }, 40);
+    });
+    // Fallback arming for secondary assets if hero video takes >1.4s on slow mobile networks
+    const fallbackArm = window.setTimeout(() => {
+      if (!secondaryArmedRef.current) {
+        secondaryArmedRef.current = true;
+        setSecondaryArmed(true);
+      }
+    }, 1400);
+
+    return () => {
+      window.cancelAnimationFrame(raf1);
+      if (timer !== null) window.clearTimeout(timer);
+      window.clearTimeout(fallbackArm);
+    };
+  }, []);
+
+  // Coarse-to-Fine background-thread ImageBitmap loader (only starts AFTER hero paints & arms!)
   useEffect(() => {
     let cancelled = false;
     const bitmapsToClean: ImageBitmap[] = [];
+
+    const loadMiniAtlas = async () => {
+      if (cancelled || miniStatusRef.current !== "idle") return;
+      miniStatusRef.current = "loading";
+      const url = `/kainuo/v2/scrub-mini.webp?${MEDIA_VER}`;
+      try {
+        if (typeof window.createImageBitmap === "function") {
+          const resp = await fetch(url);
+          const blob = await resp.blob();
+          if (cancelled) return;
+          const fullBmp = await createImageBitmap(blob);
+          const crops: Promise<ImageBitmap>[] = [];
+          for (let f = 0; f < SCRUB_FRAMES; f++) {
+            const col = f % MINI_COLS;
+            const row = Math.floor(f / MINI_COLS);
+            crops.push(createImageBitmap(fullBmp, col * MINI_W, row * MINI_H, MINI_W, MINI_H));
+          }
+          const tiles = await Promise.all(crops);
+          fullBmp.close();
+          if (cancelled) {
+            tiles.forEach((b) => b.close());
+            return;
+          }
+          for (let f = 0; f < tiles.length; f++) {
+            miniBitmapsRef.current[f] = tiles[f];
+            bitmapsToClean.push(tiles[f]);
+          }
+          miniStatusRef.current = "ready";
+          lastDrawnFrameRef.current = -1;
+          return;
+        }
+      } catch {}
+
+      await new Promise<void>((resolve) => {
+        const im = new Image();
+        im.decoding = "async";
+        im.onload = () => {
+          if (!cancelled) {
+            miniSheetImgRef.current = im;
+            miniStatusRef.current = "ready";
+            lastDrawnFrameRef.current = -1;
+          }
+          resolve();
+        };
+        im.onerror = () => resolve();
+        im.src = url;
+      });
+    };
 
     const loadSheet = async (sIdx: number) => {
       if (cancelled || sIdx < 0 || sIdx >= SHEET_COUNT) return;
@@ -135,7 +230,7 @@ export default function V2Experience() {
 
       try {
         if (typeof window.createImageBitmap === "function") {
-          const resp = await fetch(url, { priority: sIdx === 0 ? "high" : "low" } as RequestInit);
+          const resp = await fetch(url, { priority: "low" } as RequestInit);
           const blob = await resp.blob();
           if (cancelled) return;
           const fullBmp = await createImageBitmap(blob);
@@ -159,9 +254,7 @@ export default function V2Experience() {
           lastDrawnFrameRef.current = -1;
           return;
         }
-      } catch {
-        // Fallback to async HTMLImageElement below
-      }
+      } catch {}
 
       await new Promise<void>((resolve) => {
         const im = new Image();
@@ -179,17 +272,8 @@ export default function V2Experience() {
       });
     };
 
+    ensureMiniRef.current = loadMiniAtlas;
     ensureSheetRef.current = loadSheet;
-
-    // Load Sheet 0 immediately (~340KB), then trickle Sheets 1..7 sequentially without saturating bandwidth!
-    (async () => {
-      await loadSheet(0);
-      for (let s = 1; s < SHEET_COUNT; s++) {
-        if (cancelled) break;
-        await new Promise((r) => setTimeout(r, 80));
-        await loadSheet(s);
-      }
-    })();
 
     return () => {
       cancelled = true;
@@ -201,8 +285,50 @@ export default function V2Experience() {
     };
   }, []);
 
-  // Warm only neighbor beat posters on demand (instead of firing 10 downloads at t=0!)
+  // Stage 3: Once hero is painted & armed, fetch 180KB Coarse 120-frame atlas first, then trickle nearby HD sheets on idle!
   useEffect(() => {
+    if (!secondaryArmed) return;
+    let cancelled = false;
+
+    const waitIdle = (ms: number) =>
+      new Promise<void>((resolve) => {
+        const ric = (window as unknown as { requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => void }).requestIdleCallback;
+        if (typeof ric === "function") {
+          window.setTimeout(() => ric(() => resolve(), { timeout: 600 }), ms);
+        } else {
+          window.setTimeout(resolve, ms + 120);
+        }
+      });
+
+    (async () => {
+      await ensureMiniRef.current();
+      if (cancelled) return;
+      // Load current sheet + next sheet immediately, then trickle remaining HD sheets gently on idle
+      const curSheet = Math.min(SHEET_COUNT - 1, Math.max(0, Math.floor((targetProgRef.current * (SCRUB_FRAMES - 1)) / FRAMES_PER_SHEET)));
+      await ensureSheetRef.current(curSheet);
+      if (cancelled) return;
+      if (curSheet + 1 < SHEET_COUNT) {
+        await waitIdle(180);
+        await ensureSheetRef.current(curSheet + 1);
+      }
+      for (let s = 0; s < SHEET_COUNT; s++) {
+        if (cancelled) break;
+        if (sheetStatusRef.current[s] === "idle") {
+          await waitIdle(320);
+          if (cancelled) break;
+          await ensureSheetRef.current(s);
+        }
+      }
+    })();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [secondaryArmed]);
+
+  // Warm neighbor beat posters ONLY after secondary assets are armed
+  useEffect(() => {
+    if (!secondaryArmed) return;
     for (const b of [activeBeat, activeBeat + 1, activeBeat - 1]) {
       if (b >= 0 && b < 10 && !posterWarmRef.current.has(b)) {
         posterWarmRef.current.add(b);
@@ -211,25 +337,11 @@ export default function V2Experience() {
         im.src = `/kainuo/v2/beat-${b}.webp?${MEDIA_VER}`;
       }
     }
-  }, [activeBeat]);
+  }, [activeBeat, secondaryArmed]);
 
-  // Ensure initial video readyState is caught even if loaded before hydration
+  // Swap video double-buffer only when activeBeat changes
   useEffect(() => {
-    const checkSlot = (idx: 0 | 1, el: HTMLVideoElement | null) => {
-      if (!el) return;
-      if (el.readyState >= 2) {
-        setSlotReady((prev) => (prev[idx] ? prev : idx === 0 ? [true, prev[1]] : [prev[0], true]));
-      }
-      if (idx === frontSlotRef.current) {
-        el.play().catch(() => {});
-      }
-    };
-    checkSlot(0, vid0Ref.current);
-    checkSlot(1, vid1Ref.current);
-  }, []);
-
-  // Swap video double-buffer only when activeBeat actually changes
-  useEffect(() => {
+    if (!videoBooted) return;
     setSlotBeats((prev) => {
       if (prev[0] === activeBeat) {
         frontSlotRef.current = 0;
@@ -251,9 +363,10 @@ export default function V2Experience() {
       setFrontSlot(nextSlot);
       return nextSlot === 0 ? [activeBeat, prev[1]] : [prev[0], activeBeat];
     });
-  }, [activeBeat]);
+  }, [activeBeat, videoBooted]);
 
   useEffect(() => {
+    if (!videoBooted) return;
     const activeEl = frontSlot === 0 ? vid0Ref.current : vid1Ref.current;
     const backEl = frontSlot === 0 ? vid1Ref.current : vid0Ref.current;
     backEl?.pause();
@@ -263,16 +376,15 @@ export default function V2Experience() {
       }
       activeEl.play().catch(() => {});
     }
-  }, [slotBeats, frontSlot]);
+  }, [slotBeats, frontSlot, videoBooted]);
 
-  // Demand-driven 120Hz Direct-DOM Scroll & Canvas Engine (0% CPU/GPU when idle, zero React VDOM lag!)
+  // Demand-driven 120Hz Direct-DOM Scroll & Coarse-to-Fine Canvas Engine
   useEffect(() => {
     let mounted = true;
 
     const syncCanvasSize = () => {
       const canvas = canvasRef.current;
       if (!canvas) return;
-      // 1.5x DPR (e.g. 2160x1350 on 1440x900) exceeds native 1344x768 source 1.6x while cutting pixel fill cost 44%!
       const dpr = Math.min(1.5, window.devicePixelRatio || 1);
       const cw = Math.max(1, Math.round(window.innerWidth * dpr));
       const ch = Math.max(1, Math.round(window.innerHeight * dpr));
@@ -284,16 +396,15 @@ export default function V2Experience() {
       }
     };
 
-    const drawScrubFrame = (fIdx: number): boolean => {
+    const drawScrubFrame = (fIdx: number): 0 | 1 | 2 => {
       const ctx = ctx2dRef.current;
-      if (!ctx) return false;
+      if (!ctx) return 0;
       const { w: cw, h: ch } = canvasSizeRef.current;
-      if (!cw || !ch) return false;
+      if (!cw || !ch) return 0;
 
       const sIdx = Math.floor(fIdx / FRAMES_PER_SHEET);
       if (sheetStatusRef.current[sIdx] === "idle") {
         void ensureSheetRef.current(sIdx);
-        return false;
       }
 
       const scale = Math.max(cw / NATIVE_W, ch / NATIVE_H);
@@ -305,21 +416,44 @@ export default function V2Experience() {
       ctx.imageSmoothingEnabled = true;
       ctx.imageSmoothingQuality = "medium";
 
+      // Tier 2 (Fine HD 864x486): draw immediately if decoded
       const bmp = frameBitmapsRef.current[fIdx];
       if (bmp) {
         ctx.drawImage(bmp, dx, dy, dw, dh);
-        return true;
+        return 2;
       }
       const sheet = fallbackSheetsRef.current[sIdx];
       if (sheet && sheet.naturalWidth) {
         const k = fIdx % FRAMES_PER_SHEET;
         ctx.drawImage(sheet, (k % SHEET_COLS) * TILE_W, Math.floor(k / SHEET_COLS) * TILE_H, TILE_W, TILE_H, dx, dy, dw, dh);
-        return true;
+        return 2;
       }
-      return false;
+
+      // Tier 1 (Coarse Instant 120-frame Mini Atlas): zero-gap fallback while HD sheet finishes downloading!
+      const miniBmp = miniBitmapsRef.current[fIdx];
+      if (miniBmp) {
+        ctx.drawImage(miniBmp, dx, dy, dw, dh);
+        return 1;
+      }
+      const miniImg = miniSheetImgRef.current;
+      if (miniImg && miniImg.naturalWidth) {
+        ctx.drawImage(miniImg, (fIdx % MINI_COLS) * MINI_W, Math.floor(fIdx / MINI_COLS) * MINI_H, MINI_W, MINI_H, dx, dy, dw, dh);
+        return 1;
+      }
+      return 0;
     };
 
     const applyDOMAtProgress = (p: number) => {
+      // Proximity-gate off-screen fixed chapter thumbnails so they NEVER download on first screen!
+      if (!nearAboutRef.current && p > 0.04) {
+        nearAboutRef.current = true;
+        setNearAbout(true);
+      }
+      if (!nearFieldRef.current && p > 0.28) {
+        nearFieldRef.current = true;
+        setNearField(true);
+      }
+
       // 1. Update 6 chapters directly in DOM & hide inactive chapters so GPU skips their backdrop-filter!
       for (let i = 0; i < CHAPTERS.length; i++) {
         const el = chapterRefs.current[i];
@@ -358,7 +492,7 @@ export default function V2Experience() {
         pctRef.current.textContent = `${Math.round(p * 100)}%`;
       }
 
-      // 3. Discrete React states ONLY when crossing a threshold (9 times total across full page!)
+      // 3. Discrete React states ONLY when crossing a threshold
       const nextBeat = beatIndexFromProgress(p);
       if (nextBeat !== activeBeatRef.current) {
         activeBeatRef.current = nextBeat;
@@ -383,7 +517,6 @@ export default function V2Experience() {
       const diff = targetProgRef.current - smoothProgRef.current;
       const stillMoving = Math.abs(diff) > 0.00035;
       if (stillMoving) {
-        // Snappy 0.74 response -> near-instant 1:1 finger/wheel tracking without rubbery lag!
         smoothProgRef.current += diff * 0.74;
       } else {
         smoothProgRef.current = targetProgRef.current;
@@ -394,10 +527,12 @@ export default function V2Experience() {
 
       if (isScrubbingRef.current) {
         const fIdx = Math.min(SCRUB_FRAMES - 1, Math.max(0, Math.round(p * (SCRUB_FRAMES - 1))));
-        if (fIdx !== lastDrawnFrameRef.current) {
-          const ok = drawScrubFrame(fIdx);
-          if (ok) {
+        const hasHdNow = !!(frameBitmapsRef.current[fIdx] || fallbackSheetsRef.current[Math.floor(fIdx / FRAMES_PER_SHEET)]);
+        if (fIdx !== lastDrawnFrameRef.current || (lastDrawnTierRef.current === 1 && hasHdNow)) {
+          const tier = drawScrubFrame(fIdx);
+          if (tier > 0) {
             lastDrawnFrameRef.current = fIdx;
+            lastDrawnTierRef.current = tier;
             if (canvasRef.current) canvasRef.current.style.opacity = "1";
           }
         }
@@ -419,16 +554,21 @@ export default function V2Experience() {
     const initP = Math.min(1, Math.max(0, window.scrollY / initMax));
     targetProgRef.current = initP;
     smoothProgRef.current = initP;
-    // Force initial visibility sync for all 6 chapters
     chapterHiddenRef.current = [false, false, false, false, false, false];
     applyDOMAtProgress(initP);
 
     const onScroll = () => {
+      if (!secondaryArmedRef.current) {
+        secondaryArmedRef.current = true;
+        setSecondaryArmed(true);
+      }
+      if (miniStatusRef.current === "idle") {
+        void ensureMiniRef.current();
+      }
       const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
       const p = Math.min(1, Math.max(0, window.scrollY / maxScroll));
       targetProgRef.current = p;
 
-      // Prioritize loading the scrub sheet around current scroll depth if user jumped directly
       const jumpSheet = Math.floor((p * (SCRUB_FRAMES - 1)) / FRAMES_PER_SHEET);
       if (sheetStatusRef.current[jumpSheet] === "idle") {
         void ensureSheetRef.current(jumpSheet);
@@ -501,14 +641,23 @@ export default function V2Experience() {
       ? { label: copy.nextCue.contact, target: CHAPTERS[5].anchor, up: false }
       : { label: copy.nextCue.top, target: 0, up: true };
 
+  const armSecondary = () => {
+    if (!secondaryArmedRef.current) {
+      secondaryArmedRef.current = true;
+      setSecondaryArmed(true);
+    }
+  };
+
+  const showSlot1Src = videoBooted && (secondaryArmed || frontSlot === 1);
+
   return (
     <div className="v2-root" data-world={world}>
       {/* Tall invisible scroll driver */}
       <div className="v2-scroll-driver" aria-hidden="true" />
 
-      {/* ── FIXED FULL-VIEWPORT NATIVE 1344×768 RETINA HD + WHEEL-SCRUB STAGE ── */}
+      {/* ── FIXED FULL-VIEWPORT NATIVE 1344×768 RETINA HD + COARSE-TO-FINE SCRUB STAGE ── */}
       <div className="v2-fixed-stage">
-        {/* Layer 1: Instant 1344×768 Retina HD Poster for current beat */}
+        {/* Layer 1: Preloaded Instant 1344×768 Retina HD Poster (sole image fetched at t=0!) */}
         <img
           src={`/kainuo/v2/beat-${activeBeat}.webp?${MEDIA_VER}`}
           alt=""
@@ -517,29 +666,36 @@ export default function V2Experience() {
           className="v2-bg-video"
         />
 
-        {/* Layer 2A: Double-Buffered Native 1344×768 Living HD Loop Slot A */}
+        {/* Layer 2A: Double-Buffered Native 1344×768 Living HD Loop Slot A (mounted post-paint!) */}
         <video
           ref={vid0Ref}
           className="v2-bg-video"
-          src={`/kainuo/v2/beat-${slotBeats[0]}.mp4?${MEDIA_VER}`}
-          poster={`/kainuo/v2/beat-${slotBeats[0]}.webp?${MEDIA_VER}`}
-          autoPlay
+          src={videoBooted ? `/kainuo/v2/beat-${slotBeats[0]}.mp4?${MEDIA_VER}` : undefined}
+          autoPlay={videoBooted}
           loop
           muted
           playsInline
           preload={frontSlot === 0 ? "auto" : "metadata"}
-          onLoadedData={() => setSlotReady((r) => [true, r[1]])}
-          onCanPlay={() => setSlotReady((r) => [true, r[1]])}
-          onPlaying={() => setSlotReady((r) => [true, r[1]])}
+          onLoadedData={() => {
+            setSlotReady((r) => [true, r[1]]);
+            armSecondary();
+          }}
+          onCanPlay={() => {
+            setSlotReady((r) => [true, r[1]]);
+            armSecondary();
+          }}
+          onPlaying={() => {
+            setSlotReady((r) => [true, r[1]]);
+            armSecondary();
+          }}
           style={{ opacity: frontSlot === 0 && slotReady[0] ? 1 : 0 }}
         />
 
-        {/* Layer 2B: Double-Buffered Native 1344×768 Living HD Loop Slot B */}
+        {/* Layer 2B: Double-Buffered Slot B (only warms AFTER Slot A is ready, zero t=0 contention!) */}
         <video
           ref={vid1Ref}
           className="v2-bg-video"
-          src={`/kainuo/v2/beat-${slotBeats[1]}.mp4?${MEDIA_VER}`}
-          poster={`/kainuo/v2/beat-${slotBeats[1]}.webp?${MEDIA_VER}`}
+          src={showSlot1Src ? `/kainuo/v2/beat-${slotBeats[1]}.mp4?${MEDIA_VER}` : undefined}
           loop
           muted
           playsInline
@@ -550,7 +706,7 @@ export default function V2Experience() {
           style={{ opacity: frontSlot === 1 && slotReady[1] ? 1 : 0 }}
         />
 
-        {/* Layer 3: Zero-Jank Off-Main-Thread ImageBitmap <canvas> Wheel-Scrubbing Stage */}
+        {/* Layer 3: Two-Tier Coarse-to-Fine Off-Main-Thread ImageBitmap <canvas> Wheel-Scrubbing Stage */}
         <canvas ref={canvasRef} className="v2-scrub-canvas" />
 
         <div className="v2-stage-scrim" />
@@ -648,7 +804,9 @@ export default function V2Experience() {
               <svg className="v2-paperclip" viewBox="0 0 24 48" fill="none" aria-hidden="true">
                 <path d="M7 13v22a6 6 0 0 0 12 0V10a8 8 0 0 0-16 0v24" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
               </svg>
-              <img src="/kainuo/img/years/2025.jpg" alt="Kainuo Li" loading="lazy" decoding="async" />
+              {nearAbout && (
+                <img src="/kainuo/img/thumbs/2025.webp" alt="Kainuo Li" decoding="async" />
+              )}
               <span className="v2-polaroid-sig">Kainuo Li</span>
             </div>
 
@@ -781,7 +939,9 @@ export default function V2Experience() {
                 tabIndex={activeNav === 3 ? 0 : -1}
                 onClick={() => setLightbox({ src: ph.src, caption: `${ph.year} — ${ph.caption}` })}
               >
-                <img src={ph.src} alt={ph.caption} loading="lazy" decoding="async" />
+                {nearField && (
+                  <img src={ph.thumb} alt={ph.caption} decoding="async" />
+                )}
               </button>
             ))}
           </div>

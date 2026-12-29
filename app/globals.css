@@ -2,4 +2,30 @@
 
 :root {
   color-scheme: light;
+  --paper: #fff7e6;
+  --paper-2: #fff2d6;
+  --ink: #2b2a26;
+  --ink-2: #6b665a;
+  --ink-3: #a49c8a;
+  --line: #e9dcc2;
+  --accent: #e9733f;
+  --accent-2: #3f8f6b;
+  --mood: #fff3d8;
+  --mood-2: #ffe2bd;
+  --mood-3: #e6f2dc;
+  --serif: "Iowan Old Style", "Palatino", Georgia, serif;
+  --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
+  --ease: cubic-bezier(0.2, 0.75, 0.2, 1);
+}
+
+html {
+  background: var(--paper);
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
 }

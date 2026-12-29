@@ -4,18 +4,18 @@ import "./globals.css";
 export const metadata: Metadata = {
   metadataBase: new URL("https://likainuo.com"),
   title: "Kainuo (Alfred) Li",
-  description: "Kainuo (Alfred) Li — Grade 10 at Providence Senior High School in Charlotte, NC. Quantitative business × computer science.",
+  description:
+    "Kainuo (Alfred) Li — Grade 10 at Providence Senior High School in Charlotte, NC. Quantitative business × computer science.",
   openGraph: {
     type: "profile",
     siteName: "Kainuo Li",
-    images: [{ url: "/kainuo/face.webp" }],
+    images: [{ url: "/kainuo/v2/beat-0.webp" }],
   },
-  twitter: { card: "summary_large_image", images: ["/kainuo/face.webp"] },
+  twitter: { card: "summary_large_image", images: ["/kainuo/v2/beat-0.webp"] },
   icons: { icon: "/kainuo/favicon.ico", apple: "/kainuo/icon-180.png" },
   alternates: { canonical: "https://likainuo.com/" },
 };
 
-/* 和静态版 index.html 里的 JSON-LD 保持一致 */
 const PERSON_LD = {
   "@context": "https://schema.org",
   "@type": "Person",
@@ -23,31 +23,27 @@ const PERSON_LD = {
   alternateName: ["Alfred Li"],
   url: "https://likainuo.com/",
   sameAs: ["https://github.com/likainuo"],
-  image: "https://likainuo.com/kainuo/face.webp",
+  image: "https://likainuo.com/kainuo/v2/beat-0.webp",
   email: "me@likainuo.com",
   description:
-    "A tenth grader at Providence High School in Charlotte, North Carolina. Interested in computer science, markets, and getting small things right.",
-  knowsLanguage: ["zh-CN", "en", "es"],
+    "A tenth grader at Providence Senior High School in Charlotte, North Carolina. Interested in quantitative business, computer science, and empirical markets.",
+  knowsLanguage: ["en", "es"],
   alumniOf: [
-    { "@type": "EducationalOrganization", name: "Providence High School" },
+    { "@type": "EducationalOrganization", name: "Providence Senior High School" },
     { "@type": "EducationalOrganization", name: "British International School of Charlotte" },
   ],
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className="h-full" data-mood="calm">
+    <html lang="en" className="h-full">
       <head>
-        <link rel="stylesheet" href="/kainuo/postcard.css" />
-        <script src="/kainuo/i18n.js" async={false} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(PERSON_LD) }}
         />
       </head>
-      <body className="min-h-full antialiased">
-        {children}
-      </body>
+      <body className="min-h-full antialiased">{children}</body>
     </html>
   );
 }
