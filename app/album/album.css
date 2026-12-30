@@ -1,4 +1,4 @@
-/* /album —— 598 张的全量网格。独立于首页，用同样的纸张色调。 */
+/* /album — Full 598-photo timeline grid sharing the home page paper palette. */
 
 .album-page {
   max-width: 1360px;
@@ -43,7 +43,7 @@
   line-height: 1.6;
 }
 
-/* 年份筛选 */
+/* Year filter */
 .album-filter-wrap {
   margin: 0 0 clamp(18px, 2.5vw, 28px);
 }
@@ -87,7 +87,7 @@
   color: var(--ink-3);
 }
 
-/* 网格 */
+/* Photo grid */
 .album-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(116px, 1fr));
@@ -121,7 +121,7 @@
 
 .album-grid button:hover img { transform: scale(1.04); }
 
-/* 灯箱 */
+/* Lightbox */
 .album-viewer {
   position: fixed;
   inset: 0;

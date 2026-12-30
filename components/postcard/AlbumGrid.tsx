@@ -3,11 +3,11 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 export type AlbumPhoto = {
-  /** 缩略图（420px webp） */
+  /** Thumbnail URL (420px WebP) */
   t: string;
-  /** 大图（1400px webp） */
+  /** Full-view URL (1400px WebP) */
   v: string;
-  /** 年份（估算），识别不出来就是 null */
+  /** Estimated year (null if undetermined) */
   y: number | null;
   w?: number;
   h?: number;
@@ -130,7 +130,7 @@ export default function AlbumGrid({ photos }: { photos: AlbumPhoto[] }) {
     };
   }, [openIdx, step]);
 
-  /* 预加载下一张大图，翻页无卡顿 */
+  /* Preload adjacent full-size image for instant navigation */
   useEffect(() => {
     if (openIdx === null || shown.length < 2) return;
     const nextPhoto = shown[(openIdx + 1) % shown.length];

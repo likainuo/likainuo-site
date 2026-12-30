@@ -5,8 +5,8 @@ import { useLayoutEffect } from "react";
 const SCRIPTS = ["/kainuo/postcard.js"];
 
 /**
- * React 的客户端渲染不会执行 <script>，所以在 hydration 之前用原生 DOM 把
- * postcard.js 插进 <head>（defer 语义）：HTML 一解析完就执行，和静态页一致。
+ * Client-side React does not execute inline <script> tags, so attach
+ * postcard.js to <head> with defer semantics right after mount.
  */
 export function BootScripts() {
   useLayoutEffect(() => {

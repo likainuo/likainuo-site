@@ -25,10 +25,10 @@ function pickLanguage() {
 const ESCAPES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' };
 const esc = (value) => String(value ?? '').replace(/[&<>"]/g, (c) => ESCAPES[c]);
 
-/* ── 联系方式：改这一处就同时变页脚、GitHub 和电话入口 ──
-   把 GITHUB 换成他的账号、PHONE 换成他的号码即可；留空则自动隐藏入口。 */
+/* ── Contact links configuration ──
+   Leave optional fields empty to hide their footer links automatically. */
 const GITHUB = 'likainuo';  // https://github.com/likainuo
-const PHONE = '';           // 例如 '+19805551234'
+const PHONE = '';           // Optional tel: link (left blank on public site)
 
 function fillLinks() {
   const gh = document.querySelector('footer .gh');
@@ -62,7 +62,7 @@ function fillLinks() {
   }
 }
 
-/* 静态版把图片放在 ./img/，Next 版在 /kainuo/img/：从本脚本自己的 src 推导前缀，i18n 里统一写 img/... */
+/* Derive asset base path from script src so relative img/... paths work in both static and Next.js builds */
 const IMG_BASE = (() => {
   const self = [...document.scripts].find((s) => /postcard\.js/.test(s.src));
   const src = self ? new URL(self.src, location.href).pathname : '';
@@ -70,7 +70,7 @@ const IMG_BASE = (() => {
 })();
 const img = (src) => IMG_BASE + '/' + String(src).replace(/^\/+/, '');
 
-/* 列表内容走 i18n：原地更新，不销毁首屏视频节点 */
+/* Update list nodes in place during language switch without tearing down hero video elements */
 function renderLists(text) {
   const facts = document.querySelector('[data-i18n-list]');
   if (facts && Array.isArray(text.facts)) {
@@ -243,7 +243,7 @@ function bindControls() {
   }
 }
 
-/* 人物轻轻侧头，跟着指针 */
+/* Subtle pointer-follow head tilt */
 function bindStage() {
   stage = document.querySelector('.stage');
   if (!stage || stage.dataset.watched) return;
@@ -262,7 +262,7 @@ function bindStage() {
   });
 }
 
-/* 滚动入场 */
+/* Scroll reveal observer */
 const REVEAL_SELECTOR = '#about, #life, #archive, #build, .figure, #about h2, #life h2, .band h2, .build h2, .reel, .cards, .compare, .build ul, .prose p, .facts, .build > .body, .build-foot, .sign, .strip, .sheet, .more, .projects';
 const reveal = new IntersectionObserver((entries) => {
   for (const entry of entries) {
@@ -291,7 +291,7 @@ let lastMood = 'calm';
 let frame = 0;
 const halt = { locked: false, span: 0, lastY: 0 };
 
-/* 首屏钉住：往下滚 0–1 段时人物原地换表情、放大；滚到头再松手继续往下 */
+/* Pinned hero scroll stage: scrub expression states across the opening scroll range */
 function haltState() {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return { progress: 0, locked: false, span: 0 };
   const top = window.scrollY || document.documentElement.scrollTop;
@@ -358,10 +358,10 @@ function onScroll() {
   });
 }
 
-/* 首屏视频 1.7MB，但静帧 face.webp 只有 101KB。
-   省流量 / 慢网 / 小屏时只画静帧，不下载视频；条件好了再按需加载。 */
-/* 只拦真正的慢网：slow-2g / 2g，或用户开了省流量。
-   3g 及以下会造成误判（很多 Wi-Fi 也会报 3g），所以不拦。 */
+/* Hero MP4 is ~1.7MB while static face.webp is ~101KB.
+   Keep static WebP frames on save-data or 2G connections and load video on demand otherwise. */
+/* Only block video on explicit saveData or 2G connections;
+   avoid blocking '3g' effectiveType since throttled Wi-Fi often reports 3g. */
 function wantsVideo() {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
   const conn = navigator.connection;
@@ -372,7 +372,7 @@ function wantsVideo() {
   return true;
 }
 
-/* 首屏只预载 calm 段，laugh/shy 等首次滚动或空闲时再预取（省 2MB 首屏流量） */
+/* Preload only the calm loop initially; prefetch laugh/shy clips on first scroll or idle */
 function warmClips() {
   if (!wantsVideo()) return;
   for (const clip of document.querySelectorAll('video.laugh-clip, video.shy-clip')) {
@@ -385,11 +385,11 @@ function warmClips() {
 
 function bootVideo() {
   if (!wantsVideo()) {
-    /* 放弃视频：静帧接管；source 本来就没绑定 src，这里不用再拆 */
+    /* Skip video attachment and rely on static WebP frames */
     root.dataset.novideo = '1';
     return;
   }
-  /* 绑定 src 并让 calm 段起来 */
+  /* Attach video source and start calm loop */
   for (const s of document.querySelectorAll('video.still-clip source[data-src]')) {
     s.src = s.dataset.src;
   }
@@ -401,7 +401,7 @@ function bootVideo() {
   }
 }
 
-/* 首页照片轻灯箱：点 .strip 或 .sheet-grid 里的照片可放大并 ←/→ 翻页 */
+/* Lightweight photo lightbox with keyboard arrow navigation */
 let lbState = null;
 
 function closeLightbox() {

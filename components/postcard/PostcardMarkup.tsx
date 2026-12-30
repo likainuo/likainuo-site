@@ -1,4 +1,4 @@
-/* 和 alfred-site-kainuo/index.html 的正文一致（文案由 /kainuo/postcard.js 按语言填） */
+/* Static postcard markup hydrated with EN/ES copy by /kainuo/postcard.js */
 export default function PostcardMarkup() {
   return (
     <div style={{ display: "contents" }} suppressHydrationWarning>
