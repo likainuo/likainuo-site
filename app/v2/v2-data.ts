@@ -317,8 +317,8 @@ export const V2_COPY: Record<Lang, V2Copy> = {
           id: "g10",
           year: "2026 – 2029",
           title: "Providence Senior High School · Grade 10",
-          meta: "Q1 89.5% · 0 Late",
-          body: "AP Computer Science Principles, AP Macroeconomics, NC Math 2 (A, 91.2%; 18/18 practice sets), English II (A, 91.4%), Civic Literacy (A, 90.0%), Marketing. Zero missed or late assignments.",
+          meta: "5 A's · 0 Late",
+          body: "AP Computer Science Principles, AP Macroeconomics, NC Math 2 (Q1 91 A → Q2 96), English II (Q1 93 A → Q2 98), Marketing (Q1 90 A → Q2 96), Civic Literacy (Q1 89 → Q2 93), ELD (Q1 96 A). Zero missed or late assignments.",
         },
         {
           id: "g11",
@@ -560,8 +560,8 @@ export const V2_COPY: Record<Lang, V2Copy> = {
           id: "g10",
           year: "2026 – 2029",
           title: "Providence Senior High School · 10.º Grado",
-          meta: "Q1 89.5% · 0 atrasos",
-          body: "AP CSP, AP Macro, NC Math 2 (A, 91.2%; 18/18 prácticas), English II (A, 91.4%), Civic Literacy (A, 90.0%) y Marketing.",
+          meta: "5 A · 0 atrasos",
+          body: "AP CSP, AP Macro, NC Math 2 (Q1 91 A → Q2 96), English II (Q1 93 A → Q2 98), Marketing (Q1 90 A → Q2 96), Civic Literacy (Q1 89 → Q2 93) y ELD (Q1 96 A). Cero entregas tardías.",
         },
         {
           id: "g11",

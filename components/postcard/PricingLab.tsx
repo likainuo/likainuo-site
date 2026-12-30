@@ -160,9 +160,9 @@ const COPY: Record<
         "If regional discounts go too deep on globally tradable keys, gray-market arbitrage pulls buyers out of high-price markets — so publishers balance elasticity against leakage.",
       ],
     ],
-    methodTitle: "Scope & Next Step (2026–2027 Research Project)",
+    methodTitle: "2026 Empirical Expansion: 18 Markets × 23 Titles (N = 414 Panel)",
     methodBody:
-      "This interactive sketch uses illustrative public storefront benchmarks and approximate median hourly wage estimates to test the core intuition behind my upcoming 10th/11th-grade independent research paper. Next step: collecting multi-year historical storefront series in Python (2015–2026) and testing convergence against World Bank PPP conversion factors.",
+      "Beyond the 6-country interactive comparison above, I expanded the Python pipeline (github.com/likainuo/pricing-lab) to 414 live non-promotional storefront observations across 18 countries merged with World Bank 2025 PPP data and St. Louis Fed FRED / BLS wage benchmarks ($30.80/hr U.S. median). Log-log OLS regressions show incomplete income pass-through (pooled β = 0.202, R² = 0.55 vs. World Bank PPP β = 0.363), with AAA publishers pricing far more rigidly (β = 0.150) than indie studios (β = 0.260, R² = 0.69) — plus an EU Single-Market wedge in Poland (97.4% of U.S. AAA prices at 31.8% of U.S. GDP/capita).",
   },
   es: {
     back: "← Volver a Kainuo Li",
@@ -195,9 +195,9 @@ const COPY: Record<
         "Si el descuento regional es demasiado grande en claves digitales, el arbitraje gris desvía compradores desde mercados de precio alto.",
       ],
     ],
-    methodTitle: "Alcance y siguiente paso (Proyecto 2026–2027)",
+    methodTitle: "Ampliación empírica 2026: 18 mercados × 23 títulos (Panel N = 414)",
     methodBody:
-      "Este boceto interactivo usa referencias públicas típicas y salarios horarios medianos aproximados para probar la intuición de mi investigación independiente. El siguiente paso es recopilar series históricas en Python (2015–2026) y contrastarlas con factores PPP del Banco Mundial.",
+      "Además del comparador interactivo de 6 países, amplié el código en Python (github.com/likainuo/pricing-lab) a 414 precios reales de lista en 18 países cruzados con datos PPP 2025 del Banco Mundial y salarios FRED / BLS ($30.80/h mediana EE. UU.). Las regresiones OLS log-log muestran traspaso incompleto del ingreso (β = 0.202, R² = 0.55 frente a β = 0.363 PPP), con estudios AAA mucho más rígidos (β = 0.150) que estudios indie (β = 0.260, R² = 0.69) y una brecha del Mercado Único Europeo en Polonia (97.4 % del precio AAA de EE. UU. con 31.8 % del PIB per cápita).",
   },
 };
 
@@ -258,6 +258,14 @@ export default function PricingLab() {
           </a>
           <a className="lab-back" href="/catalog">
             {t.catalog}
+          </a>
+          <a
+            className="lab-back"
+            href="https://github.com/likainuo/pricing-lab"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {lang === "en" ? "GitHub Dataset & OLS (N=414) ↗" : "Datos y OLS en GitHub (N=414) ↗"}
           </a>
         </div>
         <div className="langs" role="group" aria-label="Language">
@@ -394,15 +402,30 @@ export default function PricingLab() {
         <div className="lab-method">
           <h3>{t.methodTitle}</h3>
           <p>{t.methodBody}</p>
+          <p style={{ marginTop: 10 }}>
+            <a
+              href="https://github.com/likainuo/pricing-lab"
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{ fontWeight: 600, textDecoration: "underline" }}
+            >
+              {lang === "en"
+                ? "View 414-row CSV dataset, Python OLS scripts & SVG regression plots on GitHub ↗"
+                : "Ver dataset CSV (N=414), scripts OLS en Python y gráficos en GitHub ↗"}
+            </a>
+          </p>
         </div>
       </section>
 
       <footer className="lab-foot">
         <a href="mailto:me@likainuo.com">me@likainuo.com</a>
+        <a href="https://github.com/likainuo/pricing-lab" target="_blank" rel="noopener noreferrer">
+          GitHub (pricing-lab) ↗
+        </a>
         <a href="/kainuo/Kainuo_Li_Resume.pdf" target="_blank" rel="noopener">
           Resume PDF ↓
         </a>
-        <span>Charlotte, NC · 2026</span>
+        <span>Charlotte, NC · 2026–2027</span>
       </footer>
     </main>
   );
